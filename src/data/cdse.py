@@ -90,7 +90,7 @@ def choose_product(products: list[dict], bbox: list[float]) -> dict | None:
     cands = []
     for p in products:
         try:
-            baseline = float(_attr(p, "processingBaseline") or 0)
+            baseline = float(_attr(p, "processorVersion") or 0)
         except ValueError:
             baseline = 0.0
         if baseline < MIN_BASELINE:
@@ -176,7 +176,7 @@ def fetch_for_tiles(index_rows: list[dict], raw_dir: Path, window_days: int = 0,
             resample_to_chip(files["SCL_20m"], row["image_path"], out / "scl.tif", nearest=True)
             sza = mean_sun_zenith(files["MTD_TL"])
         meta = {"product_id": best["Name"].removesuffix(".SAFE"),
-                "processing_baseline": _attr(best, "processingBaseline"),
+                "processing_baseline": _attr(best, "processorVersion"),
                 "covers_chip": best["_covers_chip"], "mean_sun_zenith": sza,
                 "sensing_start": best.get("ContentDate", {}).get("Start")}
         (out / "meta.json").write_text(json.dumps(meta, indent=2))
