@@ -2,7 +2,8 @@
 
   python -m data.cli download   --dataset sen1floods11|cloudsen12|spacenet [--which sn7|sn2]
   python -m data.cli register   --dataset ssdd|hrsid --archive FILE
-  python -m data.cli fetch-l2a  --dataset sen1floods11          (needs CDSE_USERNAME/PASSWORD)
+  python -m data.cli fetch-l2a  --dataset sen1floods11          (AWS mirror, no account)
+  python -m data.cli fetch-l2a  --dataset sen1floods11 --source cdse   (needs CDSE_USERNAME/PASSWORD)
   python -m data.cli annotate   --dataset D    1.2 manifest + sensor check, 1.3 annotation
   python -m data.cli splits     --dataset D    1.4a splits, overlap report, validation stream
   python -m data.cli bins       --dataset D    1.4b bins, calibration set, G4, normalisation
@@ -155,6 +156,7 @@ def main(argv=None) -> None:
     p.add_argument("--which", default="sn7")
     p.add_argument("--name", default="m1-data-v1")
     p.add_argument("--window-days", type=int, default=0)
+    p.add_argument("--source", choices=["aws", "cdse"], default="aws")
     a = p.parse_args(argv)
     if a.command == "download":
         if a.dataset == "spacenet":
@@ -169,10 +171,11 @@ def main(argv=None) -> None:
     elif a.command == "register":
         download.register_archive(Path(a.archive), Path(_cfg(a.dataset)["raw_dir"]))
     elif a.command == "fetch-l2a":
-        from . import cdse
+        from . import cdse, earthsearch
         cfg = _cfg("sen1floods11")
         idx = sources.get("sen1floods11")["index"](cfg)
-        st = cdse.fetch_for_tiles(idx.to_dict("records"), Path(cfg["raw_dir"]), a.window_days)
+        mod = earthsearch if a.source == "aws" else cdse
+        st = mod.fetch_for_tiles(idx.to_dict("records"), Path(cfg["raw_dir"]), a.window_days)
         (Path(cfg["out_dir"]) / "l2a_fetch_status.json").write_text(json.dumps(st, indent=1))
     elif a.command == "tag":
         cmd_tag(a.name)

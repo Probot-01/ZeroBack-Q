@@ -30,10 +30,10 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 41 tests
+python -m pytest                                    # 42 tests
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
-python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from CDSE (needs an account)
+python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
 python -m data.cli download --dataset cloudsen12    # ~76 GB, see data/README.md
 python -m data.cli download --dataset ssdd          # prints the manual download links
 python -m data.cli register --dataset ssdd --archive Official-SSDD-OPEN.zip

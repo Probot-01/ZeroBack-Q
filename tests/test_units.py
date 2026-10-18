@@ -161,3 +161,21 @@ def test_killed_stream_resumes_to_identical_output(tmp_path):
     subprocess.run([sys.executable, script, res, "-1"], check=True)
     assert (res / "outputs.jsonl").read_bytes() == (ref / "outputs.jsonl").read_bytes()
     assert len((ref / "outputs.jsonl").read_text().splitlines()) == 200
+
+
+def test_earthsearch_item_choice():
+    from data.earthsearch import choose_item
+
+    def item(i, baseline, cover, geom_box):
+        return {"id": i, "assets": {}, "geometry": {"type": "Polygon", "coordinates": [[
+            (geom_box[0], geom_box[1]), (geom_box[2], geom_box[1]), (geom_box[2], geom_box[3]),
+            (geom_box[0], geom_box[3]), (geom_box[0], geom_box[1])]]},
+            "properties": {"s2:processing_baseline": baseline, "eo:cloud_cover": cover}}
+    chip = [0.1, 0.1, 0.2, 0.2]
+    items = [item("old", "04.00", 0, [0, 0, 1, 1]),          # pre-Collection-1: dropped
+             item("partial", "05.10", 0, [0.15, 0, 1, 1]),    # does not cover the chip
+             item("full_low", "05.00", 5, [0, 0, 1, 1]),
+             item("full_high", "05.10", 50, [0, 0, 1, 1])]
+    best = choose_item(items, chip)
+    assert best["id"] == "full_high" and best["_covers_chip"]
+    assert choose_item(items[:1], chip) is None

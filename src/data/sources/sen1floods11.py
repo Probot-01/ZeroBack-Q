@@ -5,11 +5,11 @@ raw/sen1floods11/
   LabelHand/<Event>_<chip>_LabelHand.tif  -1 no data, 0 not water, 1 water
   splits/flood_handlabeled/flood_{train,valid,test,bolivia}_data.csv  (no header)
   Sen1Floods11_Metadata.geojson         per-event dates
-  l2a/<tile_id>/{aot.tif,scl.tif,meta.json}   written by data.cdse (Collection-1 L2A)
+  l2a/<tile_id>/{aot.tif,scl.tif,meta.json}   written by data.earthsearch or data.cdse (Collection-1 L2A)
 
 The official splits are train / valid / test, plus the Bolivia event held out as its own split.
 AOT, cloud mask (SCL) and solar zenith come from the matching Collection-1 L2A product, which
-data.cdse fetches from the Copernicus Data Space; until it is fetched they are "missing_source".
+data.earthsearch (AWS mirror, default) or data.cdse fetches them; until then they are "missing_source".
 """
 from __future__ import annotations
 
