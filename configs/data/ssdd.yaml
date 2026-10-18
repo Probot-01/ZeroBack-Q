@@ -1,0 +1,8 @@
+dataset: ssdd
+raw_dir: raw/ssdd
+out_dir: data/ssdd
+box_margin_px: 4
+val_stream: {fraction: 0.15, seed: 0}
+# SSDD inshore stays one group (46 test images); offshore gets 3 clutter bins.
+bins: {clutter_bins: 3, unsplit_groups: [inshore], within_sensor: true, min_count: 10}
+calib: {max_size: 512}

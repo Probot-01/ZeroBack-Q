@@ -1,0 +1,4 @@
+run_id,experiment,dataset,model,bits,granularity,condition,order_seed,train_seed,status,git_commit,config_hash,bins_tag,start_time,end_time
+m1_annotate__sen1floods11__na__na__na__na__na__na,m1_annotate,sen1floods11,na,na,na,na,na,na,done,unknown,5aa8c2daef14761232cf8cfa357db8ddeebae3aedc7ad82d77684e57c812bdbe,none,1792340632.7607462,1792340636.7278054
+m1_splits__sen1floods11__na__na__na__na__na__na,m1_splits,sen1floods11,na,na,na,na,na,na,done,unknown,5aa8c2daef14761232cf8cfa357db8ddeebae3aedc7ad82d77684e57c812bdbe,none,1792340642.7159793,1792340642.8602104
+m1_bins__sen1floods11__na__na__na__na__na__na,m1_bins,sen1floods11,na,na,na,na,na,na,done,unknown,5aa8c2daef14761232cf8cfa357db8ddeebae3aedc7ad82d77684e57c812bdbe,none,1792340644.203756,1792340655.0309944

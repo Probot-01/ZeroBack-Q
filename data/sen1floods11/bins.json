@@ -1,0 +1,26 @@
+{
+  "dataset": "sen1floods11",
+  "kind": "optical",
+  "defined_on": "test (label-free)",
+  "min_count": 10,
+  "families": [
+    {
+      "name": "aot",
+      "variable": "aot_mean",
+      "status": "not built",
+      "reason": "0 test tiles with AOT ok"
+    },
+    {
+      "name": "sza",
+      "variable": "sza",
+      "status": "not built",
+      "reason": "0 test tiles with sun angle"
+    }
+  ],
+  "coverage": {
+    "bin_aot": {},
+    "bin_aot_val_stream_missing": [],
+    "bin_sza": {},
+    "bin_sza_val_stream_missing": []
+  }
+}

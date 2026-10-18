@@ -1,0 +1,6 @@
+dataset: cloudsen12
+raw_dir: raw/cloudsen12
+out_dir: data/cloudsen12
+val_stream: {fraction: 0.15, seed: 0}
+bins: {aot_bins: 4, sza_bins: 4, min_count: 10}
+calib: {max_size: 512}

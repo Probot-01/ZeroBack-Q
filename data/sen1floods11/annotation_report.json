@@ -1,0 +1,27 @@
+{
+  "dataset": "sen1floods11",
+  "n_tiles": 446,
+  "per_split": {
+    "train": 252,
+    "test": 90,
+    "valid": 89,
+    "bolivia": 15
+  },
+  "aot_fallback_check": {
+    "n_tiles": 446,
+    "n_with_aot": 0,
+    "n_flat": 0,
+    "repeated_values": {},
+    "n_flagged": 0,
+    "histogram": {
+      "counts": [],
+      "edges": []
+    }
+  },
+  "aot_status": {
+    "missing_source": 446
+  },
+  "sza_source": {
+    "missing_source": 446
+  }
+}

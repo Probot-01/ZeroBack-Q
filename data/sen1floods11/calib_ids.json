@@ -1,0 +1,16 @@
+{
+ "dataset": "sen1floods11",
+ "shift": "aot_mean",
+ "stratified_by": "water_fraction",
+ "pool": "training split minus validation stream",
+ "pool_size": 214,
+ "pool_with_shift": 0,
+ "train_strata_shares": {
+  "q0": 0.25,
+  "q3": 0.25,
+  "q2": 0.25,
+  "q1": 0.246,
+  "unknown": 0.004
+ },
+ "status": "not built: no aot_mean values in the training pool"
+}

@@ -1,0 +1,9 @@
+# Phase 1 training stack (plan 1.1, P13). Install on the GPU machine, then freeze:
+#   pip install -r requirements-data.lock -r requirements-train.in
+#   pip freeze > requirements-train.lock     (commit it; its hash goes into every run record)
+torch
+torchvision
+ultralytics
+segmentation-models-pytorch
+onnx
+onnxruntime

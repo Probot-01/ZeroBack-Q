@@ -1,0 +1,156 @@
+"""Dataset download (plan 1.2 and 1.15). Data goes under raw/ (outside git).
+
+Scripted:   Sen1Floods11 (public GCS bucket), CloudSEN12-high (Hugging Face), SpaceNet 2 and 7
+            (public S3, labelled training releases only, Q7).
+By hand:    SSDD and HRSID are on Google Drive / Baidu only; `instructions()` prints the links,
+            and `register_archive()` checks and unpacks an archive you downloaded.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tarfile
+import zipfile
+from pathlib import Path
+
+import requests
+
+from .sources import cloudsen12
+
+# --------------------------------------------------------------------------- Sen1Floods11
+S1F_BUCKET = "sen1floods11"
+S1F_PREFIXES = ["v1.1/data/flood_events/HandLabeled/S2Hand/",
+                "v1.1/data/flood_events/HandLabeled/LabelHand/",
+                "v1.1/splits/flood_handlabeled/",
+                "v1.1/Sen1Floods11_Metadata.geojson"]
+
+
+def _gcs_list(bucket: str, prefix: str) -> list[dict]:
+    items, token = [], None
+    while True:
+        params = {"prefix": prefix, "maxResults": 1000}
+        if token:
+            params["pageToken"] = token
+        r = requests.get(f"https://storage.googleapis.com/storage/v1/b/{bucket}/o",
+                         params=params, timeout=60)
+        r.raise_for_status()
+        j = r.json()
+        items += j.get("items", [])
+        token = j.get("nextPageToken")
+        if not token:
+            return items
+
+
+def _http_get(url: str, dest: Path, chunk: int = 1 << 20) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    with requests.get(url, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(tmp, "wb") as f:
+            for block in r.iter_content(chunk):
+                f.write(block)
+    tmp.replace(dest)
+
+
+def download_sen1floods11(raw_dir: Path) -> None:
+    raw_dir = Path(raw_dir)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if shutil.which("gsutil"):
+        for p in S1F_PREFIXES:
+            src = f"gs://{S1F_BUCKET}/{p.rstrip('/')}"
+            dst = raw_dir / ("splits" if "splits" in p else "")
+            dst.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["gsutil", "-m", "-q", "cp", "-r", "-n", src, str(dst)], check=True)
+        return
+    for p in S1F_PREFIXES:
+        for it in _gcs_list(S1F_BUCKET, p):
+            name = it["name"]
+            rel = name.split("HandLabeled/")[-1] if "HandLabeled/" in name else \
+                "splits/" + name.split("splits/")[-1] if "splits/" in name else Path(name).name
+            dest = raw_dir / rel
+            if dest.exists() and dest.stat().st_size == int(it["size"]):
+                continue
+            _http_get(it["mediaLink"], dest)
+
+
+# ----------------------------------------------------------------------------- CloudSEN12
+CS12_REPO = "csaybar/CloudSEN12-high"
+CS12_PATCHES = {"train": 8490, "val": 535, "test": 975}
+
+
+def cloudsen12_storage_estimate() -> dict:
+    per_patch = {f: (512 * 512 * (1 if f.startswith("LABEL") else 2)) for f in cloudsen12.FILES
+                 if f.endswith(".dat")}
+    est = {s: n * sum(per_patch.values()) for s, n in CS12_PATCHES.items()}
+    est["total_GB"] = round(sum(est.values()) / 1e9, 1)
+    return est
+
+
+def download_cloudsen12(raw_dir: Path, splits=("train", "val", "test"), files=None) -> None:
+    from huggingface_hub import hf_hub_download
+    files = files or cloudsen12.FILES
+    for split in splits:
+        for f in files:
+            hf_hub_download(repo_id=CS12_REPO, repo_type="dataset", filename=f"{split}/{f}",
+                            local_dir=str(raw_dir))
+
+
+# ------------------------------------------------------------------------------- SpaceNet
+SPACENET_BASE = "https://spacenet-dataset.s3.amazonaws.com/"
+# Labelled releases only (Q7). The *_Test_public tarballs have no labels and are not used.
+SPACENET_KEYS = {
+    "sn7": ["spacenet/SN7_buildings/tarballs/SN7_buildings_train.tar.gz"],
+    "sn7_sample": ["spacenet/SN7_buildings/tarballs/SN7_buildings_train_sample.tar.gz"],
+    "sn2": [f"spacenet/SN2_buildings/tarballs/SN2_buildings_train_{aoi}.tar.gz"
+            for aoi in ("AOI_2_Vegas", "AOI_3_Paris", "AOI_4_Shanghai", "AOI_5_Khartoum")],
+}
+
+
+def download_spacenet(raw_dir: Path, which: str = "sn7", extract: bool = True) -> list[Path]:
+    out = []
+    for key in SPACENET_KEYS[which]:
+        dest = Path(raw_dir) / Path(key).name
+        if not dest.exists():
+            _http_get(SPACENET_BASE + key, dest)
+        if extract:
+            with tarfile.open(dest) as t:
+                t.extractall(Path(raw_dir), filter="data")
+        out.append(dest)
+    return out
+
+
+# --------------------------------------------------------------------------- SSDD, HRSID
+MANUAL = {
+    "ssdd": ("Official SSDD release (Zhang et al., Remote Sens. 2021)",
+             ["https://drive.google.com/file/d/1glNJUGotrbEyk43twwB9556AdngJsynZ/view",
+              "https://pan.baidu.com/s/1Lpg28ZvMSgNXq00abHMZ5Q (password 2021)"]),
+    "hrsid": ("HRSID JPG release plus the inshore/offshore annotations (Wei et al., 2020)",
+              ["https://drive.google.com/open?id=1BZTU8Gyg20wqHXtBPFzRazn_lEdvhsbE  (JPG)",
+               "https://drive.google.com/file/d/1NY3ovgc-woDlNoQdyqzRB3t9McOBH5Ms/view  "
+               "(inshore/offshore)"]),
+}
+
+
+def instructions(dataset: str) -> str:
+    title, links = MANUAL[dataset]
+    return (f"{title} cannot be fetched by script. Download:\n  " + "\n  ".join(links) +
+            f"\nthen run: python -m data.cli register --dataset {dataset} --archive <file>")
+
+
+def register_archive(archive: Path, raw_dir: Path) -> Path:
+    archive, raw_dir = Path(archive), Path(raw_dir)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if zipfile.is_zipfile(archive):
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(raw_dir)
+    elif tarfile.is_tarfile(archive):
+        with tarfile.open(archive) as t:
+            t.extractall(raw_dir, filter="data")
+    else:
+        raise ValueError(f"{archive}: not a zip or tar archive (unpack .rar by hand)")
+    from common.env import file_sha256
+    (raw_dir / "_archives.jsonl").open("a").write(json.dumps(
+        {"archive": archive.name, "bytes": archive.stat().st_size,
+         "sha256": file_sha256(archive)}) + "\n")
+    return raw_dir

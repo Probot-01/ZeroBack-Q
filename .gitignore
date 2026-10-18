@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/raw/
+/runs/*/
+!/runs/.gitkeep
+.pytest_cache/

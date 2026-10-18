@@ -1,0 +1,8 @@
+dataset: hrsid
+raw_dir: raw/hrsid
+out_dir: data/hrsid
+box_margin_px: 4
+val_stream: {fraction: 0.15, seed: 0}
+# P11: 3 clutter bins x inshore/offshore; HRSID may use 4.
+bins: {clutter_bins: 3, unsplit_groups: [], within_sensor: true, min_count: 10}
+calib: {max_size: 512}

@@ -1,0 +1,334 @@
+{
+  "dataset": "sen1floods11",
+  "pairs": {
+    "bolivia|test": {
+      "scene_id": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_test_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_test_with_shared_group": 0,
+        "examples": []
+      },
+      "scene_unit": {
+        "n_a": 12,
+        "n_b": 80,
+        "shared": 0,
+        "tiles_in_test_with_shared_scene_unit": 0,
+        "examples": []
+      },
+      "chips_touching_other_split": {
+        "tiles_in_test": 0,
+        "of": 90
+      }
+    },
+    "bolivia|train": {
+      "scene_id": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_train_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_train_with_shared_group": 0,
+        "examples": []
+      },
+      "scene_unit": {
+        "n_a": 12,
+        "n_b": 194,
+        "shared": 0,
+        "tiles_in_train_with_shared_scene_unit": 0,
+        "examples": []
+      },
+      "chips_touching_other_split": {
+        "tiles_in_train": 0,
+        "of": 252
+      }
+    },
+    "bolivia|valid": {
+      "scene_id": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_valid_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 1,
+        "n_b": 10,
+        "shared": 0,
+        "tiles_in_valid_with_shared_group": 0,
+        "examples": []
+      },
+      "scene_unit": {
+        "n_a": 12,
+        "n_b": 75,
+        "shared": 0,
+        "tiles_in_valid_with_shared_scene_unit": 0,
+        "examples": []
+      },
+      "chips_touching_other_split": {
+        "tiles_in_valid": 0,
+        "of": 89
+      }
+    },
+    "test|train": {
+      "scene_id": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_train_with_shared_scene_id": 252,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "group": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_train_with_shared_group": 252,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 80,
+        "n_b": 194,
+        "shared": 28,
+        "tiles_in_train_with_shared_scene_unit": 63,
+        "examples": [
+          "Ghana_c002",
+          "Ghana_c019",
+          "Ghana_c028",
+          "India_c031",
+          "India_c032",
+          "India_c049",
+          "Mekong_c062",
+          "Mekong_c066",
+          "Nigeria_c072",
+          "Pakistan_c080"
+        ]
+      },
+      "chips_touching_other_split": {
+        "tiles_in_train": 47,
+        "of": 252
+      }
+    },
+    "test|valid": {
+      "scene_id": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_valid_with_shared_scene_id": 89,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "group": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_valid_with_shared_group": 89,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 80,
+        "n_b": 75,
+        "shared": 13,
+        "tiles_in_valid_with_shared_scene_unit": 21,
+        "examples": [
+          "India_c031",
+          "India_c205",
+          "India_c207",
+          "India_c208",
+          "Nigeria_c072",
+          "Paraguay_c106",
+          "Spain_c141",
+          "Sri-Lanka_c147",
+          "Sri-Lanka_c160",
+          "Sri-Lanka_c239"
+        ]
+      },
+      "chips_touching_other_split": {
+        "tiles_in_valid": 18,
+        "of": 89
+      }
+    },
+    "train|valid": {
+      "scene_id": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_valid_with_shared_scene_id": 89,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "group": {
+        "n_a": 10,
+        "n_b": 10,
+        "shared": 10,
+        "tiles_in_valid_with_shared_group": 89,
+        "examples": [
+          "Ghana",
+          "India",
+          "Mekong",
+          "Nigeria",
+          "Pakistan",
+          "Paraguay",
+          "Somalia",
+          "Spain",
+          "Sri-Lanka",
+          "USA"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 194,
+        "n_b": 75,
+        "shared": 16,
+        "tiles_in_valid_with_shared_scene_unit": 26,
+        "examples": [
+          "India_c031",
+          "India_c034",
+          "India_c040",
+          "India_c048",
+          "India_c051",
+          "Mekong_c063",
+          "Nigeria_c072",
+          "Nigeria_c077",
+          "Paraguay_c097",
+          "Paraguay_c106"
+        ]
+      },
+      "chips_touching_other_split": {
+        "tiles_in_valid": 24,
+        "of": 89
+      }
+    }
+  },
+  "per_event_counts": {
+    "Bolivia": {
+      "bolivia": 15,
+      "test": 0,
+      "train": 0,
+      "valid": 0
+    },
+    "Ghana": {
+      "bolivia": 0,
+      "test": 11,
+      "train": 31,
+      "valid": 11
+    },
+    "India": {
+      "bolivia": 0,
+      "test": 14,
+      "train": 40,
+      "valid": 14
+    },
+    "Mekong": {
+      "bolivia": 0,
+      "test": 6,
+      "train": 18,
+      "valid": 6
+    },
+    "Nigeria": {
+      "bolivia": 0,
+      "test": 4,
+      "train": 10,
+      "valid": 4
+    },
+    "Pakistan": {
+      "bolivia": 0,
+      "test": 6,
+      "train": 16,
+      "valid": 6
+    },
+    "Paraguay": {
+      "bolivia": 0,
+      "test": 14,
+      "train": 39,
+      "valid": 14
+    },
+    "Somalia": {
+      "bolivia": 0,
+      "test": 6,
+      "train": 15,
+      "valid": 5
+    },
+    "Spain": {
+      "bolivia": 0,
+      "test": 6,
+      "train": 18,
+      "valid": 6
+    },
+    "Sri-Lanka": {
+      "bolivia": 0,
+      "test": 9,
+      "train": 24,
+      "valid": 9
+    },
+    "USA": {
+      "bolivia": 0,
+      "test": 14,
+      "train": 41,
+      "valid": 14
+    }
+  }
+}
