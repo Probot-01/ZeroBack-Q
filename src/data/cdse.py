@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import requests
+from requests.adapters import HTTPAdapter, Retry
 
 TOKEN_URL = ("https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/"
              "openid-connect/token")
@@ -37,6 +38,10 @@ class Session:
         self.username = username or os.environ["CDSE_USERNAME"]
         self.password = password or os.environ["CDSE_PASSWORD"]
         self.http = requests.Session()
+        # the catalogue rate-limits hard (429); back off and retry
+        self.http.mount("https://", HTTPAdapter(max_retries=Retry(
+            total=8, backoff_factor=5, status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=None)))
         self._token, self._expiry = None, 0.0
 
     def token(self) -> str:
@@ -161,24 +166,31 @@ def fetch_for_tiles(index_rows: list[dict], raw_dir: Path, window_days: int = 0,
     for row in index_rows:
         out = Path(raw_dir) / "l2a" / row["tile_id"]
         if (out / "meta.json").exists():
-            status.append({"tile_id": row["tile_id"], "status": "cached"})
+            status.append({"tile_id": row["tile_id"], "status": "cached",
+                           **json.loads((out / "meta.json").read_text())})
             continue
-        prods = search_l2a(sess.http, row["bbox"], row["date"], window_days)
-        best = choose_product(prods, row["bbox"])
-        if best is None:
-            status.append({"tile_id": row["tile_id"], "status": "no_collection1_l2a",
-                           "n_found": len(prods)})
-            continue
-        out.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory() as tmp:
-            files = fetch_granule_files(sess, best, Path(tmp))
-            resample_to_chip(files["AOT_20m"], row["image_path"], out / "aot.tif", nearest=False)
-            resample_to_chip(files["SCL_20m"], row["image_path"], out / "scl.tif", nearest=True)
-            sza = mean_sun_zenith(files["MTD_TL"])
-        meta = {"product_id": best["Name"].removesuffix(".SAFE"),
-                "processing_baseline": _attr(best, "processorVersion"),
-                "covers_chip": best["_covers_chip"], "mean_sun_zenith": sza,
-                "sensing_start": best.get("ContentDate", {}).get("Start")}
-        (out / "meta.json").write_text(json.dumps(meta, indent=2))
-        status.append({"tile_id": row["tile_id"], "status": "ok", **meta})
+        try:
+            status.append(_fetch_one(sess, row, out, window_days))
+        except Exception as e:  # network errors etc.: record and move on, rerun retries it
+            status.append({"tile_id": row["tile_id"], "status": "failed", "error": repr(e)})
     return status
+
+
+def _fetch_one(sess: Session, row: dict, out: Path, window_days: int) -> dict:
+    prods = search_l2a(sess.http, row["bbox"], row["date"], window_days)
+    best = choose_product(prods, row["bbox"])
+    if best is None:
+        return {"tile_id": row["tile_id"], "status": "no_collection1_l2a",
+                "n_found": len(prods)}
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        files = fetch_granule_files(sess, best, Path(tmp))
+        resample_to_chip(files["AOT_20m"], row["image_path"], out / "aot.tif", nearest=False)
+        resample_to_chip(files["SCL_20m"], row["image_path"], out / "scl.tif", nearest=True)
+        sza = mean_sun_zenith(files["MTD_TL"])
+    meta = {"product_id": best["Name"].removesuffix(".SAFE"),
+            "processing_baseline": _attr(best, "processorVersion"),
+            "covers_chip": best["_covers_chip"], "mean_sun_zenith": sza,
+            "sensing_start": best.get("ContentDate", {}).get("Start"), "source": "cdse"}
+    (out / "meta.json").write_text(json.dumps(meta, indent=2))
+    return {"tile_id": row["tile_id"], "status": "ok", **meta}

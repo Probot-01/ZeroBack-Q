@@ -94,7 +94,8 @@ def annotate(row, cfg: dict) -> dict:
     if not (l2a / "meta.json").exists():
         out.update(aot_mean=np.nan, aot_std=np.nan, aot_clear_px=0,
                    aot_status="missing_source", sza=np.nan, sza_source="missing_source",
-                   cloud_fraction=np.nan, product_id=None, processing_baseline=None)
+                   cloud_fraction=np.nan, product_id=None, processing_baseline=None,
+                   l2a_nodata_fraction=np.nan, l2a_source=None)
         return out
     meta = json.loads((l2a / "meta.json").read_text())
     with rasterio.open(l2a / "scl.tif") as r:
@@ -103,7 +104,9 @@ def annotate(row, cfg: dict) -> dict:
         aot = r.read(1).astype(np.float64) * AOT_SCALE
     clear = ~np.isin(scl, SCL_EXCLUDE)
     out.update(aot_over_clear(aot, clear))
-    out.update(cloud_fraction=float(np.isin(scl, SCL_CLOUD).mean()),
+    covered = scl != 0                       # 0 = outside the granule (chips on a granule edge)
+    out.update(cloud_fraction=float(np.isin(scl, SCL_CLOUD).sum() / max(covered.sum(), 1)),
+               l2a_nodata_fraction=float(1 - covered.mean()), l2a_source=meta.get("source"),
                sza=float(meta["mean_sun_zenith"]), sza_source="l2a_metadata",
                product_id=meta.get("product_id"),
                processing_baseline=meta.get("processing_baseline"))

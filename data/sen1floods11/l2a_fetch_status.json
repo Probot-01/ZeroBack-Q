@@ -1,0 +1,4457 @@
+[
+ {
+  "tile_id": "Ghana_103272",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_24858",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_147015",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_953791",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_154838",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_134751",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_61925",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_156478",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_144050",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_49890",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_97516",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_168875",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_141910",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_146222",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_11745",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_161233",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_7496",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_128663",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_264787",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_597288",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_8090",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYQ_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 20.661708727587,
+  "sensing_start": "2018-09-19T10:38:37.780000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_187318",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_362274",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_1089161",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_887131",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_247288",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_194723",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_26376",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_45911",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXQ_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.5035950588886,
+  "sensing_start": "2018-09-19T10:38:40.793000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_83200",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_135389",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "India_285297",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_1072277",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_324254",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_177319",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_391908",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_166709",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_534470",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_773682",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_956930",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_979278",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_664410",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_747970",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_207862",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_500266",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_179238",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_287642",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_774689",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_383430",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_373039",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDR_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.2397762638614,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_698338",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_1017769",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_981708",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_91379",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_59460",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_624341",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_566697",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_804466",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_103447",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_136196",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RER_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.4666078329984,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_842775",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_25540",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_56450",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_135434",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_652725",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_943439",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_73419",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_591549",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_273873",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_707886",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_265762",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RER_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.4666078329984,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_221789",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_52610",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_596495",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.1401417530038,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1439641",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1191208",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_774566",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_213094",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_119477",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_269835",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_846007",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1111068",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1282475",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_16233",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_342411",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1395593",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_922373",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3256488336823,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1396181",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3256488336823,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1248200",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_529525",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_143329",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.5065472470672,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_439488",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.5065472470672,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_707067",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGM_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.8908991025454,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_81933",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_35845",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_598959",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_952958",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3092661646851,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_78061",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3092661646851,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_600295",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.6763202284784,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_909806",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_132143",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYA_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.0583142694862,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_712873",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_35915",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_246510",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_667363",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_366265",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_548910",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_740461",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYA_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.0583142694862,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_211386",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_401863",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T43SBT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5718243345284,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_246718",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_474121",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T43SBT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5718243345284,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_65724",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYA_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.0583142694862,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_1036366",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_760290",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T43SBT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5718243345284,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_721886",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_62897",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_36015",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_12870",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JWN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.7000449759857,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_126224",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_215904",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_54421",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_247656",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_179624",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_1029042",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_246154",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_892933",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_11869",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_921838",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_24341",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_605682",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_997480",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_148318",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_191503",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_1076204",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_198534",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_470303",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_822142",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_795075",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.018547934643,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_339807",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_1056717",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_403081",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.018547934643,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_149787",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_36146",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_792268",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_482517",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_212687",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_791364",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_224845",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_149830",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_48673",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_44682",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_989230",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_225187",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_989553",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NML_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.7690648478648,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_93023",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_371421",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNL_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.9952763731941,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_230192",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_886726",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNL_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.9952763731941,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_992457",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_7931",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_195014",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_32375",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NML_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.7690648478648,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_1087508",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNH_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.2990807948496,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_295782",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_970508",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNL_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.9952763731941,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_626316",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_1068756",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_205466",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Spain_5923267",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SYH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.478908857295,
+  "sensing_start": "2019-09-18T11:00:28.588000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7786924",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7856615",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_4915752",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_2472849",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_8104659",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_5816638",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_2523247",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_6199994",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SYH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.478908857295,
+  "sensing_start": "2019-09-18T11:00:28.588000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_8154154",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_1167260",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_2938657",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_5678382",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_716716",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_3285448",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_8199661",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_337094",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_2594119",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Sri-Lanka_152185",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_55568",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_92824",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_847275",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_845821",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.66442075638,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_14484",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_1038087",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_178753",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_163406",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_233609",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_135713",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_748447",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_579082",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_916628",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_883641",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_52223",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_400518",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_523539",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_49764",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_653336",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_956740",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_249079",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_120804",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_551926",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "USA_994009",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_66026",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_11422",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_955053",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQH_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1000219634067,
+  "sensing_start": "2019-05-22T17:13:22.873000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_114964",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_693819",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_86502",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_438959",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_181263",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_605492",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_115033",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_375183",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_347609",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQJ_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.7680694488404,
+  "sensing_start": "2019-05-22T17:13:11.357000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_908474",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_211406",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_831672",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_664261",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_770353",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_217598",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_638521",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_387945",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_224165",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_231124",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQH_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.1000219634067,
+  "sensing_start": "2019-05-22T17:13:22.873000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_170264",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_58086",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_1010394",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_198411",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQJ_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.7680694488404,
+  "sensing_start": "2019-05-22T17:13:11.357000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_486103",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_260929",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_179917",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_84195",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_604222",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_354981",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_232060",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_655230",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_652955",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_1068362",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_806273",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_788696",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_348639",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_181503",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_5079",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_895194",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_868803",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_142312",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_234935",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_132163",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_495107",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_124834",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_1033830",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_277",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_308249",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.4190141156693,
+  "sensing_start": "2018-09-19T10:38:08.622000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "India_1050276",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_764946",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_118868",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_533192",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_180633",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_244057",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RER_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.4666078329984,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_691027",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_769408",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_1018317",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_869358",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_164336",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_70352",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_833266",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_1068117",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1149855",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3256488336823,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_977338",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.1401417530038,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_474783",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_293769",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1413877",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PXU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3256488336823,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_98310",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_31096",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.3092661646851,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_984831",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_1095404",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGK_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.149908733073,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_820924",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.5065472470672,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_43105",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_94095",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_210595",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T43SBT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5718243345284,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_1027214",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_336228",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_9684",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_305760",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_648632",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_172476",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_581976",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_284928",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_1019808",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_76868",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_252217",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_205585",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_7894",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_896458",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_657443",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_934240",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_153941",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_12849",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNH_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.2990807948496,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_256539",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNH_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.2990807948496,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_61368",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_649376",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNH_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.2990807948496,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_167787",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Spain_1199913",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_8372658",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7604243",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_6537196",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_4282030",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_8565131",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Sri-Lanka_85652",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_63307",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_612594",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_132922",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_236030",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_31559",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_236628",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.1437624368928,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_101973",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_321316",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "USA_826217",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_741073",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_275372",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQJ_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.7680694488404,
+  "sensing_start": "2019-05-22T17:13:11.357000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_19225",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_366607",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.6622492347916,
+  "sensing_start": "2019-05-22T17:13:07.714000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_308150",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.6622492347916,
+  "sensing_start": "2019-05-22T17:13:07.714000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_1039203",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_251323",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_1082482",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_225017",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_986268",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_646878",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_761032",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQJ_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 23.7680694488404,
+  "sensing_start": "2019-05-22T17:13:11.357000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_741178",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_313799",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_1078550",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_97059",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_359826",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_319168",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.0255454627628,
+  "sensing_start": "2018-09-19T10:38:23.209000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_866994",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PYQ_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 20.661708727587,
+  "sensing_start": "2018-09-19T10:38:37.780000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_406026",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_53713",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_83483",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXR_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.8566668956555,
+  "sensing_start": "2018-09-19T10:38:26.335000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_167233",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Ghana_141271",
+  "status": "cached",
+  "product_id": "S2A_MSIL2A_20180919T102021_N0500_R065_T30PXS_20230824T111443",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.2386939815167,
+  "sensing_start": "2018-09-19T10:38:11.698000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "India_900498",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_591317",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_747992",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_79637",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_952728",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_828067",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_570384",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_44475",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_80221",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.7660160672561,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_1018327",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_592446",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3170652177923,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_772630",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46RDR_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.2397762638614,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_631692",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REP_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.517419678634,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "India_399883",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20160812T041552_N0500_R090_T46REQ_20231022T100900",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.9794991122164,
+  "sensing_start": "2016-08-12T04:15:52.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_333434",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWV_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.0010941319915,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_45934",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_1443339",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_382276",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_254910",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Mekong_424793",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180804T031541_N0500_R118_T48PWU_20230801T033550",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.1775338651283,
+  "sensing_start": "2018-08-04T03:15:41.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_417184",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.6763202284784,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_225131",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PGL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.5065472470672,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_812045",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.6763202284784,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Nigeria_22088",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180920T095021_N0500_R079_T31PHL_20230710T050100",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 21.6763202284784,
+  "sensing_start": "2018-09-20T09:50:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_849790",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_664885",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_694942",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYB_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.5065081259223,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_70625",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42SYA_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.0583142694862,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_528249",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXT_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 16.7797374899042,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Pakistan_167553",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170628T055631_N0500_R091_T42RXU_20231023T034737",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 17.1040049154025,
+  "sensing_start": "2017-06-28T05:56:31.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_913449",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_280900",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.018547934643,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_790830",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_232281",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_271769",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWQ_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1747329696528,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_40936",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_1029191",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_59731",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_683296",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_34417",
+  "status": "no_collection1_l2a",
+  "n_found": 0
+ },
+ {
+  "tile_id": "Paraguay_868895",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KVP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.2556986845024,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_511199",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_80102",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21KWP_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.4219748680093,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Paraguay_651904",
+  "status": "ok",
+  "product_id": "S2B_MSIL2A_20181031T135109_N0500_R024_T21JVN_20230729T193724",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.5229044078849,
+  "sensing_start": "2018-10-31T13:51:09.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_699062",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_60129",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_685158",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_166342",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNK_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.4055806780522,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_94102",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNL_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.9952763731941,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Somalia_322855",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20180505T070621_N0500_R106_T38NNJ_20230723T103553",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.8406816717546,
+  "sensing_start": "2018-05-05T07:06:21.024000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Spain_6860600",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7558720",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_5650136",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SYH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.478908857295,
+  "sensing_start": "2019-09-18T11:00:28.588000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7370579",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_6095801",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Spain_7387658",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190918T105029_N0500_R051_T30SXH_20230805T131338",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 38.8456135445973,
+  "sensing_start": "2019-09-18T11:00:31.901000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Sri-Lanka_117737",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_1049830",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.66442075638,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_534068",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_922192",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.1437624368928,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_377277",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_649970",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_450918",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMM_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 26.3538140080917,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_849649",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NMN_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 25.8480104163161,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "Sri-Lanka_713926",
+  "status": "ok",
+  "product_id": "S2A_MSIL2A_20170528T050611_N0500_R076_T44NNP_20230909T064957",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 24.6440488242525,
+  "sensing_start": "2017-05-28T05:06:11.026000Z",
+  "source": "cdse"
+ },
+ {
+  "tile_id": "USA_905409",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_430764",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_350244",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_527077",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_933610",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_66511",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15TUE_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.832843546971,
+  "sensing_start": "2019-05-22T17:12:48.682000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_519181",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_778194",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.3702173398573,
+  "sensing_start": "2019-05-22T17:13:17.458000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_67102",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.6622492347916,
+  "sensing_start": "2019-05-22T17:13:07.714000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_1049586",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_595451",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T14SQH_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.1000219634067,
+  "sensing_start": "2019-05-22T17:13:22.873000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_670826",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_504150",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15SUD_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 23.0963148186567,
+  "sensing_start": "2019-05-22T17:13:03.070000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "USA_758178",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20190522T165859_N0500_R069_T15STC_20221218T061647",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 22.95116208948,
+  "sensing_start": "2019-05-22T17:13:20.848000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_103757",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_129334",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_195474",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKJ_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.8155682308982,
+  "sensing_start": "2018-02-15T14:36:52.809000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_23014",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_233925",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LLL_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.0476531489461,
+  "sensing_start": "2018-02-15T14:36:20.693000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_242570",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKL_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.9349797949383,
+  "sensing_start": "2018-02-15T14:36:24.453000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_290290",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKL_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.9349797949383,
+  "sensing_start": "2018-02-15T14:36:24.453000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_294583",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LLM_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.1486262318713,
+  "sensing_start": "2018-02-15T14:36:06.245000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_312675",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKJ_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 28.8155682308982,
+  "sensing_start": "2018-02-15T14:36:52.809000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_314919",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_360519",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKL_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.9349797949383,
+  "sensing_start": "2018-02-15T14:36:24.453000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_379434",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKJ_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 28.8155682308982,
+  "sensing_start": "2018-02-15T14:36:52.809000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_432776",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_60373",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LKK_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": false,
+  "mean_sun_zenith": 28.8618436751696,
+  "sensing_start": "2018-02-15T14:36:38.049000Z",
+  "source": "earth-search"
+ },
+ {
+  "tile_id": "Bolivia_76104",
+  "status": "cached",
+  "product_id": "S2B_MSIL2A_20180215T142849_N0500_R053_T20LLL_20230915T012540",
+  "processing_baseline": "05.00",
+  "covers_chip": true,
+  "mean_sun_zenith": 28.0476531489461,
+  "sensing_start": "2018-02-15T14:36:20.693000Z",
+  "source": "earth-search"
+ }
+]

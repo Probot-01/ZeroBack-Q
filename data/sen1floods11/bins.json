@@ -7,20 +7,144 @@
     {
       "name": "aot",
       "variable": "aot_mean",
-      "status": "not built",
-      "reason": "0 test tiles with AOT ok"
+      "edges": [
+        0.0630853019861099,
+        0.18980786576265174,
+        0.2565895040107634,
+        0.35372071057046434,
+        1.167
+      ],
+      "n_bins_requested": 4,
+      "n_bins": 4,
+      "test_counts": [
+        20,
+        19,
+        19,
+        20
+      ],
+      "test_ranges": [
+        [
+          0.0630853019861099,
+          0.18897673013400654
+        ],
+        [
+          0.19230127264858737,
+          0.2565737091664817
+        ],
+        [
+          0.2566052988550451,
+          0.3532504478170589
+        ],
+        [
+          0.3538774648215995,
+          1.167
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
     },
     {
       "name": "sza",
       "variable": "sza",
-      "status": "not built",
-      "reason": "0 test tiles with sun angle"
+      "edges": [
+        16.7797374899042,
+        22.0010941319915,
+        22.95116208948,
+        24.4055806780522,
+        38.8456135445973
+      ],
+      "n_bins_requested": 4,
+      "n_bins": 4,
+      "test_counts": [
+        23,
+        22,
+        23,
+        21
+      ],
+      "test_ranges": [
+        [
+          16.7797374899042,
+          22.0010941319915
+        ],
+        [
+          22.1775338651283,
+          22.95116208948
+        ],
+        [
+          23.0963148186567,
+          24.4055806780522
+        ],
+        [
+          24.5229044078849,
+          38.8456135445973
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
     }
   ],
   "coverage": {
-    "bin_aot": {},
+    "bin_aot": {
+      "0": {
+        "official_holdout": 15,
+        "official_val": 23,
+        "test": 20,
+        "train": 42,
+        "val_stream": 9
+      },
+      "1": {
+        "official_holdout": 0,
+        "official_val": 14,
+        "test": 19,
+        "train": 46,
+        "val_stream": 11
+      },
+      "2": {
+        "official_holdout": 0,
+        "official_val": 26,
+        "test": 19,
+        "train": 61,
+        "val_stream": 11
+      },
+      "3": {
+        "official_holdout": 0,
+        "official_val": 16,
+        "test": 20,
+        "train": 36,
+        "val_stream": 7
+      }
+    },
     "bin_aot_val_stream_missing": [],
-    "bin_sza": {},
+    "bin_sza": {
+      "0": {
+        "official_holdout": 0,
+        "official_val": 31,
+        "test": 23,
+        "train": 54,
+        "val_stream": 14
+      },
+      "1": {
+        "official_holdout": 0,
+        "official_val": 14,
+        "test": 22,
+        "train": 47,
+        "val_stream": 10
+      },
+      "2": {
+        "official_holdout": 0,
+        "official_val": 17,
+        "test": 23,
+        "train": 54,
+        "val_stream": 8
+      },
+      "3": {
+        "official_holdout": 15,
+        "official_val": 27,
+        "test": 21,
+        "train": 56,
+        "val_stream": 9
+      }
+    },
     "bin_sza_val_stream_missing": []
   }
 }

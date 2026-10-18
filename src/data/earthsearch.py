@@ -17,6 +17,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
 from shapely.geometry import box, shape
 
 from .cdse import MIN_BASELINE, mean_sun_zenith, resample_to_chip
@@ -64,33 +65,44 @@ def choose_item(items: list[dict], bbox: list[float]) -> dict | None:
 
 def fetch_for_tiles(index_rows: list[dict], raw_dir: Path, window_days: int = 0,
                     http: requests.Session | None = None) -> list[dict]:
-    http = http or requests.Session()
+    if http is None:
+        http = requests.Session()
+        http.mount("https://", HTTPAdapter(max_retries=requests.adapters.Retry(
+            total=5, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=None)))
     status = []
     for row in index_rows:
         out = Path(raw_dir) / "l2a" / row["tile_id"]
         if (out / "meta.json").exists():
-            status.append({"tile_id": row["tile_id"], "status": "cached"})
+            status.append({"tile_id": row["tile_id"], "status": "cached",
+                           **json.loads((out / "meta.json").read_text())})
             continue
-        items = search_l2a(http, row["bbox"], row["date"], window_days)
-        best = choose_item(items, row["bbox"])
-        if best is None:
-            status.append({"tile_id": row["tile_id"], "status": "no_collection1_l2a",
-                           "n_found": len(items)})
-            continue
-        out.mkdir(parents=True, exist_ok=True)
-        resample_to_chip("/vsicurl/" + _asset(best, "aot", "AOT"), row["image_path"],
-                         out / "aot.tif", nearest=False)
-        resample_to_chip("/vsicurl/" + _asset(best, "scl", "SCL"), row["image_path"],
-                         out / "scl.tif", nearest=True)
-        with tempfile.TemporaryDirectory() as tmp:
-            mtd = Path(tmp) / "MTD_TL.xml"
-            mtd.write_bytes(http.get(_asset(best, "granule_metadata"), timeout=120).content)
-            sza = mean_sun_zenith(mtd)
-        pr = best["properties"]
-        meta = {"product_id": pr.get("s2:product_uri", best["id"]).removesuffix(".SAFE"),
-                "processing_baseline": pr.get("s2:processing_baseline"),
-                "covers_chip": best["_covers_chip"], "mean_sun_zenith": sza,
-                "sensing_start": pr.get("datetime"), "source": "earth-search"}
-        (out / "meta.json").write_text(json.dumps(meta, indent=2))
-        status.append({"tile_id": row["tile_id"], "status": "ok", **meta})
+        try:
+            status.append(_fetch_one(http, row, out, window_days))
+        except Exception as e:  # network errors etc.: record and move on, rerun retries it
+            status.append({"tile_id": row["tile_id"], "status": "failed", "error": repr(e)})
     return status
+
+
+def _fetch_one(http: requests.Session, row: dict, out: Path, window_days: int) -> dict:
+    items = search_l2a(http, row["bbox"], row["date"], window_days)
+    best = choose_item(items, row["bbox"])
+    if best is None:
+        return {"tile_id": row["tile_id"], "status": "no_collection1_l2a",
+                "n_found": len(items)}
+    out.mkdir(parents=True, exist_ok=True)
+    resample_to_chip("/vsicurl/" + _asset(best, "aot", "AOT"), row["image_path"],
+                     out / "aot.tif", nearest=False)
+    resample_to_chip("/vsicurl/" + _asset(best, "scl", "SCL"), row["image_path"],
+                     out / "scl.tif", nearest=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        mtd = Path(tmp) / "MTD_TL.xml"
+        mtd.write_bytes(http.get(_asset(best, "granule_metadata"), timeout=120).content)
+        sza = mean_sun_zenith(mtd)
+    pr = best["properties"]
+    meta = {"product_id": pr.get("s2:product_uri", best["id"]).removesuffix(".SAFE"),
+            "processing_baseline": pr.get("s2:processing_baseline"),
+            "covers_chip": best["_covers_chip"], "mean_sun_zenith": sza,
+            "sensing_start": pr.get("datetime"), "source": "earth-search"}
+    (out / "meta.json").write_text(json.dumps(meta, indent=2))
+    return {"tile_id": row["tile_id"], "status": "ok", **meta}
