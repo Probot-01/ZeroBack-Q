@@ -1,7 +1,9 @@
 # ZeroBack-Q research code
 
-Code for the ZeroBack-Q implementation plan (2026-10-18). This first drop covers **M1, the data
-pipeline**: plan tasks 1.1 to 1.4b, plus the SpaceNet download from 1.15. Task IDs below refer
+Code for the ZeroBack-Q implementation plan (2026-10-18). It covers **M1, the data pipeline**
+(plan tasks 1.1 to 1.4b, plus the SpaceNet download from 1.15) and the method code that does
+not need the data: the quantization library (1.6), the ZeroBack-Q core (1.7), the evaluation
+harness (1.8) and the stream generator (2.1, code only). Task IDs below refer
 to the implementation plan; D, P, Q and G IDs refer to methodology v2.
 
 ## Layout (plan 9.1)
@@ -13,6 +15,10 @@ data/<dataset>/               annotations.parquet, splits.json, bins.json, calib
 data/analysis_plan_v1.md      draft; tagged with the bins before any quantized evaluation (1.4b)
 src/common/                   configs, seeds, run records, stream snapshots (1.1)
 src/data/                     download, loaders, annotation, splits, bins, calibration (1.2-1.4b)
+src/quant/                    affine quantizer, MSE/min-max calibrators, BN folding, placement (1.6)
+src/zbq/                      ZeroBack-Q: P2, k*, Eqs. 13-38 with A1-A6, attach to a model (1.7)
+src/eval/                     mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
+src/streams/                  per-bin, mixed, ramp, step and burst streams (2.1)
 tests/                        unit tests and an end-to-end run on synthetic copies of each dataset
 runs/                         one folder per run with record.json; runs/index.csv lists them
 log/                          dated research log
@@ -24,7 +30,7 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 15 tests
+python -m pytest                                    # 41 tests
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from CDSE (needs an account)

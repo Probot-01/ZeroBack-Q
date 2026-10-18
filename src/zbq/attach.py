@@ -1,0 +1,67 @@
+"""Attach ZeroBack-Q to every quantizer of a QuantModel (plan 1.12, code side).
+
+Ground stage: one pass over the calibration tiles collects, per quantizer, the per-tile
+statistics whose means initialise ZeroBack-Q (Algorithm 1, line 1). The quantizer's signedness
+comes from the calibration minimum (unsigned when it is >= 0, so alpha is pinned at 0, Eq. 30).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import replace
+
+import torch
+
+from quant.qmodel import QuantModel
+
+from .core import ZBQ, ZBQConfig, _flat, tile_quantiles, tile_stats
+
+
+@torch.no_grad()
+def attach(qm: QuantModel, calib_tiles, cfg: ZBQConfig, n_streams: int = 1) -> dict[str, ZBQ]:
+    """calib_tiles: iterable of (1, C, H, W) or (B, C, H, W) inputs; each image is one tile."""
+    sums: dict[str, dict[str, torch.Tensor]] = {n: {} for n in qm.quantizers()}
+    counts = {n: 0 for n in qm.quantizers()}
+    allq = torch.ones(1, dtype=torch.bool)
+    qs = qm.quantizers()
+
+    def tap(name, x):
+        a = qs[name]
+        f = _flat(x, a.per_channel)
+        m, v, g = tile_stats(f)
+        signed = allq.expand(f.shape[1])
+        qh, _ = tile_quantiles(f, cfg.p, ~signed, cfg.p2_subsample)
+        _, ql = tile_quantiles(f, cfg.p, signed, cfg.p2_subsample)
+        vals = {"m": m, "v": v, "g": g, "q": qh, "q_lo": ql, "lo": f.amin(dim=-1)}
+        acc = sums[name]
+        for k, val in vals.items():
+            val = val.double()[0].cpu()
+            acc[k] = (torch.minimum(acc[k], val) if k == "lo" and k in acc
+                      else acc[k] + val if k in acc else val)
+        counts[name] += 1
+
+    for a in qm.quantizers().values():
+        a.tap = tap
+    qm.set_mode("fp32", weights=True)
+    for x in calib_tiles:
+        for i in range(x.shape[0]):
+            qm.model(x[i:i + 1])
+    for a in qm.quantizers().values():
+        a.tap = None
+
+    out = {}
+    for name, a in qm.quantizers().items():
+        acc, n = sums[name], counts[name]
+        unsigned = acc["lo"] >= 0
+        stats = {k: acc[k] / n for k in ("m", "v", "g", "q", "q_lo")}
+        stats["q_lo"] = torch.where(unsigned, torch.full_like(stats["q_lo"], -math.inf),
+                                    stats["q_lo"])
+        c = replace(cfg, bits=a.bits, per_channel=a.per_channel)
+        z = ZBQ(c, unsigned, n_streams)
+        if c.init == "given":
+            z.init_from_calibration(stats, a.scale, a.zero)
+        else:
+            z.init_from_calibration(stats)
+        a.zbq = z
+        out[name] = z
+    qm.set_mode("zbq", weights=True)
+    return out
