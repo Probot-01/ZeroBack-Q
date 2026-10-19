@@ -13,7 +13,7 @@ import torch
 
 from quant.qmodel import QuantModel
 
-from .core import ZBQ, ZBQConfig, _flat, tile_quantiles, tile_stats
+from .core import ZBQ, ZBQConfig, _flat, flush, tile_quantiles, tile_stats
 
 
 @torch.no_grad()
@@ -28,9 +28,7 @@ def attach(qm: QuantModel, calib_tiles, cfg: ZBQConfig, n_streams: int = 1) -> d
         a = qs[name]
         f = _flat(x, a.per_channel)
         m, v, g = tile_stats(f)
-        signed = allq.expand(f.shape[1])
-        qh, _ = tile_quantiles(f, cfg.p, ~signed, cfg.p2_subsample)
-        _, ql = tile_quantiles(f, cfg.p, signed, cfg.p2_subsample)
+        qh, ql = tile_quantiles(f, cfg.p, allq.expand(f.shape[1]), cfg.p2_subsample)
         vals = {"m": m, "v": v, "g": g, "q": qh, "q_lo": ql, "lo": f.amin(dim=-1)}
         acc = sums[name]
         for k, val in vals.items():
@@ -64,4 +62,20 @@ def attach(qm: QuantModel, calib_tiles, cfg: ZBQConfig, n_streams: int = 1) -> d
         a.zbq = z
         out[name] = z
     qm.set_mode("zbq", weights=True)
+    return out
+
+
+@torch.no_grad()
+def zbq_forward(qm: QuantModel, x: torch.Tensor) -> torch.Tensor:
+    """One tile through a model in "zbq" mode with every quantizer's P^2 run as a single call
+    after the forward pass (`core.flush`). Same output and same state as `qm(x)`."""
+    zs = [a.zbq for a in qm.quantizers().values() if a.zbq is not None]
+    for z in zs:
+        z.defer = True
+    try:
+        out = qm(x)
+    finally:
+        for z in zs:
+            z.defer = False
+    flush(zs)
     return out
