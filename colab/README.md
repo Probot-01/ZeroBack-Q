@@ -17,6 +17,11 @@ Make a folder `GRSS` in My Drive with:
 | `GRSS/raw/sen1floods11.zip` | your `raw\sen1floods11` folder, zipped | ~1 GB |
 | `GRSS/raw/cloudsen12/` | made by the notebook (Hugging Face download), or your own copy | ~76 GB |
 
+Free Google Drive is 15 GB: enough for the three small datasets (~3 GB), not for CloudSEN12.
+CloudSEN12 needs a Google One plan with at least 100 GB; the notebook then downloads it from
+Hugging Face inside Colab (no upload from your computer), and `VERIFY = True` checks it
+against the sha256 values your own copy gave in `data/manifest.csv`.
+
 The notebook writes `GRSS/env/requirements-train.lock` (first session) and `GRSS/runs/`
 (all training output). The zips are unpacked onto the Colab disk each session, which takes a
 minute or two; CloudSEN12 is too big for the Colab disk and is read from Drive by memmap.
