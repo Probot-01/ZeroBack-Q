@@ -32,7 +32,7 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # TESTCOUNT tests
+python -m pytest                                    # 138 tests (2 more need a GPU)
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
@@ -151,13 +151,30 @@ What other code relies on:
 - **Inputs**: YOLOv8 takes the grey SAR image repeated to 3 channels, letterboxed to `imgsz`
   (pad 114) and divided by 255, as Ultralytics does (`train.models.detect`). The U-Net takes
   the 13 L1C bands standardised with `norm.json` (`train.data.normalise`), NaN set to 0.
+  SpaceNet (trained in 2.9) uses the same code with the 3 RGB bands of its `norm.json`, roles
+  `train`/`val`/`test`, and its masks with 255 (no data) read as the ignore label -1. Tiles
+  whose sides do not divide by 32 (SN7 has 1023-pixel sides, SN2 is 650 x 650) are padded at
+  the bottom and right with 0 in the input and -1 in the label, so the padding counts in
+  neither the loss nor mIoU. CloudSEN12 and Sen1Floods11 (512 x 512) are not padded.
 - **Inference**: `train.models.detect(model, images, imgsz)` (Ultralytics validation defaults
   conf 0.001, IoU 0.7, 300 boxes; boxes in original pixels) and `train.models.segment(model,
   x)`. Both accept a `QuantModel`, so FP32 and every quantized condition share one path.
+  When the `QuantModel` is in ZeroBack-Q mode, images go through `zbq.attach.zbq_forward`
+  one step at a time (one tile per stream, in the order given), so the P^2 work of all layers
+  runs as one batched call per tile.
 - **Run ID**: `fp32_train__<dataset>__<model>__fp32__na__fp32__na__<seed>`.
 - **metrics.json** per run: `{role: {n_tiles, all, bins: {bin column: {bin label: metrics}}}}`
   for the validation role, `test` and (Sen1Floods11) `official_holdout`, scored with
   `eval.detection` / `eval.segmentation`. Segmentation adds `per_tile_mIoU` by tile_id.
+  SpaceNet's groups are `side` (`calib` = the control set, `stream` = the stream set) and
+  `condition` (month or city) instead of severity bins.
+
+`tests/test_integration.py` checks these hand-offs across the data pipeline, SpaceNet,
+training and ZeroBack-Q together: training reads exactly the roles and bins the data
+pipeline writes, a registered checkpoint runs ZeroBack-Q through `detect` and `segment`, the
+batched P^2 gives the same outputs and state as the per-layer path and the earlier numpy P^2
+inside the full YOLOv8n and U-Net, and run IDs, `metrics.json`, the registry and
+`runs/index.csv` agree.
 
 Choices made where the documents leave a gap (each one config line):
 

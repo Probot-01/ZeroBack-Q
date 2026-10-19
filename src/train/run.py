@@ -35,6 +35,8 @@ def load_cfgs(dataset: str, config: str | None = None) -> tuple[dict, dict]:
     data_cfg = load_config(resolve(cfg["data_config"]))
     data_cfg["raw_dir"] = str(resolve(data_cfg["raw_dir"]))
     data_cfg["out_dir"] = str(resolve(data_cfg["out_dir"]))
+    if "prepared_dir" in data_cfg:                       # SpaceNet masks
+        data_cfg["prepared_dir"] = str(resolve(data_cfg["prepared_dir"]))
     return cfg, data_cfg
 
 

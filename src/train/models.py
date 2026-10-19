@@ -97,10 +97,36 @@ def preprocess_spec(family: str, *, imgsz: int | None = None, norm: dict | None 
         return {"kind": "letterbox_255", "imgsz": int(imgsz), "pad_value": 114,
                 "channels": "grey repeated to 3"}
     return {"kind": "band_standardise", "mean": list(norm["mean"]), "std": list(norm["std"]),
-            "nan_to": 0.0, "bands": 13}
+            "nan_to": 0.0, "bands": len(norm["mean"])}
 
 
 # ------------------------------------------------------------------------ inference path
+def _zbq_streams(model: nn.Module) -> int | None:
+    """Number of streams when `model` is a QuantModel in "zbq" mode, else None."""
+    from quant.qmodel import QuantModel
+    if not isinstance(model, QuantModel):
+        return None
+    zs = [a.zbq for a in model.quantizers().values() if a.mode == "zbq" and a.zbq is not None]
+    return zs[0].S if zs else None
+
+
+def forward(model: nn.Module, x: torch.Tensor):
+    """model(x), except for a QuantModel in "zbq" mode: there each of the S streams takes one
+    tile per step, so x is fed S images at a time, in order, through `zbq.attach.zbq_forward`
+    (one batched P^2 call per step). With one stream, image i is tile i of that stream."""
+    s = _zbq_streams(model)
+    if s is None:
+        return model(x)
+    from zbq.attach import zbq_forward
+    if x.shape[0] % s:
+        raise ValueError(f"ZeroBack-Q runs {s} streams; a batch of {x.shape[0]} images does "
+                         "not split into whole steps")
+    outs = [zbq_forward(model, x[i:i + s]) for i in range(0, x.shape[0], s)]
+    if isinstance(outs[0], (list, tuple)):          # YOLOv8 eval output: (pred, feature maps)
+        return (torch.cat([o[0] for o in outs]),)
+    return torch.cat(outs)
+
+
 def letterbox(img: np.ndarray, imgsz: int, pad_value: int = 114):
     """Square letterbox as Ultralytics does it. Returns (CHW float tensor 0..1, ratio, (dw, dh))."""
     import cv2
@@ -141,7 +167,7 @@ def detect(model: nn.Module, images: list[np.ndarray], imgsz: int, conf: float =
         chunk = images[s:s + batch]
         prep = [letterbox(im, imgsz) for im in chunk]
         x = torch.stack([p[0] for p in prep]).to(next(model.parameters()).device)
-        y = model(x)
+        y = forward(model, x)
         y = y[0] if isinstance(y, (list, tuple)) else y
         dets = non_max_suppression(y, conf_thres=conf, iou_thres=iou, max_det=max_det)
         for d, (_, r, (pl, pt)), im in zip(dets, prep, chunk):
@@ -158,8 +184,8 @@ def detect(model: nn.Module, images: list[np.ndarray], imgsz: int, conf: float =
 
 @torch.no_grad()
 def segment(model: nn.Module, x: torch.Tensor) -> torch.Tensor:
-    """Class map (B, H, W) from normalised (B, 13, H, W) input."""
-    return model(x.to(next(model.parameters()).device)).argmax(1).cpu()
+    """Class map (B, H, W) from normalised (B, bands, H, W) input."""
+    return forward(model, x.to(next(model.parameters()).device)).argmax(1).cpu()
 
 
 def describe(arch_key: str, **extra: Any) -> tuple[str, dict]:

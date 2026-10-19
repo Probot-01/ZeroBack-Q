@@ -39,9 +39,10 @@ def train_unet(dataset: str, cfg: dict, data_cfg: dict, table: pd.DataFrame, nor
     "best_epoch": int, "arch": dict}."""
     recipe = cfg["recipe"]
     n_cls = tdata.SEG_CLASSES[dataset]
-    family, arch = models.describe(arch_key, in_channels=13, classes=n_cls)
+    bands = len(norm["mean"])          # 13 L1C bands, or 3 RGB for SpaceNet
+    family, arch = models.describe(arch_key, in_channels=bands, classes=n_cls)
     set_seed(seed)
-    model = models.build_unet(arch["encoder"], 13, n_cls,
+    model = models.build_unet(arch["encoder"], bands, n_cls,
                               pretrained=cfg["model"].get("pretrained", True)).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=float(recipe["lr"]),
                            weight_decay=float(recipe.get("weight_decay", 0.0)))

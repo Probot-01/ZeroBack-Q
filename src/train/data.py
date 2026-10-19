@@ -9,6 +9,11 @@ What training reads from data/<dataset>/:
 
 Image and label paths are rebuilt from the raw folder with the dataset's own indexer, so the
 same data/ folder works on any machine. Tiles are joined by tile_id.
+
+SpaceNet 2 and 7 (plan 1.15, trained in 2.9) use roles train/val/test, masks from
+<prepared_dir>/masks/<tile_id>.png with 255 as no data (read here as IGNORE_INDEX), RGB input
+(3 bands, from norm.json), and the `side` (calib or stream) and `condition` columns of
+tiles.parquet as their groups for per-group metrics.
 """
 from __future__ import annotations
 
@@ -20,14 +25,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data import sources
+from data import sources, spacenet
 from data.sources import cloudsen12, sen1floods11
 
 # Validation role per dataset: the official validation split where one exists, otherwise the
 # validation stream (SSDD and HRSID publish no validation split).
 VAL_ROLE = {"sen1floods11": "official_val", "cloudsen12": "official_val",
-            "ssdd": "val_stream", "hrsid": "val_stream"}
-BIN_COLUMNS = {"optical": ["bin_aot", "bin_sza"], "sar": ["bin_clutter"]}
+            "ssdd": "val_stream", "hrsid": "val_stream",
+            "spacenet7": "val", "spacenet2": "val"}
+BIN_COLUMNS = {"optical": ["bin_aot", "bin_sza"], "sar": ["bin_clutter"],
+               "spacenet": ["side", "condition"]}
+
+
+def kind(dataset: str) -> str:
+    """Which BIN_COLUMNS group a dataset's per-bin metrics use."""
+    return "spacenet" if dataset in spacenet.DATASETS else sources.get(dataset)["kind"]
 
 
 def load_json(path: Path) -> dict:
@@ -37,6 +49,8 @@ def load_json(path: Path) -> dict:
 def tile_table(dataset: str, data_cfg: dict) -> pd.DataFrame:
     """One row per tile: the raw index joined with roles (splits.json) and bins (tiles.parquet)."""
     out_dir = Path(data_cfg["out_dir"])
+    if dataset in spacenet.DATASETS:
+        return _spacenet_table(dataset, data_cfg)
     idx = sources.get(dataset)["index"](data_cfg)
     splits = load_json(out_dir / "splits.json")
     role = {t: r for r, ids in splits["roles"].items() for t in ids}
@@ -54,18 +68,49 @@ def tile_table(dataset: str, data_cfg: dict) -> pd.DataFrame:
     return idx.reset_index(drop=True)
 
 
+def _spacenet_table(dataset: str, data_cfg: dict) -> pd.DataFrame:
+    """SpaceNet: the raw index (image and label paths on this machine) joined with role, side
+    and condition from tiles.parquet; masks are looked up in <prepared_dir>/masks."""
+    out_dir = Path(data_cfg["out_dir"])
+    idx, _ = spacenet.index(dataset, data_cfg)
+    t = pd.read_parquet(out_dir / "tiles.parquet", columns=["tile_id", "role", "side",
+                                                             "condition", "height", "width"])
+    idx = idx.drop(columns=[c for c in ("side", "condition") if c in idx]).merge(
+        t, on="tile_id", how="left")
+    missing = idx["role"].isna().sum()
+    if missing:
+        raise ValueError(f"{dataset}: {missing} raw tiles are not in tiles.parquet; rerun "
+                         "`data.cli all` or check raw_dir")
+    sp = load_json(out_dir / "splits.json")
+    role = {t: r for r, ids in sp["roles"].items() for t in ids}
+    if idx["tile_id"].map(role).ne(idx["role"]).any():
+        raise ValueError(f"{dataset}: tiles.parquet and splits.json disagree on roles")
+    masks = Path(data_cfg["prepared_dir"]) / "masks"
+    idx["mask_path"] = [str(masks / f"{t}.png") for t in idx["tile_id"]]
+    return idx.reset_index(drop=True)
+
+
 def roles(df: pd.DataFrame, *names: str) -> pd.DataFrame:
     return df[df["role"].isin(names)].reset_index(drop=True)
 
 
 # ------------------------------------------------------------------------- segmentation
-SEG_CLASSES = {"cloudsen12": 4, "sen1floods11": 2}   # CloudSEN12: clear/thick/thin/shadow
+SEG_CLASSES = {"cloudsen12": 4, "sen1floods11": 2,   # CloudSEN12: clear/thick/thin/shadow
+               "spacenet7": 2, "spacenet2": 2}       # SpaceNet: background/building
 IGNORE_INDEX = -1                                     # Sen1Floods11 no-data label
+SIZE_MULTIPLE = 32   # U-Net input sides must divide by 32 (SN7 has 1023-pixel sides, SN2 650)
 
 
 def read_seg(dataset: str, row: dict, data_cfg: dict) -> tuple[np.ndarray, np.ndarray]:
-    """(13, H, W) float32 L1C reflectance x 10000 and (H, W) int64 label, -1 = ignore."""
-    if dataset == "cloudsen12":
+    """(bands, H, W) float32 and (H, W) int64 label, -1 = ignore. Bands: 13 L1C reflectance
+    x 10000 (CloudSEN12, Sen1Floods11) or 3 RGB as stored (SpaceNet, mask 255 -> -1)."""
+    if dataset in spacenet.DATASETS:
+        from PIL import Image
+        x = spacenet.read_image(row)
+        with Image.open(row["mask_path"]) as im:
+            y = np.asarray(im, np.int64)
+        y = np.where(y == spacenet.IGNORE, IGNORE_INDEX, y)
+    elif dataset == "cloudsen12":
         x = cloudsen12.read_image(row, data_cfg)
         y = cloudsen12.read_label(row, data_cfg)
     elif dataset == "sen1floods11":
@@ -82,6 +127,19 @@ def normalise(x: np.ndarray, norm: dict) -> np.ndarray:
     std = np.asarray(norm["std"], np.float32)[:, None, None]
     z = (x - mean) / np.maximum(std, 1e-6)
     return np.nan_to_num(z, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+
+
+def pad_to_multiple(x: np.ndarray, y: np.ndarray, m: int = SIZE_MULTIPLE):
+    """Pad the bottom and right edges up to a multiple of m: x with 0 (the training mean after
+    normalise), y with IGNORE_INDEX, so padded pixels count in neither the loss nor mIoU.
+    A no-op for CloudSEN12 and Sen1Floods11 (512 x 512)."""
+    h, w = y.shape
+    ph, pw = -h % m, -w % m
+    if not (ph or pw):
+        return x, y
+    x = np.pad(x, ((0, 0), (0, ph), (0, pw)))
+    y = np.pad(y, ((0, ph), (0, pw)), constant_values=IGNORE_INDEX)
+    return x, y
 
 
 def geometric_augment(x: np.ndarray, y: np.ndarray, rng: np.random.Generator):
@@ -114,7 +172,7 @@ class SegTiles:
     def __getitem__(self, i: int):
         import torch
         x, y = read_seg(self.dataset, self.rows[i], self.data_cfg)
-        x = normalise(x, self.norm)
+        x, y = pad_to_multiple(normalise(x, self.norm), y)
         if self.augment:   # seeded per (seed, epoch, tile) so a resumed run sees the same draws
             x, y = geometric_augment(x, y, np.random.default_rng((self.seed, self.epoch, i)))
         return torch.from_numpy(x), torch.from_numpy(y), i

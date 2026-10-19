@@ -68,7 +68,7 @@ def eval_segmentation(model, dataset: str, rows: pd.DataFrame, data_cfg: dict, n
 
     out = {"n_tiles": len(rows), "all": score(np.arange(len(rows))), "bins": {},
            "per_tile_mIoU": dict(zip(rows["tile_id"], (_tile_miou(m) for m in per_tile)))}
-    for col, label, ix in _bin_groups(rows, "optical"):
+    for col, label, ix in _bin_groups(rows, tdata.kind(dataset)):
         out["bins"].setdefault(col, {})[label] = score(ix)
     return out
 
