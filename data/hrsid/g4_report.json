@@ -1,0 +1,38 @@
+{
+  "n_test": 1962,
+  "decision": "pending (yours, before any evaluation)",
+  "inshore": {
+    "n": 369,
+    "eta2_image_size": NaN,
+    "n_image_sizes": 1,
+    "spearman_clutter_vs_brightness": 0.6087883580763649,
+    "bin_mix_by_image_size": {
+      "all|inshore|0": {
+        "800x800": 123
+      },
+      "all|inshore|1": {
+        "800x800": 123
+      },
+      "all|inshore|2": {
+        "800x800": 123
+      }
+    }
+  },
+  "offshore": {
+    "n": 1593,
+    "eta2_image_size": NaN,
+    "n_image_sizes": 1,
+    "spearman_clutter_vs_brightness": 0.7181749910022411,
+    "bin_mix_by_image_size": {
+      "all|offshore|0": {
+        "800x800": 531
+      },
+      "all|offshore|1": {
+        "800x800": 531
+      },
+      "all|offshore|2": {
+        "800x800": 531
+      }
+    }
+  }
+}

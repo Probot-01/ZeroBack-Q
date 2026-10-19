@@ -1,0 +1,21 @@
+{
+  "dataset": "ssdd",
+  "n_tiles": 1160,
+  "per_split": {
+    "train": 928,
+    "test": 232
+  },
+  "clutter_missing": 0,
+  "inshore_counts": {
+    "test": {
+      "inshore": 46,
+      "offshore": 186
+    },
+    "train": {
+      "inshore": 182,
+      "offshore": 746
+    }
+  },
+  "sensor_known": 0,
+  "sensor_recorded_per_image": "no"
+}

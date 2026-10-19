@@ -146,5 +146,10 @@
       }
     },
     "bin_sza_val_stream_missing": []
+  },
+  "aot_suspect_low": {
+    "threshold": 0.01,
+    "n_flagged": 0,
+    "per_split": {}
   }
 }

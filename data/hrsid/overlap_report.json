@@ -1,0 +1,61 @@
+{
+  "dataset": "hrsid",
+  "pairs": {
+    "test|train": {
+      "scene_id": {
+        "n_a": 135,
+        "n_b": 136,
+        "shared": 135,
+        "tiles_in_train_with_shared_scene_id": 3568,
+        "examples": [
+          "P0001",
+          "P0002",
+          "P0003",
+          "P0004",
+          "P0005",
+          "P0006",
+          "P0007",
+          "P0008",
+          "P0009",
+          "P0010"
+        ]
+      },
+      "group": {
+        "n_a": 135,
+        "n_b": 136,
+        "shared": 135,
+        "tiles_in_train_with_shared_group": 3568,
+        "examples": [
+          "P0001",
+          "P0002",
+          "P0003",
+          "P0004",
+          "P0005",
+          "P0006",
+          "P0007",
+          "P0008",
+          "P0009",
+          "P0010"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 174,
+        "n_b": 206,
+        "shared": 135,
+        "tiles_in_train_with_shared_scene_unit": 3568,
+        "examples": [
+          "P0001",
+          "P0002",
+          "P0003",
+          "P0004",
+          "P0005",
+          "P0006",
+          "P0007",
+          "P0008",
+          "P0009",
+          "P0010"
+        ]
+      }
+    }
+  }
+}

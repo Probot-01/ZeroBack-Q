@@ -1,0 +1,17 @@
+{
+  "dataset": "ssdd",
+  "pairs": {
+    "test|train": {
+      "scene_id": "not recorded",
+      "group": "not recorded",
+      "scene_unit": {
+        "n_a": 232,
+        "n_b": 928,
+        "shared": 0,
+        "tiles_in_train_with_shared_scene_unit": 0,
+        "examples": []
+      }
+    }
+  },
+  "note": "SSDD records no scene or source image, so scene overlap cannot be measured."
+}

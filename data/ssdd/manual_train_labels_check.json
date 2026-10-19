@@ -1,0 +1,70 @@
+{
+ "source_csv": "ssdd_train_inshore.csv (hand labels by Saad, 2026-10-19)",
+ "reference": "official SSDD train split: BBox_SSDD/voc_style/JPEGImages_train_{inshore,offshore}",
+ "counts": {
+  "inshore": 181,
+  "offshore": 747,
+  "unsure": 0,
+  "missing": 0,
+  "n": 928
+ },
+ "accuracy": {
+  "correct": 921,
+  "n": 928,
+  "value": 0.9925,
+  "wilson95": [
+   0.9845,
+   0.9963
+  ],
+  "cohen_kappa": 0.976
+ },
+ "confusion_matrix": {
+  "official_inshore": {
+   "manual_inshore": 178,
+   "manual_offshore": 4
+  },
+  "official_offshore": {
+   "manual_inshore": 3,
+   "manual_offshore": 743
+  }
+ },
+ "differing_ids": [
+  {
+   "image_id": "000213",
+   "manual": "offshore",
+   "official": "inshore"
+  },
+  {
+   "image_id": "000263",
+   "manual": "offshore",
+   "official": "inshore"
+  },
+  {
+   "image_id": "000264",
+   "manual": "offshore",
+   "official": "inshore"
+  },
+  {
+   "image_id": "000617",
+   "manual": "offshore",
+   "official": "inshore"
+  },
+  {
+   "image_id": "000620",
+   "manual": "inshore",
+   "official": "offshore"
+  },
+  {
+   "image_id": "000646",
+   "manual": "inshore",
+   "official": "offshore"
+  },
+  {
+   "image_id": "000696",
+   "manual": "inshore",
+   "official": "offshore"
+  }
+ ],
+ "used_in_pipeline": false,
+ "note": "Pipeline uses the official train labels; these hand labels are an independent check."
+}

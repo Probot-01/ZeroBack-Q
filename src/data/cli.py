@@ -116,7 +116,10 @@ def cmd_bins(dataset: str) -> None:
     kind = src["kind"]
     out_dir = Path(cfg["out_dir"])
     df = _load_tiles(cfg)
+    low = ann.flag_aot_low(df, cfg) if kind == "optical" else None
     df, bins = binmod.build_bins(dataset, kind, df, cfg)
+    if low is not None:
+        bins["aot_suspect_low"] = low
     binmod.save(bins, out_dir)
     cal = calibration.build_calibration(dataset, kind, df, src["stratum"], cfg)
     calibration.save(cal, out_dir)

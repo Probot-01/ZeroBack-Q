@@ -1,0 +1,151 @@
+{
+  "dataset": "cloudsen12",
+  "kind": "optical",
+  "defined_on": "test (label-free)",
+  "min_count": 10,
+  "families": [
+    {
+      "name": "aot",
+      "variable": "aot_mean",
+      "edges": [
+        0.020294687408277078,
+        0.09865306162710186,
+        0.13843050536923,
+        0.18318908649287952,
+        0.6817321853637696
+      ],
+      "n_bins_requested": 4,
+      "n_bins": 4,
+      "test_counts": [
+        226,
+        226,
+        225,
+        226
+      ],
+      "test_ranges": [
+        [
+          0.020294687408277078,
+          0.09855056142559042
+        ],
+        [
+          0.09875556182861328,
+          0.13843050536923
+        ],
+        [
+          0.13857027902260313,
+          0.18316448380255468
+        ],
+        [
+          0.18321368918320433,
+          0.6817321853637696
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
+    },
+    {
+      "name": "sza",
+      "variable": "sza",
+      "edges": [
+        16.040191250199996,
+        27.44416067969765,
+        36.4223699973,
+        46.33122829257325,
+        81.7878805664
+      ],
+      "n_bins_requested": 4,
+      "n_bins": 4,
+      "test_counts": [
+        244,
+        244,
+        243,
+        244
+      ],
+      "test_ranges": [
+        [
+          16.040191250199996,
+          27.443091597495297
+        ],
+        [
+          27.445229761900002,
+          36.4223699973
+        ],
+        [
+          36.4587835646,
+          46.3297134806374
+        ],
+        [
+          46.3327431045091,
+          81.7878805664
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
+    }
+  ],
+  "coverage": {
+    "bin_aot": {
+      "0": {
+        "official_val": 106,
+        "test": 226,
+        "train": 1709,
+        "val_stream": 301
+      },
+      "1": {
+        "official_val": 100,
+        "test": 226,
+        "train": 1473,
+        "val_stream": 259
+      },
+      "2": {
+        "official_val": 147,
+        "test": 225,
+        "train": 1518,
+        "val_stream": 295
+      },
+      "3": {
+        "official_val": 148,
+        "test": 226,
+        "train": 1969,
+        "val_stream": 329
+      }
+    },
+    "bin_aot_val_stream_missing": [],
+    "bin_sza": {
+      "0": {
+        "official_val": 143,
+        "test": 244,
+        "train": 1997,
+        "val_stream": 387
+      },
+      "1": {
+        "official_val": 141,
+        "test": 244,
+        "train": 1890,
+        "val_stream": 310
+      },
+      "2": {
+        "official_val": 100,
+        "test": 243,
+        "train": 1536,
+        "val_stream": 274
+      },
+      "3": {
+        "official_val": 151,
+        "test": 244,
+        "train": 1787,
+        "val_stream": 309
+      }
+    },
+    "bin_sza_val_stream_missing": []
+  },
+  "aot_suspect_low": {
+    "threshold": 0.01,
+    "n_flagged": 58,
+    "per_split": {
+      "train": 52,
+      "val": 4,
+      "test": 2
+    }
+  }
+}

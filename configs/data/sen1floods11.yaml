@@ -4,3 +4,4 @@ out_dir: data/sen1floods11
 val_stream: {fraction: 0.15, seed: 0}
 bins: {aot_bins: 4, sza_bins: 4, min_count: 10}
 calib: {max_size: 512}
+aot_min_valid: 0.01  # mean AOT below this is padding/missing, treated like a fallback

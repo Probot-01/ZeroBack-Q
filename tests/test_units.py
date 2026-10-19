@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 from common.runrecord import RunRecord, RunWriter, validate
-from data import bins, calibration, manifest
+from data import annotate, bins, calibration, manifest
 from data.shift import aot_over_clear, box_mask, clutter_cv, flag_aot_fallback, sea_mask_inshore
 
 SRC = Path(__file__).resolve().parents[1] / "src"
@@ -188,3 +188,12 @@ def test_ssdd_train_inshore_flags_read(tmp_path):
     idx = index_ssdd({"raw_dir": str(tmp_path)})
     assert idx["inshore"].notna().all()
     assert set(idx.loc[idx.split == "train", "inshore"]) == {True, False}
+
+
+def test_aot_below_min_valid_is_flagged_and_kept_out_of_bins():
+    df = pd.DataFrame({"aot_mean": [0.005, 0.2, 0.3, 0.008], "aot_status": ["ok", "ok", "fallback", "ok"],
+                       "split": ["test", "test", "test", "train"]})
+    rep = annotate.flag_aot_low(df, {"aot_min_valid": 0.01})
+    assert list(df["aot_status"]) == ["suspect_low", "ok", "fallback", "suspect_low"]
+    assert rep["n_flagged"] == 2 and rep["per_split"] == {"test": 1, "train": 1}
+    assert annotate.flag_aot_low(df.copy(), {})["n_flagged"] == 0   # no threshold: no change

@@ -1,0 +1,109 @@
+{
+  "dataset": "hrsid",
+  "kind": "sar",
+  "defined_on": "test (label-free)",
+  "min_count": 10,
+  "families": [
+    {
+      "name": "all|inshore",
+      "variable": "clutter_cv",
+      "edges": [
+        0.3420660749139055,
+        0.5599835451125975,
+        0.7611516199234898,
+        1.069900485361177
+      ],
+      "n_bins_requested": 3,
+      "n_bins": 3,
+      "test_counts": [
+        123,
+        123,
+        123
+      ],
+      "test_ranges": [
+        [
+          0.3420660749139055,
+          0.5596945281108592
+        ],
+        [
+          0.5601280536134667,
+          0.7609342568071086
+        ],
+        [
+          0.7615863461562523,
+          1.069900485361177
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
+    },
+    {
+      "name": "all|offshore",
+      "variable": "clutter_cv",
+      "edges": [
+        0.252355663565993,
+        0.49213512324046704,
+        0.5383064910678231,
+        1.0094712446540592
+      ],
+      "n_bins_requested": 3,
+      "n_bins": 3,
+      "test_counts": [
+        531,
+        531,
+        531
+      ],
+      "test_ranges": [
+        [
+          0.252355663565993,
+          0.492106510295868
+        ],
+        [
+          0.4921494297127666,
+          0.5383035056080515
+        ],
+        [
+          0.5383124619873663,
+          1.0094712446540592
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
+    }
+  ],
+  "coverage": {
+    "bin_clutter": {
+      "all|inshore|0": {
+        "test": 123,
+        "train": 165,
+        "val_stream": 24
+      },
+      "all|inshore|1": {
+        "test": 123,
+        "train": 183,
+        "val_stream": 46
+      },
+      "all|inshore|2": {
+        "test": 123,
+        "train": 197,
+        "val_stream": 47
+      },
+      "all|offshore|0": {
+        "test": 531,
+        "train": 899,
+        "val_stream": 152
+      },
+      "all|offshore|1": {
+        "test": 531,
+        "train": 778,
+        "val_stream": 160
+      },
+      "all|offshore|2": {
+        "test": 531,
+        "train": 826,
+        "val_stream": 165
+      }
+    },
+    "bin_clutter_val_stream_missing": []
+  }
+}
