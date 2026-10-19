@@ -88,7 +88,7 @@ class RunWriter:
                 "start_time", "end_time"]
         new = not index.exists()
         with index.open("a", newline="") as f:
-            w = csv.writer(f)
+            w = csv.writer(f, lineterminator="\n")
             if new:
                 w.writerow(cols)
             w.writerow([d["run_id"], *(d["id"].get(k, "na") for k in ID_FIELDS), d["status"],
