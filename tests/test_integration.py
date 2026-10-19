@@ -1010,3 +1010,38 @@ def test_fp32_checkpoints_load_and_quantize_for_the_pilot(d):
         qm = QuantModel(copy.deepcopy(model), bits=4, per_channel=False, example=x[:1])
         qm.calibrate([x], "minmax")
         assert models.segment(qm, x).shape == (2, 64, 64)
+
+
+def test_real_adequacy_configs_through_registry(tmp_path):
+    """The committed adequacy blocks (published result, margin, floor, source) go through the
+    criterion and the registry as later steps read them, on the role the data pipeline writes."""
+    for d in TRAIN_DATASETS:
+        cfg, data_cfg = run.load_cfgs(d)
+        a = cfg["adequacy"]
+        sp = json.loads((Path(data_cfg["out_dir"]) / "splits.json").read_text())
+        assert cfg["val_role"] in sp["roles"]
+        assert 0 < a["floor"] < a["published"] <= 1
+        ok = run.adequacy(cfg, {s: a["floor"] + 0.001 * s for s in cfg["seeds"]})
+        low = run.adequacy(cfg, {**{s: a["published"] for s in cfg["seeds"]}, 1: a["floor"] - 1e-6})
+        assert ok["passed"] and not low["passed"] and low["seeds_below_floor"] == [1]
+        run.update_registry(tmp_path, d, {"model": cfg["model"]["arch"], "adequacy": low,
+                                          "switched_to_backup": False, "checkpoints": {}})
+        back = json.loads((tmp_path / run.REGISTRY).read_text())[d]["adequacy"]
+        assert back["source"] == a["source"] and back["floor"] == a["floor"]
+        assert back["published"] == a["published"] and back["split"] == cfg["val_role"]
+        assert "--backup" in back["action"]
+
+
+@pytest.mark.parametrize("d", TRAIN_DATASETS)
+def test_real_fp32_results_pass_the_committed_floors(d):
+    """Every trained seed's recorded validation score, put through the committed adequacy
+    criterion (published - margin, max spread), passes: the floors can replace the placeholder
+    without retraining or switching to the backup model."""
+    e = _registered(d)
+    cfg = run.load_cfgs(d)[0]
+    a = cfg["adequacy"]
+    assert a["floor"] == pytest.approx(round(a["published"] - a["margin"], 3))
+    scores = {int(s): v for s, v in e["adequacy"]["per_seed"].items()}
+    res = run.adequacy(cfg, scores)
+    assert res["passed"] and res["seeds_below_floor"] == [] and res["action"] == "keep"
+    assert res["floor"] == a["floor"] and res["split"] == e["adequacy"]["split"]
