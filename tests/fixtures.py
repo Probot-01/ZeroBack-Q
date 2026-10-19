@@ -125,3 +125,74 @@ def make_hrsid(root: Path, n_train=60, n_test=40, seed=0) -> None:
     (root / "annotations" / "offshore_test.json").write_text(json.dumps(
         {"images": [im for im in test["images"] if im["file_name"] not in ins],
          "annotations": []}))
+
+
+# ------------------------------------------------------------------------------- SpaceNet
+def _write_tif(path: Path, arr, transform, crs) -> None:
+    import rasterio
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(path, "w", driver="GTiff", height=arr.shape[1], width=arr.shape[2],
+                       count=arr.shape[0], dtype=arr.dtype, transform=transform, crs=crs) as dst:
+        dst.write(arr)
+
+
+def _square(x0, y0, x1, y1):
+    return {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1],
+                                                 [x0, y0]]]}
+
+
+def make_spacenet7(root: Path, n_aoi=10, n_months=6, size=32, seed=0) -> None:
+    """SN7 train layout. Each image has a 10x10-pixel building at (4, 4) and its last 4 rows
+    masked (alpha 0). One extra image per release has no label file."""
+    from rasterio.transform import Affine
+
+    rng = np.random.default_rng(seed)
+    for a in range(n_aoi):
+        aoi = f"L15-{a:04d}E-1204N_{a}_{a}_13"
+        for k in range(n_months):
+            name = f"global_monthly_2018_{k + 1:02d}_mosaic_{aoi}"
+            arr = rng.integers(10, 250, (4, size, size)).astype(np.uint8)
+            arr[3] = 255
+            arr[:, -4:, :] = 0
+            _write_tif(root / "train" / aoi / "images_masked" / f"{name}.tif", arr,
+                       Affine(4.77, 0, 0, 0, -4.77, 0), "EPSG:3857")
+            feats = [{"type": "Feature", "properties": {"Id": 1},
+                      "geometry": _square(4, 4, 14, 14)}]
+            lab = root / "train" / aoi / "labels_match_pix" / f"{name}_Buildings.geojson"
+            lab.parent.mkdir(parents=True, exist_ok=True)
+            lab.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))
+    extra = root / "train" / f"L15-0000E-1204N_0_0_13" / "images_masked" / \
+        "global_monthly_2019_01_mosaic_L15-0000E-1204N_0_0_13.tif"
+    _write_tif(extra, np.ones((4, size, size), np.uint8), Affine(4.77, 0, 0, 0, -4.77, 0),
+               "EPSG:3857")
+
+
+SN2_CITIES = {"Vegas": (2, -115.30, 36.20), "Paris": (3, 2.30, 48.85),
+              "Khartoum": (5, 32.50, 15.55)}
+SN2_STEP = 0.002  # chip width in degrees (about 200 m, as in the release)
+
+
+def make_spacenet2(root: Path, grid=6, size=20, product="RGB-PanSharpen", seed=0) -> None:
+    """SN2 train layout: per city a grid x grid of touching chips. Each chip has a building
+    covering its top-left quarter, except chip img1 (empty label file) and the first column
+    of each chip set to 0 (no data)."""
+    from rasterio.transform import from_origin
+
+    rng = np.random.default_rng(seed)
+    px = SN2_STEP / size
+    for city, (n, lon0, lat0) in SN2_CITIES.items():
+        d = root / f"AOI_{n}_{city}_Train"
+        for i in range(grid * grid):
+            num = i + 1
+            left, top = lon0 + (i % grid) * SN2_STEP, lat0 - (i // grid) * SN2_STEP
+            arr = rng.integers(100, 2000, (3, size, size)).astype(np.uint16)
+            arr[:, :, 0] = 0
+            _write_tif(d / product / f"{product}_AOI_{n}_{city}_img{num}.tif", arr,
+                       from_origin(left, top, px, px), "EPSG:4326")
+            feats = [] if num == 1 else [{"type": "Feature", "properties": {},
+                                          "geometry": _square(left, top - SN2_STEP / 2,
+                                                              left + SN2_STEP / 2, top)}]
+            lab = d / "geojson" / "buildings" / f"buildings_AOI_{n}_{city}_img{num}.geojson"
+            lab.parent.mkdir(parents=True, exist_ok=True)
+            lab.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))

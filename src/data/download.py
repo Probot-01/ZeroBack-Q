@@ -107,15 +107,69 @@ SPACENET_KEYS = {
 }
 
 
-def download_spacenet(raw_dir: Path, which: str = "sn7", extract: bool = True) -> list[Path]:
+def _http_get_resume(url: str, dest: Path, chunk: int = 1 << 20, retries: int = 8) -> None:
+    """Like _http_get, but continues a partial .part file after a dropped connection."""
+    import time
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    total = int(requests.head(url, timeout=60).headers["Content-Length"])
+    for attempt in range(retries):
+        have = tmp.stat().st_size if tmp.exists() else 0
+        if have >= total:
+            break
+        try:
+            with requests.get(url, stream=True, timeout=120,
+                              headers={"Range": f"bytes={have}-"} if have else {}) as r:
+                r.raise_for_status()
+                if have and r.status_code != 206:
+                    have = 0  # server ignored the range; start again
+                with open(tmp, "ab" if have else "wb") as f:
+                    for block in r.iter_content(chunk):
+                        f.write(block)
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as e:
+            print(f"  {dest.name}: connection dropped at {have / 1e9:.2f} GB ({e}); retrying")
+            time.sleep(min(60, 2 ** attempt))
+    if tmp.stat().st_size != total:
+        raise RuntimeError(f"{dest.name}: got {tmp.stat().st_size} of {total} bytes")
+    tmp.replace(dest)
+
+
+def download_spacenet(raw_dir: Path, which: str = "sn7", extract: bool = True,
+                      product: str = "RGB-PanSharpen", tarball_dir: Path | None = None,
+                      delete_tarballs: bool = False) -> list[Path]:
+    """Fetch the labelled training tarballs and extract only what the pipeline reads.
+
+    Tarballs go to `tarball_dir` (default: next to raw_dir), outside the dataset folder, so the
+    manifest covers the extracted files; each tarball's sha256 goes into
+    raw_dir/_archives.jsonl. Kept from each tarball: SN7 images_masked and labels_match_pix;
+    SN2 the chosen product folder, geojson/buildings and summaryData.
+    """
+    from common.env import file_sha256
+    from . import spacenet
+
+    raw_dir = Path(raw_dir)
+    dataset = "spacenet7" if which.startswith("sn7") else "spacenet2"
+    tarball_dir = Path(tarball_dir) if tarball_dir else raw_dir.parent / "spacenet_tarballs"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    tarball_dir.mkdir(parents=True, exist_ok=True)
     out = []
     for key in SPACENET_KEYS[which]:
-        dest = Path(raw_dir) / Path(key).name
+        dest = tarball_dir / Path(key).name
         if not dest.exists():
-            _http_get(SPACENET_BASE + key, dest)
+            print(f"downloading {dest.name}")
+            _http_get_resume(SPACENET_BASE + key, dest)
         if extract:
+            print(f"extracting {dest.name}")
             with tarfile.open(dest) as t:
-                t.extractall(Path(raw_dir), filter="data")
+                for m in t:
+                    if m.isfile() and spacenet.keep_member(dataset, m.name, product):
+                        t.extract(m, raw_dir, filter="data")
+            (raw_dir / "_archives.jsonl").open("a").write(json.dumps(
+                {"archive": dest.name, "url": SPACENET_BASE + key, "bytes": dest.stat().st_size,
+                 "sha256": file_sha256(dest)}) + "\n")
+            if delete_tarballs:
+                dest.unlink()
         out.append(dest)
     return out
 

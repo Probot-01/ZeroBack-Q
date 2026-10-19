@@ -10,12 +10,12 @@ committed JSON files below `data/` are versioned.
 | CloudSEN12-high | HF `csaybar/CloudSEN12-high` (original release) | scripted | 13 L1C bands, L2A_AOT, LABEL_manual_hq, metadata.csv per split | **~76 GB** (computed from array shapes) |
 | SSDD | Official-SSDD release, Google Drive / Baidu | by hand, then `register` | BBox_SSDD/voc_style | not checked |
 | HRSID | Google Drive / Baidu (JPG + inshore/offshore annotations) | by hand, then `register` | JPEGImages, annotations | not checked |
-| SpaceNet 7 | `s3://spacenet-dataset` (public) | scripted | SN7_buildings_train (labelled) | 8.7 GB tarball |
-| SpaceNet 2 | `s3://spacenet-dataset` (public) | scripted | SN2_buildings_train_AOI_{2..5} (labelled) | 58.7 GB tarballs |
+| SpaceNet 7 | `s3://spacenet-dataset` (public) | scripted | SN7_buildings_train (labelled): images_masked, labels_match_pix | 9.2 GB tarball, 8.4 GB kept |
+| SpaceNet 2 | `s3://spacenet-dataset` (public) | scripted | SN2_buildings_train_AOI_{2..5} (labelled): RGB-PanSharpen, geojson/buildings, summaryData | 61.5 GB tarballs |
 
 Only labelled releases are used (Q7); the `*_Test_public` tarballs have no labels.
 
-Storage: about 145 GB of downloads in total (CloudSEN12 76, SpaceNet 68, Sen1Floods11 1, plus
+Storage: about 148 GB of downloads in total (CloudSEN12 76, SpaceNet 71, Sen1Floods11 1, plus
 SSDD and HRSID), and up to twice the SpaceNet share while its tarballs are being extracted.
 The four primary datasets alone need about 80 GB. CloudSEN12 dominates. On Colab or Kaggle, keep CloudSEN12 on a mounted drive
 and read it by memmap; nothing is loaded whole.
