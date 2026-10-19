@@ -81,7 +81,7 @@ def sea_mask_inshore(img: np.ndarray, smooth: int = 7) -> np.ndarray:
 
     The image is box-smoothed, split by Otsu's threshold, cleaned with a morphological opening,
     and the largest dark connected region is kept. The methodology does not specify how sea is
-    separated from land in inshore images; this is the default used here (see data/README).
+    separated from land in inshore images; this is the default used here (see docs/data/sources_and_storage.md).
     """
     sm = ndimage.uniform_filter(img.astype(np.float32), size=smooth)
     dark = sm < otsu_threshold(sm)

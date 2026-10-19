@@ -7,7 +7,7 @@ raw/cloudsen12/{train,val,test}/
                                            3 cloud shadow
   metadata.csv                             one row per patch, same order as the memmaps
 
-Only these files are downloaded (storage plan in data/README.md). Patch k of a split is row k of
+Only these files are downloaded (storage plan in docs/data/sources_and_storage.md). Patch k of a split is row k of
 its metadata.csv. Solar zenith = 90 - s2_view_sun_elevation (checked on download: values must
 lie in 0..90).
 """

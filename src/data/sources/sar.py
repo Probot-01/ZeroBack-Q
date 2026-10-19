@@ -1,7 +1,7 @@
 """SSDD (official release, Zhang et al. 2021) and HRSID (Wei et al. 2020) ship detection.
 
 Neither dataset can be fetched by script (Google Drive / Baidu only), so the archives are
-downloaded by hand and unpacked under raw/<dataset>/ (see data/README.md).
+downloaded by hand and unpacked under raw/<dataset>/ (see docs/data/sources_and_storage.md).
 
 SSDD, raw/ssdd/Official-SSDD-OPEN/BBox_SSDD/voc_style/:
   JPEGImages_{train,test}/, Annotations_{train,test}/ (Pascal VOC XML), and, where present,

@@ -36,8 +36,10 @@ def build(dataset: str, raw_dir: Path, annotations: pd.DataFrame | None = None) 
     for p in sorted(raw_dir.rglob("*")):
         if not p.is_file() or p.name.endswith((".part", ".tmp")) or p.name == "dl.log":
             continue
+        if ".cache" in p.relative_to(raw_dir).parts:      # downloader caches are not data
+            continue
         r = by_path.get(str(p.resolve()), {})
-        rows.append({"dataset": dataset, "relpath": str(p.relative_to(raw_dir)),
+        rows.append({"dataset": dataset, "relpath": p.relative_to(raw_dir).as_posix(),
                      "bytes": p.stat().st_size, "sha256": file_sha256(p),
                      "source": SOURCES.get(dataset, ""), "tile_id": r.get("tile_id"),
                      "product_id": r.get("product_id"),

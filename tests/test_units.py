@@ -197,3 +197,12 @@ def test_aot_below_min_valid_is_flagged_and_kept_out_of_bins():
     assert list(df["aot_status"]) == ["suspect_low", "ok", "fallback", "suspect_low"]
     assert rep["n_flagged"] == 2 and rep["per_split"] == {"test": 1, "train": 1}
     assert annotate.flag_aot_low(df.copy(), {})["n_flagged"] == 0   # no threshold: no change
+
+
+def test_manifest_uses_forward_slashes_and_skips_caches(tmp_path):
+    (tmp_path / "a" / "b").mkdir(parents=True)
+    (tmp_path / "a" / "b" / "x.tif").write_bytes(b"1")
+    (tmp_path / ".cache" / "huggingface").mkdir(parents=True)
+    (tmp_path / ".cache" / "huggingface" / "CACHEDIR.TAG").write_bytes(b"2")
+    df = manifest.build("cloudsen12", tmp_path)
+    assert list(df["relpath"]) == ["a/b/x.tif"]

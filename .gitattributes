@@ -1,0 +1,11 @@
+# Same line endings on Windows and Colab; never touch binary files.
+* text=auto eol=lf
+*.parquet binary
+*.png binary
+*.jpg binary
+*.tif binary
+*.pdf binary
+*.docx binary
+*.ps1 text eol=crlf
+# Frozen M1 outputs (tag m1-data-v1) are kept byte for byte as written.
+data/** -text

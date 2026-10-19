@@ -6,25 +6,41 @@ not need the data: the quantization library (1.6), the ZeroBack-Q core (1.7), th
 harness (1.8) and the stream generator (2.1, code only). Task IDs below refer
 to the implementation plan; D, P, Q and G IDs refer to methodology v2.
 
-## Layout (plan 9.1)
+## Layout
 
 ```
-configs/data/<dataset>.yaml   one config per dataset step (raw path, val-stream seed, bins, calibration)
-data/manifest.csv             every raw file with sha256, source, product ID, baseline, date (1.2)
-data/<dataset>/               annotations.parquet, splits.json, bins.json, calib_ids.json, ...
-data/analysis_plan_v1.md      draft; tagged with the bins before any quantized evaluation (1.4b)
-src/common/                   configs, seeds, run records, stream snapshots (1.1)
-src/data/                     download, loaders, annotation, splits, bins, calibration (1.2-1.4b)
-src/quant/                    affine quantizer, MSE/min-max calibrators, BN folding, placement (1.6)
-src/zbq/                      ZeroBack-Q: P2, k*, Eqs. 13-38 with A1-A6, attach to a model (1.7)
-src/eval/                     mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
-src/streams/                  per-bin, mixed, ramp, step and burst streams (2.1)
-configs/train/<dataset>.yaml  FP32 training: model, backup, seeds, validation role, recipe, adequacy
-src/train/                    FP32 training, frozen checkpoints, FP32 metrics per bin (1.5)
-tests/                        unit tests and an end-to-end run on synthetic copies of each dataset
-runs/                         one folder per run with record.json; runs/index.csv lists them
-log/                          dated research log
-raw/                          downloaded data (outside git)
+README.md                       this file: what the code does and how to run it
+pyproject.toml, requirements-*  dependencies (requirements-data.lock pinned; train lock made on Colab)
+
+src/                            the code (put it on PYTHONPATH)
+  common/                       configs, seeds, run records, stream snapshots (1.1)
+  data/                         download, loaders, annotation, splits, bins, calibration (1.2-1.4b, 1.15)
+  quant/                        affine quantizer, MSE/min-max calibrators, BN folding, placement (1.6)
+  zbq/                          ZeroBack-Q: P2, k*, Eqs. 13-38 with A1-A6, attach to a model (1.7)
+  eval/                         mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
+  streams/                      per-bin, mixed, ramp, step and burst streams (2.1)
+  train/                        FP32 training, frozen checkpoints, FP32 metrics per bin (1.5)
+configs/
+  data/<dataset>.yaml           one config per dataset (raw path, val-stream seed, bins, calibration)
+  train/<dataset>.yaml          FP32 training: model, backup, seeds, validation role, recipe, adequacy
+tests/                          unit, end-to-end (synthetic datasets) and cross-component tests
+
+data/                           pipeline outputs, frozen with tag m1-data-v1 (no raw imagery)
+  manifest.csv                  every raw file with sha256, source, product ID, baseline, date (1.2)
+  analysis_plan_v1.md           analysis plan, approved and frozen with the bins (1.4b)
+  <dataset>/                    annotations.parquet, splits.json, bins.json, calib_ids.json, norm.json, ...
+runs/index.csv                  index of runs; each run's folder (record.json) stays out of git
+
+docs/
+  proposal/                     research methodology v2 and the implementation plan (Word + PDF)
+  notes/                        explainer, deep review, novelty, verification report
+  figures/                      figures for the explainer
+  data/                         dataset sources and storage plan; M1 output interface
+  guides/                       running the L2A and SpaceNet downloads on your own computer
+  log/                          dated research log
+scripts/                        compute estimate (1.14) and P2 timing benchmark
+
+raw/, prepared/                 downloaded data and SpaceNet masks (git-ignored, ~100 GB)
 ```
 
 ## Running it
@@ -32,11 +48,11 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 149 tests (2 more need a GPU)
+python -m pytest                                    # 150 tests (2 more need a GPU)
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
-python -m data.cli download --dataset cloudsen12    # ~76 GB, see data/README.md
+python -m data.cli download --dataset cloudsen12    # ~76 GB, see docs/data/sources_and_storage.md
 python -m data.cli download --dataset ssdd          # prints the manual download links
 python -m data.cli register --dataset ssdd --archive Official-SSDD-OPEN.zip
 python -m data.cli all --dataset sen1floods11       # annotate -> splits -> bins + calibration
@@ -111,7 +127,7 @@ labelled training release. `all --dataset spacenet7|spacenet2` writes:
 
 `role` `val` is only for FP32 model selection. The model input is RGB (bands 1-3; SN7 uint8,
 SN2 uint16), read by `data.spacenet.read_image`. SN7 images are about 1024 x 1024 and SN2
-chips 650 x 650. To run it on your own computer, see `data/fetch_spacenet_on_your_computer.md`.
+chips 650 x 650. To run it on your own computer, see `docs/guides/fetch_spacenet_on_your_computer.md`.
 
 ## FP32 training (plan 1.5)
 
@@ -196,4 +212,4 @@ Choices made where the documents leave a gap (each one config line):
 
 ## Status
 
-See `log/2026-10-18.md` for what ran in the build container and what did not.
+See `docs/log/2026-10-18.md` for what ran in the build container and what did not.
