@@ -10,6 +10,7 @@ val_role: val_stream
 # Ultralytics defaults, adjusted on validation only. det.py also sets hsv_h/s/v = 0 and
 # disables the Albumentations stage (P12: geometric augmentation only).
 recipe: {epochs: 100, imgsz: 640, batch: 16, patience: 100, workers: 8}
-# Adequacy criterion on validation (plan 1.5, D4). The floor and spread are placeholders
-# until Saad sets them.
-adequacy: {metric: mAP50, floor: 0.85, max_seed_spread: 0.03}
+# Adequacy criterion on validation (plan 1.5, D4). Saad chose floors tied to published FP32
+# results: floor = published - margin (5 points); `source` names the paper and table.
+adequacy: {metric: mAP50, published: 0.911, margin: 0.05, floor: 0.861, max_seed_spread: 0.03,
+           source: "YOLOv8n on HRSID (official 3642 / 1962 split), RSNet paper, arXiv 2410.23073, Table III"}

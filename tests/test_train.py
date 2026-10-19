@@ -357,3 +357,12 @@ def test_unet_sen1floods11_ignores_nodata_and_scores_holdout(tmp_path):
                    .read_text())
     assert set(m) == {"official_val", "test", "official_holdout"}
     assert len(m["test"]["all"]["IoU_per_class"]) == 2
+
+
+def test_adequacy_floors_are_published_minus_margin():
+    for d in ("ssdd", "hrsid", "cloudsen12", "sen1floods11"):
+        cfg, _ = run.load_cfgs(d)
+        a = cfg["adequacy"]
+        assert a["floor"] == pytest.approx(a["published"] - a["margin"], abs=5e-4), d
+        assert a["source"] and a["metric"] == ("mAP50" if cfg["task"] == "detect" else "mIoU")
+        assert run.adequacy(cfg, {s: a["floor"] for s in cfg["seeds"]})["published"] == a["published"]

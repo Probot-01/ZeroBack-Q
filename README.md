@@ -200,8 +200,12 @@ is stratified by inshore/offshore.
 Choices made where the documents leave a gap (each one config line):
 
 1. **Adequacy criterion.** Every seed reaches a validation floor and the three seeds agree
-   within a spread. The floors (mAP50 0.90 SSDD, 0.85 HRSID; mIoU 0.60 CloudSEN12, 0.70
-   Sen1Floods11) and the 0.03 spread are placeholders until Saad sets them.
+   within 0.03. Saad chose floors tied to published FP32 results: floor = published - 0.05.
+   SSDD mAP50 0.932 (YOLOv8n 0.982) and HRSID 0.861 (YOLOv8n 0.911), both from arXiv
+   2410.23073; CloudSEN12 mIoU 0.686 (U-Net, MobileNetV2 encoder, L1C, 0.736, arXiv
+   2510.10802); Sen1Floods11 mIoU 0.858 (U-Net, 6 S2 bands, 0.908, arXiv 2309.14500). The
+   published numbers are on test with other set-ups (300 epochs, other encoders or bands), so
+   the 5-point margin absorbs that; it is one config value (`margin`).
 2. **Validation for SSDD and HRSID** is the validation stream, since neither publishes a
    validation split. It is used to pick the best epoch and for the criterion, never trained on.
 3. **U-Net recipe.** smp has no recipe of its own, so the loop is the one its examples use:

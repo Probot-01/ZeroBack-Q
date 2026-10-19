@@ -111,6 +111,7 @@ def adequacy(cfg: dict, val_scores: dict[int, float]) -> dict:
     seeds_ok = len(vals) == len(cfg["seeds"])
     passed = seeds_ok and not below and spread <= a["max_seed_spread"]
     return {"metric": a["metric"], "split": cfg["val_role"], "floor": a["floor"],
+            "published": a.get("published"), "margin": a.get("margin"), "source": a.get("source"),
             "max_seed_spread": a["max_seed_spread"], "per_seed": val_scores,
             "spread": spread, "seeds_below_floor": below, "all_seeds_present": seeds_ok,
             "passed": bool(passed),

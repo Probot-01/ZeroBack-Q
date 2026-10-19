@@ -11,6 +11,7 @@ val_role: official_val
 # flips and 90-degree rotations only (P12). amp false keeps training in fp32.
 recipe: {epochs: 50, batch: 8, lr: 1.0e-4, weight_decay: 0.0, dice_weight: 1.0, patience: 50,
          amp: false, workers: 2}
-# Adequacy criterion on validation (plan 1.5, D4). The floor and spread are placeholders
-# until Saad sets them.
-adequacy: {metric: mIoU, floor: 0.60, max_seed_spread: 0.03}
+# Adequacy criterion on validation (plan 1.5, D4). Saad chose floors tied to published FP32
+# results: floor = published - margin (5 points); `source` names the paper and table.
+adequacy: {metric: mIoU, published: 0.7364, margin: 0.05, floor: 0.686, max_seed_spread: 0.03,
+           source: "U-Net (MobileNetV2 encoder), CloudSEN12 L1C, 4 classes, MSCloudCAM paper, arXiv 2510.10802, Table I"}
