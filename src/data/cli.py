@@ -206,6 +206,9 @@ def main(argv=None) -> None:
     p.add_argument("--source", choices=["aws", "cdse"], default="aws")
     p.add_argument("--delete-tarballs", action="store_true",
                    help="SpaceNet: delete each tarball once extracted")
+    p.add_argument("--tarballs", action="store_true",
+                   help="SpaceNet 2: fetch the full city tarballs (62 GB) instead of PS-RGB + labels")
+    p.add_argument("--limit", type=int, help="SpaceNet 2: first N images per city (testing)")
     a = p.parse_args(argv)
     if a.command == "download":
         if a.dataset in ("spacenet", "spacenet7", "spacenet2"):
@@ -213,6 +216,9 @@ def main(argv=None) -> None:
                 {"sn7": "spacenet7", "sn7_sample": "spacenet7", "sn2": "spacenet2"}[a.which]
             which = a.which if a.dataset == "spacenet" else name.replace("spacenet", "sn")
             cfg = _cfg(name)
+            if which == "sn2" and not a.tarballs:
+                print(download.download_spacenet2_folders(Path(cfg["raw_dir"]), limit=a.limit))
+                return
             download.download_spacenet(Path(cfg["raw_dir"]), which,
                                        product=cfg.get("product", "RGB-PanSharpen"),
                                        delete_tarballs=a.delete_tarballs)

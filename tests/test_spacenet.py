@@ -146,3 +146,14 @@ def test_download_extracts_only_needed_folders(tmp_path, monkeypatch):
     rec = json.loads((raw / "_archives.jsonl").read_text())
     assert rec["archive"] == tarball.name and len(rec["sha256"]) == 64
     assert not (tmp_path / "tb" / tarball.name).exists()
+
+
+def test_sn2_bucket_keys_map_to_tarball_layout(tmp_path):
+    from data.download import sn2_local_path
+    k = "spacenet/SN2_buildings/train/AOI_5_Khartoum/PS-RGB/SN2_buildings_train_AOI_5_Khartoum_PS-RGB_img12.tif"
+    assert sn2_local_path(tmp_path, k) == \
+        tmp_path / "AOI_5_Khartoum_Train/RGB-PanSharpen/RGB-PanSharpen_AOI_5_Khartoum_img12.tif"
+    k = ("spacenet/SN2_buildings/train/AOI_2_Vegas/geojson_buildings/"
+         "SN2_buildings_train_AOI_2_Vegas_geojson_buildings_img3.geojson")
+    assert sn2_local_path(tmp_path, k) == \
+        tmp_path / "AOI_2_Vegas_Train/geojson/buildings/buildings_AOI_2_Vegas_img3.geojson"

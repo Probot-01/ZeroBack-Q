@@ -6,7 +6,7 @@ training releases are fetched (Q7); the public test releases have no labels.
 | | Download | Kept after extraction | Tiles |
 |---|---|---|---|
 | SpaceNet 7 | 9.2 GB, one tarball | about 8.5 GB (`images_masked`, `labels_match_pix`) | 1,423 monthly images, 60 AOIs |
-| SpaceNet 2 | 61.5 GB, four tarballs (Vegas 25.6, Shanghai 25.1, Paris 5.7, Khartoum 5.1) | `RGB-PanSharpen`, `geojson/buildings`, `summaryData` only | about 10,600 chips, 4 cities |
+| SpaceNet 2 | 27.1 GB: PS-RGB images + building labels, fetched file by file from the unpacked bucket (the full tarballs are 61.5 GB; `--tarballs` still gets them) | `RGB-PanSharpen`, `geojson/buildings` | 10,592 images, 4 cities |
 
 With `--delete-tarballs`, each tarball is deleted once it is extracted and its sha256 is
 recorded, so the peak extra space is one tarball (about 26 GB for Vegas). Without it, the

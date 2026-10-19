@@ -8,6 +8,7 @@ By hand:    SSDD and HRSID are on Google Drive / Baidu only; `instructions()` pr
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tarfile
@@ -172,6 +173,93 @@ def download_spacenet(raw_dir: Path, which: str = "sn7", extract: bool = True,
                 dest.unlink()
         out.append(dest)
     return out
+
+
+SN2_AOIS = ("AOI_2_Vegas", "AOI_3_Paris", "AOI_4_Shanghai", "AOI_5_Khartoum")
+# The bucket also keeps SN2 unpacked, one folder per product, so only the model input (PS-RGB,
+# the tarballs' RGB-PanSharpen) and the labels are fetched: ~27 GB instead of 62 GB of tarballs.
+SN2_FOLDERS = {"PS-RGB": "RGB-PanSharpen", "geojson_buildings": "geojson/buildings"}
+
+
+def _s3_list(prefix: str) -> list[dict]:
+    """Every object under a prefix of the public SpaceNet bucket (ListObjectsV2, paginated)."""
+    import xml.etree.ElementTree as ET
+
+    ns = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
+    out, token = [], None
+    while True:
+        params = {"list-type": "2", "prefix": prefix}
+        if token:
+            params["continuation-token"] = token
+        r = requests.get(SPACENET_BASE, params=params, timeout=60)
+        r.raise_for_status()
+        root = ET.fromstring(r.content)
+        out += [{"key": c.find("s:Key", ns).text, "bytes": int(c.find("s:Size", ns).text),
+                 "etag": c.find("s:ETag", ns).text.strip('"')} for c in root.findall("s:Contents", ns)]
+        if root.find("s:IsTruncated", ns).text != "true":
+            return out
+        token = root.find("s:NextContinuationToken", ns).text
+
+
+def sn2_local_path(raw_dir: Path, key: str) -> Path:
+    """Unpacked bucket key -> the path the tarball would have extracted it to (index_sn2 layout).
+    .../AOI_5_Khartoum/PS-RGB/SN2_buildings_train_AOI_5_Khartoum_PS-RGB_img1.tif ->
+    AOI_5_Khartoum_Train/RGB-PanSharpen/RGB-PanSharpen_AOI_5_Khartoum_img1.tif"""
+    aoi, folder, name = key.split("/")[-3:]
+    stem = name.replace(f"SN2_buildings_train_{aoi}_{folder}_", "")
+    sub = SN2_FOLDERS[folder]
+    return Path(raw_dir) / f"{aoi}_Train" / sub / f"{sub.split('/')[-1]}_{aoi}_{stem}"
+
+
+def download_spacenet2_folders(raw_dir: Path, limit: int | None = None, workers: int = 16) -> dict:
+    """Fetch PS-RGB images and building labels for the four SN2 cities, file by file.
+
+    Resumable: a file already present with the listed size is skipped. Every key, size and ETag
+    goes to raw_dir/_listing.jsonl. `limit` keeps the first N images per city (for testing)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    raw_dir = Path(raw_dir)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    todo = []
+    for aoi in SN2_AOIS:
+        objs = {f: _s3_list(f"spacenet/SN2_buildings/train/{aoi}/{f}/") for f in SN2_FOLDERS}
+        if limit:
+            nums = {re.search(r"_img(\d+)\.", o["key"]).group(1) for o in objs["PS-RGB"][:limit]}
+            objs = {f: [o for o in v if re.search(r"_img(\d+)\.", o["key"]).group(1) in nums]
+                    for f, v in objs.items()}
+        for v in objs.values():
+            todo += v
+        print(f"{aoi}: {len(objs['PS-RGB'])} images, {len(objs['geojson_buildings'])} labels, "
+              f"{sum(o['bytes'] for v in objs.values() for o in v) / 1e9:.1f} GB")
+    with (raw_dir / "_listing.jsonl").open("w") as f:
+        for o in todo:
+            f.write(json.dumps({**o, "path": str(sn2_local_path(raw_dir, o["key"]).relative_to(raw_dir))}) + "\n")
+
+    def fetch(o):
+        dest = sn2_local_path(raw_dir, o["key"])
+        if dest.exists() and dest.stat().st_size == o["bytes"]:
+            return "cached"
+        for attempt in range(6):
+            try:
+                _http_get(SPACENET_BASE + o["key"], dest)
+                if dest.stat().st_size == o["bytes"]:
+                    return "ok"
+            except requests.RequestException:
+                pass
+        return "failed"
+
+    from collections import Counter
+    status = Counter()
+    total = sum(o["bytes"] for o in todo)
+    done = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for i, (o, st) in enumerate(zip(todo, ex.map(fetch, todo)), 1):
+            status[st] += 1
+            done += o["bytes"]
+            if i % 200 == 0 or i == len(todo):
+                print(f"{i}/{len(todo)} files, {done / 1e9:.1f}/{total / 1e9:.1f} GB, {dict(status)}",
+                      flush=True)
+    return dict(status)
 
 
 # --------------------------------------------------------------------------- SSDD, HRSID
