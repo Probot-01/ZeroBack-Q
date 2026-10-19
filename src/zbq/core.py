@@ -15,6 +15,11 @@ Per tile t (per channel, or per tensor in the per-tensor variant):
 The new (scale, zero) are used from tile t + 1. `same_tile=True` (an ablation only) updates
 first and quantizes the current tile with the new parameters.
 
+Because step 3 only affects tile t + 1, the P^2 work of every quantizer can wait until the
+whole forward pass of tile t is done and run as one `p2_torch` call over all layers (`defer`
+and `flush`, used by `attach.zbq_forward`). That gives exactly the same numbers as updating at
+each quantizer; it does not apply to `same_tile=True`.
+
 Initial state: the ground calibration statistics (the mean over calibration tiles of each
 per-tile statistic). The initial (scale, zero) come from the same rule applied to that state
 (`init="rule"`), so with eta = 0 every tile is quantized with exactly the initial parameters.
@@ -31,7 +36,7 @@ import torch
 from quant.affine import EPS_MIN, fake_quant, params_from_bounds, qmax
 
 from .kstar import k_star
-from .p2 import p2_batched
+from .p2 import p2_torch
 
 
 @dataclass
@@ -83,20 +88,56 @@ def subsample_index(n: int, m: int | None) -> np.ndarray | None:
     return np.linspace(0, n - 1, m).round().astype(np.int64)
 
 
-def tile_quantiles(f: torch.Tensor, p: float, signed: torch.Tensor, m: int | None):
-    """P^2 restarted on the tile, elements in fixed row-major order (optionally subsampled)."""
+def p2_rows(f: torch.Tensor, p: float, signed: torch.Tensor, m: int | None):
+    """The P^2 input of one tile: rows (R, M) in fixed row-major element order (optionally
+    subsampled), each row's p (R,), and the (S*C',) mask of rows that also get a 1 - p
+    tracker. Rows are the S*C' p-rows first, then the 1 - p rows of signed channels."""
     S, C, N = f.shape
     idx = subsample_index(N, m)
-    a = f.detach().double().cpu().numpy().reshape(S * C, N)
+    a = f.detach().double().reshape(S * C, N)
     if idx is not None:
-        a = a[:, idx]
-    q_hi = torch.from_numpy(p2_batched(a, p)).reshape(S, C)
+        a = a[:, torch.from_numpy(idx).to(a.device)]
+    lo_rows = signed.to(a.device).bool().reshape(-1).repeat(S)
+    x = torch.cat([a, a[lo_rows]])
+    pv = torch.cat([torch.full((S * C,), p, dtype=a.dtype, device=a.device),
+                    torch.full((int(lo_rows.sum()),), 1 - p, dtype=a.dtype, device=a.device)])
+    return x, pv, lo_rows
+
+
+def split_quantiles(r: torch.Tensor, lo_rows: torch.Tensor, S: int, C: int):
+    """Inverse of `p2_rows` on the P^2 result r: (Q_p, Q_(1-p)) as (S, C'), NaN where unsigned."""
+    q_hi = r[:S * C].reshape(S, C)
     q_lo = torch.full_like(q_hi, float("nan"))
-    sg = signed.cpu().numpy().reshape(-1)
-    if sg.any():
-        rows = np.tile(sg, S)
-        q_lo.view(-1)[torch.from_numpy(rows)] = torch.from_numpy(p2_batched(a[rows], 1 - p))
-    return q_hi.to(f.device), q_lo.to(f.device)
+    q_lo.view(-1)[lo_rows] = r[S * C:]
+    return q_hi, q_lo
+
+
+def tile_quantiles(f: torch.Tensor, p: float, signed: torch.Tensor, m: int | None):
+    """P^2 restarted on the tile, elements in fixed row-major order (optionally subsampled).
+    One `p2_torch` call on f's device gives Q_p and, on signed channels, Q_(1-p)."""
+    S, C, _ = f.shape
+    x, pv, lo_rows = p2_rows(f, p, signed, m)
+    return split_quantiles(p2_torch(x, pv), lo_rows, S, C)
+
+
+def flush(zbqs) -> None:
+    """Finish the deferred updates of every ZBQ with pending P^2 work, in one `p2_torch` call
+    (rows of all quantizers padded to one width; each row keeps its own length)."""
+    zs = [z for z in zbqs if z._pending is not None]
+    if not zs:
+        return
+    xs = [z._pending["x"] for z in zs]
+    width = max(x.shape[1] for x in xs)
+    dev = xs[0].device
+    big = torch.cat([torch.nn.functional.pad(x, (0, width - x.shape[1])) for x in xs])
+    lengths = torch.cat([torch.full((x.shape[0],), x.shape[1], dtype=torch.long, device=dev)
+                         for x in xs])
+    pv = torch.cat([z._pending["p"] for z in zs])
+    r = p2_torch(big, pv, lengths)
+    start = 0
+    for z, x in zip(zs, xs):
+        z._finish(r[start:start + x.shape[0]])
+        start += x.shape[0]
 
 
 class ZBQ:
@@ -106,6 +147,8 @@ class ZBQ:
         self.S = n_streams
         self.t = 0
         self.log: list[dict] = []
+        self.defer = False                 # True: P^2 waits for `flush` (one call per tile)
+        self._pending: dict | None = None
 
     # -------------------------------------------------------------------------- state
     def init_from_calibration(self, stats: dict[str, torch.Tensor],
@@ -155,12 +198,25 @@ class ZBQ:
         return alpha, beta
 
     # --------------------------------------------------------------------------- step
-    def _update(self, x: torch.Tensor) -> dict:
+    def _update(self, x: torch.Tensor, clip: float | None = None) -> dict | None:
+        """Steps 2-5 for tile x. With `defer`, stops after preparing the P^2 rows and returns
+        None; `flush` then calls `_finish`, which logs the event."""
         c = self.cfg
         f = _flat(x, c.per_channel)
         m, v, g = tile_stats(f)
+        xs, pv, lo_rows = p2_rows(f, c.p, ~self.unsigned, c.p2_subsample)
+        self._pending = {"m": m, "v": v, "g": g, "x": xs, "p": pv, "lo_rows": lo_rows,
+                         "shape": f.shape[:2], "clip": clip}
+        if self.defer and not c.same_tile:
+            return None
+        return self._finish(p2_torch(xs, pv), log=False)
+
+    def _finish(self, r: torch.Tensor, log: bool = True) -> dict:
+        c = self.cfg
+        pend, self._pending = self._pending, None
+        m, v, g = pend["m"], pend["v"], pend["g"]
+        qh, ql = split_quantiles(r, pend["lo_rows"], *pend["shape"])
         signed = ~self.unsigned
-        qh, ql = tile_quantiles(f, c.p, signed, c.p2_subsample)
         e = c.eta
         self.mu = (1 - e) * self.mu + e * m                                    # Eq. (16)
         self.var = (1 - e) * self.var + e * v                                  # Eq. (17), A5
@@ -171,8 +227,14 @@ class ZBQ:
                                 self.q_lo)
         self.t += 1
         ev = {"t": self.t, "guard": 0.0, "dead": 0.0}
-        if self.t <= c.t0:                                                     # A2 warm-up
-            return ev
+        if self.t > c.t0:                                                      # A2 warm-up
+            ev.update(self._rescale())
+        if log:
+            self._log(ev, pend["clip"])
+        return ev
+
+    def _rescale(self) -> dict:
+        c = self.cfg
         alpha, beta = self.bounds()
         s_cand = (beta - alpha) / qmax(c.bits)                                 # Eq. (35)
         rel = (s_cand - self.scale).abs() / self.scale
@@ -185,8 +247,12 @@ class ZBQ:
         guarded = (s_new != s_cand) & ~hold
         self.scale = torch.where(hold, self.scale, s_new)                     # Eq. (38)
         self.zero = torch.clamp(torch.round(-alpha / self.scale), 0, qmax(c.bits))  # Eq. (37), A4
-        ev.update(guard=float(guarded.double().mean()), dead=float(hold.double().mean()))
-        return ev
+        return {"guard": float(guarded.double().mean()), "dead": float(hold.double().mean())}
+
+    def _log(self, ev: dict, clip: float) -> None:
+        ev["clip_mass"] = clip
+        ev["scale_mean"] = float(self.scale.mean())
+        self.log.append(ev)
 
     def _quant(self, x: torch.Tensor) -> tuple[torch.Tensor, float]:
         c = self.cfg
@@ -203,15 +269,17 @@ class ZBQ:
         if x.shape[0] != self.S:
             raise ValueError(f"expected {self.S} streams in the batch, got {x.shape[0]}")
         x = x.detach()
+        if self._pending is not None:
+            raise RuntimeError("previous tile's P^2 work is still pending: call flush() first")
         if self.cfg.same_tile:
             ev = self._update(x)
             out, clip = self._quant(x)
         else:
             out, clip = self._quant(x)                                         # Eq. (41)-(43)
-            ev = self._update(x)
-        ev["clip_mass"] = clip
-        ev["scale_mean"] = float(self.scale.mean())
-        self.log.append(ev)
+            ev = self._update(x, clip)
+            if ev is None:                                                     # deferred
+                return out
+        self._log(ev, clip)
         return out
 
 
