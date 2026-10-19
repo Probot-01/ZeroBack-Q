@@ -21,8 +21,8 @@ the same lock gets the same commit hash and every run record names it. Later ses
 pinned versions of the packages the code uses back in place.
 
 Raw data. A zip is unpacked to the Colab disk (fast reads). A folder is copied to the Colab
-disk when it fits, otherwise linked (CloudSEN12 is read from Drive by memmap, see
-data/README.md). Nothing in the repo is changed: raw/ is outside git.
+disk when it fits, otherwise linked (CloudSEN12 is read from Drive by memmap, as the data
+storage plan says). Nothing in the repo is changed: raw/ is outside git.
 """
 from __future__ import annotations
 
