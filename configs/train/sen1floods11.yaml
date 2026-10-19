@@ -1,0 +1,17 @@
+# FP32 training, plan 1.5. U-Net with a ResNet-18 encoder (D4), ImageNet encoder weights with
+# the first convolution widened to the 13 L1C bands (Q2, Q3). Seeds 0, 1, 2 (plan 9.3).
+dataset: sen1floods11
+data_config: configs/data/sen1floods11.yaml
+task: segment
+model: {arch: unet_resnet18, backup: unet_resnet34, pretrained: true}
+seeds: [0, 1, 2]
+val_role: official_val
+extra_eval_roles: [official_holdout]   # Bolivia, the official hold-out event
+# segmentation-models-pytorch has no training recipe of its own; this is the loop its examples
+# use (Adam, cross-entropy + Dice, cosine decay). Adjusted on validation only. Augmentation is
+# flips and 90-degree rotations only (P12). amp false keeps training in fp32.
+recipe: {epochs: 50, batch: 8, lr: 1.0e-4, weight_decay: 0.0, dice_weight: 1.0, patience: 50,
+         amp: false, workers: 2}
+# Adequacy criterion on validation (plan 1.5, D4). The floor and spread are placeholders
+# until Saad sets them.
+adequacy: {metric: mIoU, floor: 0.70, max_seed_spread: 0.03}
