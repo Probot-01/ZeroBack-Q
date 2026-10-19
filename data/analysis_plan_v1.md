@@ -1,4 +1,4 @@
-# Analysis plan v1 (DRAFT, not yet tagged)
+# Analysis plan v1 (approved by Saad 2026-10-19, frozen with tag m1-data-v1)
 
 Tagged together with bins.json, splits.json and calib_ids.json for all four datasets, before
 any quantized evaluation (plan 1.4b, 6.2). Everything here is copied from the implementation
