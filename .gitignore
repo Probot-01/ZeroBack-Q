@@ -6,3 +6,21 @@ __pycache__/
 .pytest_cache/
 cache/
 /prepared/
+
+# Virtual environments, archives and partial downloads (raw data lives in /raw/, never in git)
+.venv*/
+venv/
+*.zip
+*.rar
+*.tar
+*.tar.gz
+*.part
+*.log
+# OS, editor and Office lock files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*
+.~lock.*#
