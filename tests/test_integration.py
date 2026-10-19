@@ -544,3 +544,30 @@ def test_sn2_bucket_download_feeds_prep_and_training(tmp_path, monkeypatch):
     assert len(imgs) == len(labs) == 4 * 3                # 4 per city, 3 fixture cities
     df, info = spacenet.index_sn2(lim, ("Vegas",))
     assert len(df) == 12 and info["unlabelled_images_skipped"] == 0
+
+
+def test_colab_manifest_check_accepts_what_the_builder_writes(tmp_path, monkeypatch):
+    """colab/session.py checks raw data against data/manifest.csv as `data.manifest.build`
+    now writes it (forward slashes, no downloader caches), and against the committed file."""
+    import importlib.util
+    from data import manifest
+    spec = importlib.util.spec_from_file_location("colab_session",
+                                                  REPO_ROOT / "colab" / "session.py")
+    S = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(S)
+    raw = tmp_path / "raw" / "cloudsen12"
+    (raw / "train").mkdir(parents=True)
+    (raw / "train" / "L1C_B1.dat").write_bytes(b"abc")
+    (raw / ".cache" / "huggingface").mkdir(parents=True)
+    (raw / ".cache" / "huggingface" / "x.metadata").write_bytes(b"c")
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    manifest.build("cloudsen12", raw).to_csv(repo / "data" / "manifest.csv", index=False)
+    monkeypatch.setattr(S, "REPO", repo)
+    assert S.verify_manifest("cloudsen12", raw) == []
+    (raw / "train" / "L1C_B1.dat").write_bytes(b"changed")
+    assert S.verify_manifest("cloudsen12", raw) == ["train/L1C_B1.dat"]
+    committed = pd.read_csv(REPO_ROOT / "data" / "manifest.csv", dtype=str)
+    rel = committed["relpath"].str.replace("\\", "/", regex=False)
+    assert not rel.str.startswith(".cache/").any()
+    assert set(committed["dataset"]) >= set(S.DATASETS)
