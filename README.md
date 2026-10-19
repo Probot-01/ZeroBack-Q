@@ -32,7 +32,7 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # TESTCOUNT tests (2 more need a GPU)
+python -m pytest                                    # 147 tests (2 more need a GPU)
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
@@ -174,7 +174,10 @@ training and ZeroBack-Q together: training reads exactly the roles and bins the 
 pipeline writes, a registered checkpoint runs ZeroBack-Q through `detect` and `segment`, the
 batched P^2 gives the same outputs and state as the per-layer path and the earlier numpy P^2
 inside the full YOLOv8n and U-Net, and run IDs, `metrics.json`, the registry and
-`runs/index.csv` agree.
+`runs/index.csv` agree. It also checks the committed M1 outputs of all four datasets: the
+per-bin groups training scores equal the counts in `bins.json`, tiles with unusable AOT
+(including `aot_min_valid`) stay out of the bins and the calibration set, and SAR calibration
+is stratified by inshore/offshore.
 
 Choices made where the documents leave a gap (each one config line):
 

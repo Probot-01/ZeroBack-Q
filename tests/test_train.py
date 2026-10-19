@@ -15,7 +15,7 @@ import pytest
 import torch
 import yaml
 
-from data import annotate, bins, normalise, sources, splits
+from data import annotate, bins, calibration, normalise, sources, splits
 from data.cli import _save_tiles
 from data.sources import cloudsen12
 from train import data as tdata
@@ -25,7 +25,8 @@ import fixtures
 
 
 def prepare(dataset: str, raw: Path, out: Path, extra: dict | None = None) -> dict:
-    """The M1 steps that write splits.json, tiles.parquet (with bins) and norm.json."""
+    """The M1 steps (as `data.cli` runs them) that write splits.json, tiles.parquet (with
+    bins), calib_ids.json and norm.json."""
     cfg = {"raw_dir": str(raw), "out_dir": str(out), "val_stream": {"fraction": 0.2, "seed": 0},
            "bins": {"aot_bins": 4, "sza_bins": 4, "clutter_bins": 3, "min_count": 3},
            "calib": {"max_size": 512}, **(extra or {})}
@@ -33,7 +34,11 @@ def prepare(dataset: str, raw: Path, out: Path, extra: dict | None = None) -> di
     df, _ = annotate.build_annotations(dataset, cfg, progress=False)
     df, sp = splits.build_splits(dataset, src["kind"], df, cfg)
     splits.save(sp, splits.overlap_report(dataset, df), out)
+    if src["kind"] == "optical":
+        annotate.flag_aot_low(df, cfg)
     df, _ = bins.build_bins(dataset, src["kind"], df, cfg)
+    calibration.save(calibration.build_calibration(dataset, src["kind"], df, src["stratum"],
+                                                   cfg), out)
     _save_tiles(df, cfg)
 
     def read(r):

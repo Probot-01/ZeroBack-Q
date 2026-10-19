@@ -137,15 +137,15 @@ def test_training_configs_match_data_configs_and_roles():
         assert tdata.VAL_ROLE[d] == "val"
 
 
-@pytest.mark.parametrize("d", ["sen1floods11", "spacenet7"])
+@pytest.mark.parametrize("d", [*TRAIN_DATASETS, "spacenet7"])
 def test_committed_data_outputs_have_the_roles_training_reads(d):
     """The data/ files in the repo (real runs) carry every role and column training reads."""
     out = REPO_ROOT / "data" / d
     sp = json.loads((out / "splits.json").read_text())
     roles = set(sp["roles"])
-    if d == "sen1floods11":
+    if d in TRAIN_DATASETS:
         cfg = load_config(REPO_ROOT / "configs" / "train" / f"{d}.yaml")
-        need = {"train", cfg["val_role"], "test", *cfg["extra_eval_roles"]}
+        need = {"train", cfg["val_role"], "test", *cfg.get("extra_eval_roles", [])}
     else:
         need = {"train", tdata.VAL_ROLE[d], "test"}
     assert need <= roles
@@ -154,7 +154,8 @@ def test_committed_data_outputs_have_the_roles_training_reads(d):
     tiles = pd.read_parquet(out / "tiles.parquet")
     assert set(tiles["tile_id"]) == set(ids)
     norm = json.loads((out / "norm.json").read_text())
-    assert len(norm["mean"]) == len(norm["std"]) == (3 if d in spacenet.DATASETS else 13)
+    bands = {"spacenet7": 3, "ssdd": 1, "hrsid": 1}.get(d, 13)   # SAR norm is unused by YOLOv8
+    assert len(norm["mean"]) == len(norm["std"]) == bands
     if d in spacenet.DATASETS:
         assert {"side", "condition", "role"} <= set(tiles.columns)
         role = {t: r for r, l in sp["roles"].items() for t in l}
@@ -167,6 +168,76 @@ def test_committed_data_outputs_have_the_roles_training_reads(d):
                                          "tile_id"])
     else:
         assert any(c.startswith("bin_") for c in tiles.columns)
+
+
+@pytest.mark.parametrize("d", TRAIN_DATASETS)
+def test_committed_bins_calibration_and_metric_groups_agree(d):
+    """bins.json, tiles.parquet and calib_ids.json from the real M1 runs fit what training and
+    evaluation do with them: the per-bin groups `train.evaluate` forms on test equal the bin
+    counts M1 reports, unusable shift values stay out of the bins and the calibration set, and
+    the calibration set is drawn from the training pool only."""
+    out = REPO_ROOT / "data" / d
+    tiles = pd.read_parquet(out / "tiles.parquet")
+    bins_json = json.loads((out / "bins.json").read_text())
+    kind = tdata.kind(d)
+    test = tiles[tiles["role"] == "test"].reset_index(drop=True)
+    groups = {}
+    for col, label, ix in evaluate._bin_groups(test, kind):
+        groups.setdefault(col, {})[label] = len(ix)
+    expect = {}
+    for f in bins_json["families"]:
+        for i, n in enumerate(f["test_counts"]):
+            if kind == "sar":
+                expect.setdefault("bin_clutter", {})[f"{f['name']}|{i}"] = n
+            else:
+                expect.setdefault(f"bin_{f['name']}", {})[str(i)] = n
+    assert groups == expect
+    cal = json.loads((out / "calib_ids.json").read_text())
+    assert cal["status"] == "ok" and len(cal["ids"]) == cal["size"] == len(set(cal["ids"]))
+    pool = tiles.set_index("tile_id").loc[cal["ids"]]
+    assert (pool["role"] == "train").all()
+    if kind == "optical":
+        # Fallback, suspect_low (aot_min_valid) and missing AOT: never binned, never calibrated.
+        bad = test["aot_status"] != "ok"
+        assert (test.loc[bad, "bin_aot"].astype(str) == "-1").all()
+        assert (test.loc[~bad, "bin_aot"].astype(str) != "-1").all()
+        assert (pool["aot_status"] == "ok").all()
+        thr = load_config(REPO_ROOT / "configs" / "data" / f"{d}.yaml")["aot_min_valid"]
+        ok = tiles["aot_status"] == "ok"
+        assert (tiles.loc[ok, "aot_mean"] >= thr).all()
+    else:
+        # Inshore/offshore is known on every training tile, so the draw is stratified, and
+        # every test bin is also present in the validation stream used for model selection.
+        assert tiles.loc[tiles["role"] == "train", "inshore"].notna().all()
+        assert set(pool["inshore"]) == {True, False}
+        vs = set(tiles.loc[tiles["role"] == "val_stream", "bin_clutter"].astype(str))
+        assert set(expect["bin_clutter"]) <= vs
+
+
+def test_aot_min_valid_tiles_leave_training_metric_bins(tmp_path, monkeypatch):
+    """On a synthetic CloudSEN12 run through the M1 steps with `aot_min_valid`, flagged tiles
+    get no AOT bin, stay out of calibration, and are left out of the per-bin metrics that
+    training writes, while still counting in the overall score."""
+    from data.sources import cloudsen12
+    monkeypatch.setattr(cloudsen12, "SIZE", 32)
+    cloudsen12._mm_cache.clear()
+    fixtures.make_cloudsen12(tmp_path / "raw", n=(16, 6, 12))
+    data_cfg = prepare("cloudsen12", tmp_path / "raw", tmp_path / "data",
+                       {"aot_min_valid": 0.25})
+    tiles = pd.read_parquet(tmp_path / "data" / "tiles.parquet")
+    low = tiles["aot_status"] == "suspect_low"
+    assert low.any() and (tiles.loc[low, "aot_mean"] < 0.25).all()
+    assert (tiles.loc[low, "bin_aot"].astype(str) == "-1").all()
+    cal = json.loads((tmp_path / "data" / "calib_ids.json").read_text())["ids"]
+    assert not set(cal) & set(tiles.loc[low, "tile_id"])
+    entry = run.fit("cloudsen12", seg_cfg("cloudsen12"), data_cfg, runs_dir=tmp_path / "runs",
+                    device="cpu")
+    m = json.loads((tmp_path / "runs" / entry["checkpoints"]["0"]["run_id"] / "metrics.json")
+                   .read_text())["test"]
+    test = tiles[tiles["role"] == "test"]
+    assert sum(v["n_tiles"] for v in m["bins"]["bin_aot"].values()) == int((~low[test.index]).sum())
+    assert m["n_tiles"] == len(test)
+    cloudsen12._mm_cache.clear()
 
 
 @pytest.mark.parametrize("d", ["ssdd", "cloudsen12"])
@@ -297,7 +368,7 @@ def test_yolo_checkpoint_runs_zbq_through_detect(ssdd, monkeypatch):
     model, meta = run.checkpoint("ssdd", 0, tmp / "runs")
     imgsz = meta["preprocess"]["imgsz"]
     table = tdata.tile_table("ssdd", data_cfg).set_index("tile_id")
-    cal_ids = table.index[table["role"] == "train"][:4]    # SAR calibration IDs come with M1
+    cal_ids = json.loads((Path(data_cfg["out_dir"]) / "calib_ids.json").read_text())["ids"][:4]
     calib = [models.letterbox(models.read_sar_rgb(table.loc[t, "image_path"]), imgsz)[0][None]
              for t in cal_ids]
     qm = QuantModel(model, bits=4, per_channel=True, example=calib[0])

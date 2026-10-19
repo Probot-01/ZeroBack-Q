@@ -28,4 +28,4 @@ Changes other pieces must know about:
 - `data/manifest.csv` has rows for all four datasets (`dataset`, `relpath`, `bytes`, `sha256`, ...).
 
 Sizes: CloudSEN12 7,210 train / 1,280 val_stream / 535 official_val / 975 test;
-HRSID 3,048 / 594 / 1,962; SSDD 786 / 142 / 232; Sen1Floods11 test 89 (78 AOT-usable).
+HRSID 3,048 / 594 / 1,962; SSDD 786 / 142 / 232; Sen1Floods11 test 90 (89 with SZA, 78 AOT-usable).
