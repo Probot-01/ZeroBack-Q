@@ -78,8 +78,10 @@ def _names_in(d: Path) -> set[str]:
 
 def index_ssdd(cfg: dict) -> pd.DataFrame:
     voc = _voc_root(Path(cfg["raw_dir"]))
-    inshore = _names_in(voc / "JPEGImages_test_inshore") | _names_in(voc / "Annotations_test_inshore")
-    offshore = _names_in(voc / "JPEGImages_test_offshore") | _names_in(voc / "Annotations_test_offshore")
+    inshore, offshore = set(), set()
+    for split in ("train", "test"):     # the release ships both splits' inshore/offshore folders
+        inshore |= _names_in(voc / f"JPEGImages_{split}_inshore") | _names_in(voc / f"Annotations_{split}_inshore")
+        offshore |= _names_in(voc / f"JPEGImages_{split}_offshore") | _names_in(voc / f"Annotations_{split}_offshore")
     rows = []
     for split in ("train", "test"):
         for xml in sorted((voc / f"Annotations_{split}").glob("*.xml")):

@@ -79,9 +79,8 @@ def make_ssdd(root: Path, n_train=60, n_test=40, seed=0) -> None:
     for split, n in (("train", n_train), ("test", n_test)):
         (voc / f"JPEGImages_{split}").mkdir(parents=True, exist_ok=True)
         (voc / f"Annotations_{split}").mkdir(parents=True, exist_ok=True)
-        if split == "test":
-            for side in ("inshore", "offshore"):
-                (voc / f"JPEGImages_test_{side}").mkdir(parents=True, exist_ok=True)
+        for side in ("inshore", "offshore"):                 # the release has both splits
+            (voc / f"JPEGImages_{split}_{side}").mkdir(parents=True, exist_ok=True)
         for _ in range(n):
             k += 1
             inshore = rng.random() < 0.2
@@ -90,9 +89,8 @@ def make_ssdd(root: Path, n_train=60, n_test=40, seed=0) -> None:
             name = f"{k:06d}"
             Image.fromarray(img).save(voc / f"JPEGImages_{split}" / f"{name}.jpg", quality=95)
             _write_voc(voc / f"Annotations_{split}" / f"{name}.xml", boxes, 200, 160)
-            if split == "test":
-                side = "inshore" if inshore else "offshore"
-                Image.fromarray(img).save(voc / f"JPEGImages_test_{side}" / f"{name}.jpg")
+            side = "inshore" if inshore else "offshore"
+            Image.fromarray(img).save(voc / f"JPEGImages_{split}_{side}" / f"{name}.jpg")
 
 
 def make_hrsid(root: Path, n_train=60, n_test=40, seed=0) -> None:

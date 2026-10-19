@@ -58,12 +58,12 @@ def test_ssdd(tmp_path):
                                             "min_count": 3}})
     test = df[df["split"] == "test"]
     assert test["inshore"].notna().all()           # test inshore/offshore from folders
-    assert df.loc[df["split"] == "train", "inshore"].isna().all()  # not recorded on train
+    assert df.loc[df["split"] == "train", "inshore"].notna().all()  # train folders too
     assert df["clutter_cv"].notna().mean() > 0.95
     names = {f["name"]: f for f in b["families"]}
     assert names["all|inshore"]["n_bins"] == 1     # SSDD inshore unsplit
     assert names["all|offshore"]["n_bins"] == 3
-    assert "warning" in cal                        # unstratified on SSDD training
+    assert "warning" not in cal                    # stratified by inshore/offshore
     sc = sensor_check.check("ssdd", df, tmp_path / "ssdd")
     assert sc["sensor_recorded_per_image"] == "no"
     rep4 = g4.report(df)

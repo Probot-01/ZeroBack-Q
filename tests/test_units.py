@@ -179,3 +179,12 @@ def test_earthsearch_item_choice():
     best = choose_item(items, chip)
     assert best["id"] == "full_high" and best["_covers_chip"]
     assert choose_item(items[:1], chip) is None
+
+
+def test_ssdd_train_inshore_flags_read(tmp_path):
+    from fixtures import make_ssdd
+    from data.sources.sar import index_ssdd
+    make_ssdd(tmp_path)
+    idx = index_ssdd({"raw_dir": str(tmp_path)})
+    assert idx["inshore"].notna().all()
+    assert set(idx.loc[idx.split == "train", "inshore"]) == {True, False}
