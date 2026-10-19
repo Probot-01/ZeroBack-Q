@@ -32,7 +32,7 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 56 tests
+python -m pytest                                    # TESTCOUNT tests
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
@@ -40,6 +40,8 @@ python -m data.cli download --dataset cloudsen12    # ~76 GB, see data/README.md
 python -m data.cli download --dataset ssdd          # prints the manual download links
 python -m data.cli register --dataset ssdd --archive Official-SSDD-OPEN.zip
 python -m data.cli all --dataset sen1floods11       # annotate -> splits -> bins + calibration
+python -m data.cli download --dataset spacenet7     # 9.2 GB; spacenet2 is 61.5 GB
+python -m data.cli all --dataset spacenet7          # masks, splits, calibration IDs, norm
 python -m data.cli tag --name m1-data-v1            # only once all four datasets are done
 ```
 
@@ -86,8 +88,30 @@ These are defaults, each one line in a config or function, and easy to change:
 3. **Calibration strata for cloud and water fraction**: training-split quartiles.
 4. **Sen1Floods11 L2A match**: the Collection-1 product (baseline >= 05.00) on the event's S2
    date that fully covers the chip, highest baseline first.
-5. **SpaceNet**: SN7 early third of months per AOI vs the rest; SN2 calibration city Vegas.
-   Both are placeholders until 2.9.
+5. **SpaceNet (1.15)**: SN7 calibration side = the earliest third of each AOI's months; SN2
+   calibration city = Vegas (`early_fraction`, `calib_cities` in the configs; 2.9 may change
+   them). Splits inside the labelled release: SN7 by whole AOI, SN2 by about 1 km blocks
+   within each city; 20% test, 10% val. SN2 input is the RGB-PanSharpen product.
+
+## SpaceNet 2 and 7 (1.15)
+
+Secondary validation (D6), not binned by severity. The shift is the month (SN7) or the city
+(SN2), as plan 2.9 sets out. The public test releases have no labels, so `splits` divides the
+labelled training release. `all --dataset spacenet7|spacenet2` writes:
+
+| File | Contents |
+|---|---|
+| `prepared/<dataset>/masks/<tile_id>.png` | uint8 mask in the image grid: 0 background, 1 building, 255 no data (ignore in the loss and in mIoU). Outside git |
+| `data/<dataset>/tiles.parquet` | one row per labelled tile: `tile_id`, `dataset`, `image_path`, `label_path`, `mask_path`, `condition` (SN7 month `YYYY-MM`, SN2 city), `side` (`calib` or `stream`), `scene_unit`, `split`, `role` (`train`, `val`, `test`), `height`, `width`, `n_buildings`, `building_fraction`, `nodata_fraction`; SN7 also `aoi`, `month_rank`, `n_months`; SN2 also `city`, `product`, `bbox` |
+| `data/<dataset>/annotations.parquet`, `annotation_report.json` | the same rows before splitting, and counts per condition and side |
+| `data/<dataset>/splits.json` | `roles` (tile IDs per role), `eval_sets.stream` (test tiles, stream side) and `eval_sets.control` (test tiles, calibration side), counts by role, side and condition |
+| `data/<dataset>/overlap_report.json` | scene units shared across splits (0 by construction); SN2 chips touching another split at a block edge |
+| `data/<dataset>/calib_ids.json` | calibration IDs: training split, calibration side, seeded draw of min(512, pool); `size_check` at 128/256/512/1024 as prefixes of the same draw |
+| `data/<dataset>/norm.json` | RGB mean and std over valid pixels of the training split (P10) |
+
+`role` `val` is only for FP32 model selection. The model input is RGB (bands 1-3; SN7 uint8,
+SN2 uint16), read by `data.spacenet.read_image`. SN7 images are about 1024 x 1024 and SN2
+chips 650 x 650. To run it on your own computer, see `data/fetch_spacenet_on_your_computer.md`.
 
 ## FP32 training (plan 1.5)
 

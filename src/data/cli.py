@@ -1,6 +1,7 @@
 """M1 data pipeline command line.
 
-  python -m data.cli download   --dataset sen1floods11|cloudsen12|spacenet [--which sn7|sn2]
+  python -m data.cli download   --dataset sen1floods11|cloudsen12|spacenet7|spacenet2
+                                [--delete-tarballs]   (SpaceNet: labelled training releases)
   python -m data.cli register   --dataset ssdd|hrsid --archive FILE
   python -m data.cli fetch-l2a  --dataset sen1floods11          (AWS mirror, no account)
   python -m data.cli fetch-l2a  --dataset sen1floods11 --source cdse   (needs CDSE_USERNAME/PASSWORD)
@@ -8,6 +9,9 @@
   python -m data.cli splits     --dataset D    1.4a splits, overlap report, validation stream
   python -m data.cli bins       --dataset D    1.4b bins, calibration set, G4, normalisation
   python -m data.cli all        --dataset D    annotate, splits, bins
+
+For spacenet7 and spacenet2 (1.15) the same three steps write masks and label statistics,
+splits inside the labelled release, and the calibration IDs and normalisation (no bins).
   python -m data.cli tag        --name m1-data-v1   commit data/ and tag it (before any
                                                     quantized evaluation)
 
@@ -32,6 +36,7 @@ from common.seeding import set_seed
 from . import annotate as ann
 from . import bins as binmod
 from . import calibration, download, g4, manifest, normalise, sensor_check, sources, spotcheck
+from . import spacenet
 from . import splits as splitmod
 
 
@@ -39,6 +44,8 @@ def _cfg(dataset: str) -> dict:
     cfg = load_config(REPO_ROOT / "configs" / "data" / f"{dataset}.yaml")
     cfg["raw_dir"] = str(resolve(cfg["raw_dir"]))
     cfg["out_dir"] = str(resolve(cfg["out_dir"]))
+    if "prepared_dir" in cfg:
+        cfg["prepared_dir"] = str(resolve(cfg["prepared_dir"]))
     return cfg
 
 
@@ -73,6 +80,8 @@ def _load_tiles(cfg: dict) -> pd.DataFrame:
 def cmd_annotate(dataset: str) -> None:
     cfg = _cfg(dataset)
     rw = _record("annotate", dataset, cfg)
+    if dataset in spacenet.DATASETS:
+        return _spacenet_annotate(dataset, cfg, rw)
     src = sources.get(dataset)
     out_dir = Path(cfg["out_dir"])
     df, rep = ann.build_annotations(dataset, cfg)
@@ -97,6 +106,13 @@ def cmd_annotate(dataset: str) -> None:
 def cmd_splits(dataset: str) -> None:
     cfg = _cfg(dataset)
     rw = _record("splits", dataset, cfg)
+    if dataset in spacenet.DATASETS:
+        df, sp = spacenet.build_splits(dataset, _load_tiles(cfg), cfg)
+        splitmod.save(sp, spacenet.overlap_report(dataset, df), Path(cfg["out_dir"]))
+        _save_tiles(df, cfg)
+        rw.finish(counts=sp["counts"], counts_by_side=sp["counts_by_side"])
+        print(json.dumps(sp["counts_by_side"], indent=1))
+        return
     set_seed(cfg.get("val_stream", {}).get("seed", 0))
     kind = sources.get(dataset)["kind"]
     df = _load_tiles(cfg)
@@ -112,6 +128,8 @@ def cmd_splits(dataset: str) -> None:
 def cmd_bins(dataset: str) -> None:
     cfg = _cfg(dataset)
     rw = _record("bins", dataset, cfg)
+    if dataset in spacenet.DATASETS:
+        return _spacenet_calib_norm(dataset, cfg, rw)
     src = sources.get(dataset)
     kind = src["kind"]
     out_dir = Path(cfg["out_dir"])
@@ -138,6 +156,32 @@ def cmd_bins(dataset: str) -> None:
     print("calibration:", cal.get("status"), cal.get("size"))
 
 
+def _spacenet_annotate(dataset: str, cfg: dict, rw: RunWriter) -> None:
+    out_dir = Path(cfg["out_dir"])
+    df, rep = spacenet.prepare(dataset, cfg)
+    ann.save(df, rep, out_dir)
+    _save_tiles(df, cfg)
+    m = manifest.build(dataset, Path(cfg["raw_dir"]), df)
+    full = manifest.merge_into(REPO_ROOT / "data" / "manifest.csv", m)
+    rw.record.manifest_version = manifest.version(full)
+    rw.finish(n_tiles=len(df), n_files=len(m), report=rep)
+    print(json.dumps(rep, indent=1, default=str))
+
+
+def _spacenet_calib_norm(dataset: str, cfg: dict, rw: RunWriter) -> None:
+    """SpaceNet is not binned by severity: this step writes calib_ids.json and norm.json."""
+    out_dir = Path(cfg["out_dir"])
+    df = _load_tiles(cfg)
+    cal = spacenet.build_calibration(dataset, df, cfg)
+    calibration.save(cal, out_dir)
+    norm = normalise.compute(spacenet.norm_pool(df), spacenet.read_image, spacenet.norm_valid)
+    norm["pool"] = "training split, valid pixels only"
+    norm["bands"] = ["red", "green", "blue"]
+    normalise.save(norm, out_dir)
+    rw.finish(calib_size=cal.get("size"), calib_status=cal.get("status"))
+    print("calibration:", cal.get("status"), cal.get("size"))
+
+
 def cmd_tag(name: str) -> None:
     if git_tag_exists(name):
         sys.exit(f"tag {name} already exists; bins and splits are frozen")
@@ -157,10 +201,18 @@ def main(argv=None) -> None:
     p.add_argument("--name", default="m1-data-v1")
     p.add_argument("--window-days", type=int, default=0)
     p.add_argument("--source", choices=["aws", "cdse"], default="aws")
+    p.add_argument("--delete-tarballs", action="store_true",
+                   help="SpaceNet: delete each tarball once extracted")
     a = p.parse_args(argv)
     if a.command == "download":
-        if a.dataset == "spacenet":
-            download.download_spacenet(resolve("raw/spacenet"), a.which)
+        if a.dataset in ("spacenet", "spacenet7", "spacenet2"):
+            name = a.dataset if a.dataset != "spacenet" else \
+                {"sn7": "spacenet7", "sn7_sample": "spacenet7", "sn2": "spacenet2"}[a.which]
+            which = a.which if a.dataset == "spacenet" else name.replace("spacenet", "sn")
+            cfg = _cfg(name)
+            download.download_spacenet(Path(cfg["raw_dir"]), which,
+                                       product=cfg.get("product", "RGB-PanSharpen"),
+                                       delete_tarballs=a.delete_tarballs)
         elif a.dataset in ("ssdd", "hrsid"):
             print(download.instructions(a.dataset))
         elif a.dataset == "cloudsen12":

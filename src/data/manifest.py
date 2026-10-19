@@ -16,6 +16,8 @@ SOURCES = {
     "ssdd": "Official-SSDD (Google Drive, manual)",
     "hrsid": "HRSID (Google Drive, manual)",
     "spacenet": "s3://spacenet-dataset/spacenet",
+    "spacenet7": "s3://spacenet-dataset/spacenet/SN7_buildings (train, labelled)",
+    "spacenet2": "s3://spacenet-dataset/spacenet/SN2_buildings (train, labelled)",
 }
 COLUMNS = ["dataset", "relpath", "bytes", "sha256", "source", "tile_id", "product_id",
            "processing_baseline", "date"]

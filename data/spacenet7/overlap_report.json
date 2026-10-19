@@ -1,0 +1,15 @@
+{
+  "dataset": "spacenet7",
+  "pairs": {
+    "train|val": {
+      "shared_scene_units": 0
+    },
+    "train|test": {
+      "shared_scene_units": 0
+    },
+    "val|test": {
+      "shared_scene_units": 0
+    }
+  },
+  "note": "SN7 AOIs are separate areas; whole AOIs are split, so nothing is shared."
+}

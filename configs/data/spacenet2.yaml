@@ -1,0 +1,9 @@
+dataset: spacenet2
+raw_dir: raw/spacenet2
+prepared_dir: prepared/spacenet2     # masks (outside git)
+out_dir: data/spacenet2
+product: RGB-PanSharpen              # model input: RGB (methodology: "SpaceNet: its RGB(+NIR)")
+calib_cities: [Vegas]                # calibration side; the other cities are the stream side (2.9)
+block_deg: 0.01                      # spatial block (about 1 km) kept whole within a split
+splits: {test_fraction: 0.2, val_fraction: 0.1, seed: 0}   # within each city
+calib: {max_size: 512, seed: 0}

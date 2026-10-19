@@ -1,0 +1,7 @@
+dataset: spacenet7
+raw_dir: raw/spacenet7
+prepared_dir: prepared/spacenet7     # masks (outside git)
+out_dir: data/spacenet7
+early_fraction: 0.3333               # earliest third of each AOI's months = calibration side (2.9)
+splits: {test_fraction: 0.2, val_fraction: 0.1, seed: 0}   # whole AOIs
+calib: {max_size: 512, seed: 0}
