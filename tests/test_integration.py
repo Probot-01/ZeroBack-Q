@@ -477,3 +477,70 @@ def test_committed_runs_index_and_manifest_merge_cleanly():
     m = pd.read_csv(REPO_ROOT / "data" / "manifest.csv", dtype=str)
     assert not m.duplicated(["dataset", "relpath"]).any()
     assert {"sen1floods11", "spacenet7"} <= set(m["dataset"])
+
+
+def test_sn2_bucket_download_feeds_prep_and_training(tmp_path, monkeypatch):
+    """SpaceNet 2 fetched file by file from the unpacked bucket lands in the tarball layout:
+    `spacenet.index_sn2`, the SpaceNet preparation and the training reader see the same tiles,
+    labels and masks as from the tarballs, and `--limit` keeps whole image/label pairs."""
+    from data import download
+
+    tar = tmp_path / "tar"
+    fixtures.make_spacenet2(tar / "raw" / "spacenet2")
+    src = {}                                       # bucket key -> fixture file
+    for p in (tar / "raw" / "spacenet2").rglob("*"):
+        if not p.is_file():
+            continue
+        aoi = p.relative_to(tar / "raw" / "spacenet2").parts[0].removesuffix("_Train")
+        num = p.stem.rsplit("_img", 1)[1]
+        if p.suffix == ".tif":
+            key = f"spacenet/SN2_buildings/train/{aoi}/PS-RGB/SN2_buildings_train_{aoi}_PS-RGB_img{num}.tif"
+        else:
+            key = (f"spacenet/SN2_buildings/train/{aoi}/geojson_buildings/"
+                   f"SN2_buildings_train_{aoi}_geojson_buildings_img{num}.geojson")
+        src[key] = p
+    calls = []
+
+    def s3_list(prefix):
+        calls.append(prefix)
+        return [{"key": k, "bytes": p.stat().st_size, "etag": "x"}
+                for k, p in sorted(src.items()) if k.startswith(prefix)]
+
+    def http_get(url, dest):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(src[url.removeprefix(download.SPACENET_BASE)].read_bytes())
+
+    monkeypatch.setattr(download, "_s3_list", s3_list)
+    monkeypatch.setattr(download, "_http_get", http_get)
+    bucket = tmp_path / "bucket"
+    st = download.download_spacenet2_folders(bucket / "raw" / "spacenet2", workers=2)
+    assert st == {"ok": len(src)}
+    assert all("PS-RGB" in c or "geojson_buildings" in c for c in calls)
+    again = download.download_spacenet2_folders(bucket / "raw" / "spacenet2", workers=2)
+    assert again == {"cached": len(src)}                  # resumable
+
+    a = prepare_spacenet("spacenet2", tar)
+    b = prepare_spacenet("spacenet2", bucket)
+    ta = pd.read_parquet(Path(a["out_dir"]) / "tiles.parquet").set_index("tile_id")
+    tb = pd.read_parquet(Path(b["out_dir"]) / "tiles.parquet").set_index("tile_id")
+    cols = ["condition", "side", "role", "scene_unit", "n_buildings", "nodata_fraction",
+            "building_fraction", "height", "width"]
+    pd.testing.assert_frame_equal(ta.sort_index()[cols], tb.sort_index()[cols])
+    for t in ta.index[:6]:
+        assert np.array_equal(np.asarray(Image.open(ta.loc[t, "mask_path"])),
+                              np.asarray(Image.open(tb.loc[t, "mask_path"])))
+    table = tdata.tile_table("spacenet2", b)
+    assert set(table["tile_id"]) == set(tb.index)
+    assert all(Path(p).is_relative_to(bucket) for p in table["image_path"])
+    norm = json.loads((Path(b["out_dir"]) / "norm.json").read_text())
+    assert norm == json.loads((Path(a["out_dir"]) / "norm.json").read_text())
+    x, y, _ = tdata.SegTiles("spacenet2", table, b, norm)[0]
+    assert x.shape[0] == 3 and set(np.unique(y.numpy())) <= {-1, 0, 1}
+
+    lim = tmp_path / "lim" / "raw" / "spacenet2"
+    download.download_spacenet2_folders(lim, limit=4, workers=2)
+    imgs = sorted(lim.rglob("RGB-PanSharpen/*.tif"))
+    labs = sorted(lim.rglob("geojson/buildings/*.geojson"))
+    assert len(imgs) == len(labs) == 4 * 3                # 4 per city, 3 fixture cities
+    df, info = spacenet.index_sn2(lim, ("Vegas",))
+    assert len(df) == 12 and info["unlabelled_images_skipped"] == 0
