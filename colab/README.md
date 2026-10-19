@@ -1,0 +1,55 @@
+# FP32 training on Google Colab (plan 1.5)
+
+`fp32_training.ipynb` trains the FP32 models for one dataset per session on a Colab T4 GPU:
+YOLOv8n on SSDD and HRSID, the ResNet-18 U-Net on CloudSEN12 and Sen1Floods11, seeds 0, 1, 2.
+It uses the configs in `configs/train/` unchanged and the frozen M1 outputs in `data/`
+(tag `m1-data-v1`); it does not rerun the data pipeline.
+
+## What goes on Google Drive
+
+Make a folder `GRSS` in My Drive with:
+
+| Path on Drive | What | Size |
+|---|---|---|
+| `GRSS/zbq-code.bundle` | the code (git bundle of branch `phase1/colab`) | ~10 MB |
+| `GRSS/raw/ssdd.zip` | your `raw\ssdd` folder, zipped (right-click > Send to > Compressed folder) | ~1.1 GB |
+| `GRSS/raw/hrsid.zip` | your `raw\hrsid` folder, zipped | ~0.7 GB |
+| `GRSS/raw/sen1floods11.zip` | your `raw\sen1floods11` folder, zipped | ~1 GB |
+| `GRSS/raw/cloudsen12/` | made by the notebook (Hugging Face download), or your own copy | ~76 GB |
+
+The notebook writes `GRSS/env/requirements-train.lock` (first session) and `GRSS/runs/`
+(all training output). The zips are unpacked onto the Colab disk each session, which takes a
+minute or two; CloudSEN12 is too big for the Colab disk and is read from Drive by memmap.
+
+## Running
+
+1. Open `fp32_training.ipynb` in Colab (File > Upload notebook), Runtime > Change runtime
+   type > **T4 GPU**.
+2. Set `DATASET` in the first cell, then Runtime > Run all.
+3. If the session drops or times out, reconnect and Run all again: finished seeds are skipped
+   and an unfinished seed resumes from its last saved epoch.
+4. At the end the notebook prints the registry entry with the adequacy check. If it says to
+   switch to the D4 backup, set `BACKUP = True` and run again.
+
+T4 memory: YOLOv8n at batch 16 / 640 px and the U-Net at batch 8 / 512 px x 13 bands both fit
+in the T4's 16 GB with room to spare, so the recipes in `configs/train/` run as written.
+
+## Bringing the results back
+
+Zip `GRSS/runs` and `GRSS/env/requirements-train.lock` and add them to the project. The
+lock gets committed with the same fixed author and date the notebook used, so the commit
+hash in every run record exists in the shared repo too.
+
+## What `colab/session.py` does
+
+- `env`: installs `requirements-data.lock` and `requirements-train.in`, saves `pip list` as
+  the lock on Drive and commits it in the Colab clone with fixed metadata, so every session
+  has the same commit hash. Later sessions put the locked versions of the packages the code
+  uses back if the Colab image moved.
+- `data`: unpacks or links `raw/<dataset>`, then builds the training table exactly as
+  `train.cli` does and stops if the tiles per role differ from `data/<dataset>/splits.json`.
+  `--verify` also checks every file's sha256 against `data/manifest.csv`.
+- `cloudsen12`: downloads CloudSEN12-high from Hugging Face into `GRSS/raw/cloudsen12`
+  (the same release and files as `data.cli download`).
+
+`train.cli --runs-dir` sends the run folders, `runs/index.csv` and the registry to Drive.

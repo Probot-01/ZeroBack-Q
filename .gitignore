@@ -24,3 +24,5 @@ desktop.ini
 .idea/
 ~$*
 .~lock.*#
+# Ultralytics downloads COCO weights into the working directory
+/yolov8*.pt
