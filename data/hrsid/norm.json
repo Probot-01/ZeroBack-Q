@@ -1,0 +1,11 @@
+{
+ "mean": [
+  17.50999790128773
+ ],
+ "std": [
+  20.34217106980436
+ ],
+ "n_pixels": 1950720000,
+ "n_tiles": 3048,
+ "pool": "training split minus validation stream"
+}

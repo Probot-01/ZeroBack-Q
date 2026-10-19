@@ -7,6 +7,11 @@
     "valid": 89,
     "bolivia": 15
   },
+  "aot_suspect_low": {
+    "threshold": 0.01,
+    "n_flagged": 0,
+    "per_split": {}
+  },
   "aot_fallback_check": {
     "n_tiles": 446,
     "n_with_aot": 425,

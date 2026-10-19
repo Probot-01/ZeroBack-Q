@@ -1,0 +1,76 @@
+{
+  "dataset": "ssdd",
+  "kind": "sar",
+  "defined_on": "test (label-free)",
+  "min_count": 10,
+  "families": [
+    {
+      "name": "all|inshore",
+      "variable": "clutter_cv",
+      "n_bins": 1,
+      "test_counts": [
+        46
+      ],
+      "edges": null,
+      "reason": "kept as one group"
+    },
+    {
+      "name": "all|offshore",
+      "variable": "clutter_cv",
+      "edges": [
+        0.10029559779387916,
+        0.5059655976959305,
+        0.5720865163528182,
+        4.856686270823547
+      ],
+      "n_bins_requested": 3,
+      "n_bins": 3,
+      "test_counts": [
+        62,
+        62,
+        62
+      ],
+      "test_ranges": [
+        [
+          0.10029559779387916,
+          0.504802609164504
+        ],
+        [
+          0.5065470919616437,
+          0.571727534279483
+        ],
+        [
+          0.5728044804994885,
+          4.856686270823547
+        ]
+      ],
+      "merged": [],
+      "thin_flag": false
+    }
+  ],
+  "coverage": {
+    "bin_clutter": {
+      "all|inshore|0": {
+        "test": 46,
+        "train": 154,
+        "val_stream": 28
+      },
+      "all|offshore|0": {
+        "test": 62,
+        "train": 214,
+        "val_stream": 37
+      },
+      "all|offshore|1": {
+        "test": 62,
+        "train": 227,
+        "val_stream": 43
+      },
+      "all|offshore|2": {
+        "test": 62,
+        "train": 191,
+        "val_stream": 34
+      }
+    },
+    "bin_clutter_val_stream_missing": []
+  }
+}

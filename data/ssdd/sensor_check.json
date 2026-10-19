@@ -1,0 +1,29 @@
+{
+  "dataset": "ssdd",
+  "n_images": 1160,
+  "sensor_recorded_per_image": "no",
+  "sensor_fields": {},
+  "pixel_spacing_fields": {},
+  "polarisation_fields": [],
+  "all_fields": {
+    "filename": 1160,
+    "folder": 1160,
+    "path": 1160
+  },
+  "examples": {
+    "filename": {
+      "000002.jpg": 1,
+      "000003.jpg": 1,
+      "000004.jpg": 1,
+      "000005.jpg": 1,
+      "000006.jpg": 1
+    },
+    "folder": {
+      "JPEGImages": 1160
+    },
+    "path": {
+      "JPEGImages": 1160
+    }
+  },
+  "next_step": "bin per dataset and report the clutter-sensor confound (methodology v2 \u00a74)"
+}

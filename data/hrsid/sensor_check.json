@@ -1,0 +1,37 @@
+{
+  "dataset": "hrsid",
+  "n_images": 5604,
+  "sensor_recorded_per_image": "no",
+  "sensor_fields": {},
+  "pixel_spacing_fields": {},
+  "polarisation_fields": [],
+  "all_fields": {
+    "license": 16812,
+    "height": 16812,
+    "width": 16812,
+    "info.year": 5,
+    "info.date_created": 5
+  },
+  "examples": {
+    "license": {
+      "0": 16812
+    },
+    "height": {
+      "800": 16812
+    },
+    "width": {
+      "800": 16812
+    },
+    "info.year": {
+      "2020": 5
+    },
+    "info.date_created": {
+      "2020-02-20 10:57:46.184343": 1,
+      "2020-02-20 11:08:45.850710": 1,
+      "2020-02-20 11:26:43.819685": 1,
+      "2020-05-18 17:09:17.494696": 1,
+      "2020-05-18 17:20:58.894213": 1
+    }
+  },
+  "next_step": "bin per dataset and report the clutter-sensor confound (methodology v2 \u00a74)"
+}

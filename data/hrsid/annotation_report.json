@@ -1,0 +1,21 @@
+{
+  "dataset": "hrsid",
+  "n_tiles": 5604,
+  "per_split": {
+    "train": 3642,
+    "test": 1962
+  },
+  "clutter_missing": 0,
+  "inshore_counts": {
+    "test": {
+      "inshore": 369,
+      "offshore": 1593
+    },
+    "train": {
+      "inshore": 662,
+      "offshore": 2980
+    }
+  },
+  "sensor_known": 0,
+  "sensor_recorded_per_image": "no"
+}

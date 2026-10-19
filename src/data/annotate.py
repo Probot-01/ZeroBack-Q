@@ -41,6 +41,7 @@ def build_annotations(dataset: str, cfg: dict, progress: bool = True) -> tuple[p
         flag, fb = flag_aot_fallback(df["aot_mean"].to_numpy(), df["aot_std"].to_numpy())
         df["aot_fallback"] = flag
         df.loc[flag, "aot_status"] = "fallback"
+        report["aot_suspect_low"] = flag_aot_low(df, cfg)
         report["aot_fallback_check"] = fb
         report["aot_status"] = df["aot_status"].value_counts().to_dict()
         report["sza_source"] = df["sza_source"].value_counts().to_dict()
@@ -50,6 +51,20 @@ def build_annotations(dataset: str, cfg: dict, progress: bool = True) -> tuple[p
         report["inshore_counts"] = pd.crosstab(df["split"], side).to_dict(orient="index")
         report["sensor_known"] = int(df["sensor"].notna().sum())
     return df, report
+
+
+def flag_aot_low(df: pd.DataFrame, cfg: dict) -> dict:
+    """Near-zero AOT (below cfg `aot_min_valid`) is treated like a fallback: it is padding or
+    missing data rather than a retrieval, so it stays out of the AOT bins and calibration.
+    Sets aot_status = "suspect_low" in place (only on tiles still "ok")."""
+    thr = cfg.get("aot_min_valid")
+    if thr is None or "aot_mean" not in df:
+        return {"threshold": thr, "n_flagged": 0}
+    low = df["aot_status"].eq("ok") & (df["aot_mean"] < float(thr))
+    df.loc[low, "aot_status"] = "suspect_low"
+    n_all = int((df["aot_status"].eq("suspect_low")).sum())
+    return {"threshold": float(thr), "n_flagged": n_all,
+            "per_split": df.loc[df["aot_status"].eq("suspect_low"), "split"].value_counts().to_dict()}
 
 
 def save(df: pd.DataFrame, report: dict, out_dir: Path) -> None:

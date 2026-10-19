@@ -1,0 +1,85 @@
+{
+  "dataset": "cloudsen12",
+  "pairs": {
+    "test|train": {
+      "scene_id": {
+        "n_a": 195,
+        "n_b": 1698,
+        "shared": 0,
+        "tiles_in_train_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 207,
+        "n_b": 1845,
+        "shared": 6,
+        "tiles_in_train_with_shared_group": 29,
+        "examples": [
+          "18FXL",
+          "23MMQ",
+          "30TYT",
+          "31TCN",
+          "45VWJ",
+          "53TPN"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 195,
+        "n_b": 1698,
+        "shared": 0,
+        "tiles_in_train_with_shared_scene_unit": 0,
+        "examples": []
+      }
+    },
+    "test|val": {
+      "scene_id": {
+        "n_a": 195,
+        "n_b": 107,
+        "shared": 0,
+        "tiles_in_val_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 207,
+        "n_b": 115,
+        "shared": 0,
+        "tiles_in_val_with_shared_group": 0,
+        "examples": []
+      },
+      "scene_unit": {
+        "n_a": 195,
+        "n_b": 107,
+        "shared": 0,
+        "tiles_in_val_with_shared_scene_unit": 0,
+        "examples": []
+      }
+    },
+    "train|val": {
+      "scene_id": {
+        "n_a": 1698,
+        "n_b": 107,
+        "shared": 0,
+        "tiles_in_val_with_shared_scene_id": 0,
+        "examples": []
+      },
+      "group": {
+        "n_a": 1845,
+        "n_b": 115,
+        "shared": 3,
+        "tiles_in_val_with_shared_group": 12,
+        "examples": [
+          "09VXK",
+          "33UWU",
+          "34HCK"
+        ]
+      },
+      "scene_unit": {
+        "n_a": 1698,
+        "n_b": 107,
+        "shared": 0,
+        "tiles_in_val_with_shared_scene_unit": 0,
+        "examples": []
+      }
+    }
+  }
+}
