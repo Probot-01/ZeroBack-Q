@@ -11,7 +11,7 @@ Make a folder `GRSS` in My Drive with:
 
 | Path on Drive | What | Size |
 |---|---|---|
-| `GRSS/zbq-code.bundle` | the code (git bundle of branch `phase1/colab`) | ~10 MB |
+| `GRSS/zbq-code.bundle` | the code (git bundle of branch `phase1/colab`) | ~18 MB |
 | `GRSS/raw/ssdd.zip` | your `raw\ssdd` folder, zipped (right-click > Send to > Compressed folder) | ~1.1 GB |
 | `GRSS/raw/hrsid.zip` | your `raw\hrsid` folder, zipped | ~0.7 GB |
 | `GRSS/raw/sen1floods11.zip` | your `raw\sen1floods11` folder, zipped | ~1 GB |
@@ -21,6 +21,10 @@ Free Google Drive is 15 GB: enough for the three small datasets (~3 GB), not for
 CloudSEN12 needs a Google One plan with at least 100 GB; the notebook then downloads it from
 Hugging Face inside Colab (no upload from your computer), and `VERIFY = True` checks it
 against the sha256 values your own copy gave in `data/manifest.csv`.
+
+The zips are made from the dataset folders inside your `raw` folder, wherever that folder is
+on your computer (for example `GRSS\ZeroBack-Q\raw\ssdd`). Zip the dataset folder itself,
+not `raw`; the zip can have the `ssdd` folder at its top or just its contents.
 
 The notebook writes `GRSS/env/requirements-train.lock` (first session) and `GRSS/runs/`
 (all training output). The zips are unpacked onto the Colab disk each session, which takes a
