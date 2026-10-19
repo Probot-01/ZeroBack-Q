@@ -1,0 +1,15 @@
+# FP32 training, plan 1.5. YOLOv8n (D4), COCO-pretrained (Q3). Seeds 0, 1, 2 (plan 9.3).
+dataset: hrsid
+data_config: configs/data/hrsid.yaml
+task: detect
+model: {arch: yolov8n, backup: yolov8s, pretrained: true}
+seeds: [0, 1, 2]
+# HRSID publishes no validation split, so validation is the validation stream (P20); it is
+# never trained on. Test is only scored after training.
+val_role: val_stream
+# Ultralytics defaults, adjusted on validation only. det.py also sets hsv_h/s/v = 0 and
+# disables the Albumentations stage (P12: geometric augmentation only).
+recipe: {epochs: 100, imgsz: 640, batch: 16, patience: 100, workers: 8}
+# Adequacy criterion on validation (plan 1.5, D4). The floor and spread are placeholders
+# until Saad sets them.
+adequacy: {metric: mAP50, floor: 0.85, max_seed_spread: 0.03}

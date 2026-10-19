@@ -19,6 +19,8 @@ src/quant/                    affine quantizer, MSE/min-max calibrators, BN fold
 src/zbq/                      ZeroBack-Q: P2, k*, Eqs. 13-38 with A1-A6, attach to a model (1.7)
 src/eval/                     mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
 src/streams/                  per-bin, mixed, ramp, step and burst streams (2.1)
+configs/train/<dataset>.yaml  FP32 training: model, backup, seeds, validation role, recipe, adequacy
+src/train/                    FP32 training, frozen checkpoints, FP32 metrics per bin (1.5)
 tests/                        unit tests and an end-to-end run on synthetic copies of each dataset
 runs/                         one folder per run with record.json; runs/index.csv lists them
 log/                          dated research log
@@ -30,7 +32,7 @@ raw/                          downloaded data (outside git)
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 43 tests
+python -m pytest                                    # 56 tests
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)
@@ -86,6 +88,67 @@ These are defaults, each one line in a config or function, and easy to change:
    date that fully covers the chip, highest baseline first.
 5. **SpaceNet**: SN7 early third of months per AOI vs the rest; SN2 calibration city Vegas.
    Both are placeholders until 2.9.
+
+## FP32 training (plan 1.5)
+
+```bash
+pip install -r requirements-data.lock -r requirements-train.in   # on the GPU machine
+export PYTHONPATH=src
+python -m train.cli fit --dataset ssdd --device cuda:0           # seeds 0, 1, 2
+python -m train.cli fit --dataset hrsid
+python -m train.cli fit --dataset cloudsen12
+python -m train.cli fit --dataset sen1floods11
+python -m train.cli fit --dataset sen1floods11 --backup          # only if adequacy failed
+```
+
+`fit` needs `data/<dataset>/splits.json`, `norm.json` and `tiles.parquet` from M1 and the raw
+data under `raw/<dataset>/`. It skips finished seeds and resumes unfinished ones (U-Net from
+`last.pt`, YOLOv8 from Ultralytics' `last.pt`), so a lost Colab or Kaggle session loses at
+most one epoch.
+
+| Dataset | Model (D4 backup) | Init (Q3) | Validation role | Adequacy metric |
+|---|---|---|---|---|
+| SSDD, HRSID | YOLOv8n (YOLOv8s) | COCO | `val_stream` (no official val) | mAP50 |
+| CloudSEN12 | U-Net ResNet-18 (ResNet-34) | ImageNet, first conv widened to 13 | `official_val` | mIoU, 4 classes |
+| Sen1Floods11 | U-Net ResNet-18 (ResNet-34) | ImageNet, first conv widened to 13 | `official_val` | mIoU, 2 classes, -1 ignored |
+
+What other code relies on:
+
+- **Registry** `runs/fp32_checkpoints.json` (committed): per dataset `model`, `main_model`,
+  `backup_model`, `switched_to_backup`, `switch_reason`, `adequacy`, and `checkpoints`
+  `{"0"|"1"|"2": {run_id, path, sha256, git_commit, config_hash}}`.
+- **Loading a model**: `train.run.checkpoint(dataset, seed) -> (nn.Module, meta)` checks the
+  sha256 and returns an fp32 model in eval mode on CPU. `meta["preprocess"]` says how to feed
+  it, `meta["arch"]` how it was built. Nothing else should load checkpoints.
+- **Checkpoint** `runs/<run_id>/model.pt`: `{"format": "zbq-fp32-v1", "family": "yolov8" |
+  "unet", "arch", "state_dict", "preprocess", "meta"}`. YOLOv8 rebuilds as an Ultralytics
+  `DetectionModel` (1 class), the U-Net as an smp `Unet`; both wrap directly in
+  `quant.qmodel.QuantModel`.
+- **Inputs**: YOLOv8 takes the grey SAR image repeated to 3 channels, letterboxed to `imgsz`
+  (pad 114) and divided by 255, as Ultralytics does (`train.models.detect`). The U-Net takes
+  the 13 L1C bands standardised with `norm.json` (`train.data.normalise`), NaN set to 0.
+- **Inference**: `train.models.detect(model, images, imgsz)` (Ultralytics validation defaults
+  conf 0.001, IoU 0.7, 300 boxes; boxes in original pixels) and `train.models.segment(model,
+  x)`. Both accept a `QuantModel`, so FP32 and every quantized condition share one path.
+- **Run ID**: `fp32_train__<dataset>__<model>__fp32__na__fp32__na__<seed>`.
+- **metrics.json** per run: `{role: {n_tiles, all, bins: {bin column: {bin label: metrics}}}}`
+  for the validation role, `test` and (Sen1Floods11) `official_holdout`, scored with
+  `eval.detection` / `eval.segmentation`. Segmentation adds `per_tile_mIoU` by tile_id.
+
+Choices made where the documents leave a gap (each one config line):
+
+1. **Adequacy criterion.** Every seed reaches a validation floor and the three seeds agree
+   within a spread. The floors (mAP50 0.90 SSDD, 0.85 HRSID; mIoU 0.60 CloudSEN12, 0.70
+   Sen1Floods11) and the 0.03 spread are placeholders until Saad sets them.
+2. **Validation for SSDD and HRSID** is the validation stream, since neither publishes a
+   validation split. It is used to pick the best epoch and for the criterion, never trained on.
+3. **U-Net recipe.** smp has no recipe of its own, so the loop is the one its examples use:
+   Adam 1e-4, cross-entropy + Dice, cosine decay, 50 epochs, batch 8, best epoch by validation
+   mIoU, fp32 throughout.
+4. **YOLOv8 augmentation.** Ultralytics defaults minus the photometric parts (HSV and the
+   Albumentations blur/CLAHE/grey stage), per P12. Mosaic, scale, translate and left-right
+   flip stay. Ultralytics keeps mixed precision on (its default) and saves weights in fp16;
+   `model.pt` holds them cast to fp32.
 
 ## Status
 
