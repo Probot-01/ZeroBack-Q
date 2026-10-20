@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from common.config import REPO_ROOT
 from eval import detection
 from pilot import g1, run as prun
 from quant.qmodel import QuantModel
@@ -193,3 +194,12 @@ def test_pilot_and_g1_on_cloudsen12(tmp_path, monkeypatch):
             & (s.condition == "fp32")]["mIoU"].iloc[0]
     assert got == pytest.approx(want)
     cloudsen12._mm_cache.clear()
+
+
+def test_kaggle_pilot_notebook_uses_its_own_bundle():
+    """The pilot bundle sits in the same Kaggle Dataset as the training zbq-code.bundle, so the
+    notebook must look for its own name and refuse code without src/pilot."""
+    nb = json.loads((REPO_ROOT / "colab" / "kaggle_pilot.ipynb").read_text())
+    code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    assert "zbq-pilot.bundle" in code and "zbq-code.bundle" not in code
+    assert 'isdir("src/pilot")' in code

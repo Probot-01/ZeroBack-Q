@@ -12,7 +12,8 @@ G1 as analysis plan v1 states it, separately for INT8 and W8A4.
 
 ## On Kaggle
 
-1. Put the new `zbq-code.bundle` (with `src/pilot/`) in your private Kaggle Dataset.
+1. Add `zbq-pilot.bundle` (the code with `src/pilot/`) to your private Kaggle Dataset as a new
+   file. Keep `zbq-code.bundle` as it is: training uses it.
 2. Import `colab/kaggle_pilot.ipynb`. Add Input: your dataset, and **Notebook Output** of the
    training notebook version that holds the trained checkpoints (its `GRSS/runs`).
    GPU T4 x2, Internet on.
