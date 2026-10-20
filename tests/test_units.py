@@ -206,3 +206,21 @@ def test_manifest_uses_forward_slashes_and_skips_caches(tmp_path):
     (tmp_path / ".cache" / "huggingface" / "CACHEDIR.TAG").write_bytes(b"2")
     df = manifest.build("cloudsen12", tmp_path)
     assert list(df["relpath"]) == ["a/b/x.tif"]
+
+
+def test_manifest_writes_lf_and_version_ignores_platform(tmp_path, monkeypatch):
+    import os
+    import pandas as pd
+    from data import manifest
+    df = pd.DataFrame([{"dataset": "x", "relpath": "a.tif", "sha256": "0"}])
+    v = manifest.version(df)
+    monkeypatch.setattr(os, "linesep", "\r\n")
+    assert manifest.version(df) == v
+    p = tmp_path / "manifest.csv"
+    manifest.merge_into(p, df)
+    assert b"\r" not in p.read_bytes()
+
+
+def test_committed_manifest_has_lf_line_endings():
+    from pathlib import Path
+    assert b"\r" not in (Path(__file__).resolve().parents[1] / "data" / "manifest.csv").read_bytes()

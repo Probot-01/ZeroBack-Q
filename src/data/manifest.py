@@ -49,7 +49,7 @@ def build(dataset: str, raw_dir: Path, annotations: pd.DataFrame | None = None) 
 
 def version(df: pd.DataFrame) -> str:
     blob = df.sort_values(["dataset", "relpath"])[["dataset", "relpath", "sha256"]] \
-        .to_csv(index=False).encode()
+        .to_csv(index=False, lineterminator="\n").encode()
     return hashlib.sha256(blob).hexdigest()[:12]
 
 
@@ -61,7 +61,7 @@ def merge_into(path: Path, df: pd.DataFrame) -> pd.DataFrame:
         old = old[old["dataset"] != df["dataset"].iloc[0]] if len(df) else old
         df = pd.concat([old, df.astype(str)], ignore_index=True)
     df = df.sort_values(["dataset", "relpath"]).reset_index(drop=True)
-    df.to_csv(path, index=False)
+    df.to_csv(path, index=False, lineterminator="\n")
     return df
 
 
