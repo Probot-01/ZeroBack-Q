@@ -236,3 +236,22 @@ def test_yolo_last_layers_are_head_branches_not_dfl():
                     example=torch.randn(1, 3, 64, 64))
     assert qm.high_precision == {"model.0.conv"} | {f"model.22.cv{b}.{i}.2"
                                                     for b in (2, 3) for i in range(3)}
+
+
+def test_batched_mse_calibrator_equals_channel_by_channel():
+    """mse_bounds scores channels in batches; the result is the per-channel `_hist_mse` argmin."""
+    from quant.calibrators import _hist_mse, candidates
+    torch.manual_seed(1)
+    x = torch.cat([torch.relu(torch.randn(2, 5, 16, 16)), torch.randn(2, 6, 16, 16) * 3,
+                   torch.randn(2, 1, 16, 16) - 9], dim=1)          # unsigned, signed, all < 0
+    obs = HistObserver(per_channel=True)
+    obs.observe(x)
+    obs.start_hist()
+    obs.observe(x)
+    for budget in (2 ** 24, 1):                                    # one batch, one channel each
+        a, b = mse_bounds(obs, 4, budget=budget)
+        centers, hist = obs.centers(), obs.hist.cpu()
+        for c in range(x.shape[1]):
+            ca, cb = candidates(float(obs.lo[c]), float(obs.hi[c]), bool(obs.unsigned[c]))
+            k = int(torch.argmin(_hist_mse(centers[c], hist[c], ca, cb, 4)))
+            assert (a[c], b[c]) == (ca[k].float(), cb[k].float())
