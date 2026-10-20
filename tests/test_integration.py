@@ -894,3 +894,88 @@ def test_kaggle_notebooks_find_only_their_own_bundle(tmp_path):
         assert len(pats) == 1, nb_name
         found = glob.glob(pats[0].replace("/kaggle/input", str(tmp_path / "input")), recursive=True)
         assert [Path(f).name for f in found] == [own]
+
+
+# ------------------------------------------------------------- real FP32 results (Kaggle)
+HRSID_RUNS = REPO_ROOT / "runs"
+
+
+def _registered(dataset: str) -> dict:
+    reg = json.loads((HRSID_RUNS / run.REGISTRY).read_text())
+    return reg.get(dataset, {})
+
+
+def test_committed_hrsid_registry_matches_index_code_and_environment():
+    """The registry and index rows the Kaggle runs committed name a code commit that is in
+    master's history, the training config master still has (so master would not retrain), the
+    environment lock now in the repo, and the frozen M1 bins."""
+    import subprocess
+    from common.env import env_lock_hash
+    from common.runrecord import config_hash
+    e = _registered("hrsid")
+    if not e:
+        pytest.skip("no HRSID results in runs/fp32_checkpoints.json")
+    rows = {r["run_id"]: r for r in csv.DictReader((HRSID_RUNS / "index.csv").open())}
+    cfg = run.load_cfgs("hrsid")[0]
+    assert set(e["checkpoints"]) == {str(s) for s in cfg["seeds"]}
+    assert e["adequacy"]["passed"] and e["model"] == cfg["model"]["arch"]
+    for seed, ck in e["checkpoints"].items():
+        r = rows[ck["run_id"]]
+        assert ck["run_id"] == "__".join(str(v) for v in run.run_id_fields("hrsid", e["model"], int(seed)).values())
+        assert r["status"] == "done" and r["git_commit"] == ck["git_commit"]
+        assert r["config_hash"] == ck["config_hash"] == config_hash(cfg)
+        assert r["bins_tag"] == run.BINS_TAG
+        commit = ck["git_commit"].removesuffix("-dirty")
+        assert subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"],
+                              cwd=REPO_ROOT).returncode == 0
+        assert ck["path"] == f"runs/{ck['run_id']}/model.pt"
+        rec_path = HRSID_RUNS / ck["run_id"] / "record.json"
+        if rec_path.exists():
+            rec = json.loads(rec_path.read_text())
+            assert rec["env_lock_hash"] == env_lock_hash()
+            assert rec["artifacts"]["model_sha256"] == ck["sha256"]
+
+
+def _hrsid_run_dirs() -> list[Path]:
+    e = _registered("hrsid")
+    dirs = [HRSID_RUNS / ck["run_id"] for ck in e.get("checkpoints", {}).values()]
+    if not dirs or not all((d / "model.pt").exists() for d in dirs):
+        pytest.skip("HRSID run folders (git-ignored) are not in runs/")
+    return dirs
+
+
+def test_hrsid_metrics_bins_are_the_pilot_bins():
+    """The bins the real HRSID training scored on val_stream and test are, label for label and
+    tile for tile, the bins the pilot will score on the committed M1 outputs."""
+    from pilot import run as prun
+    tiles = pd.read_parquet(REPO_ROOT / "data" / "hrsid" / "tiles.parquet")
+    for d in _hrsid_run_dirs():
+        m = json.loads((d / "metrics.json").read_text())
+        for role in ("val_stream", "test"):
+            rows = tiles[tiles["role"] == role].reset_index(drop=True)
+            want = {k: len(v) for k, v in prun.bin_groups(rows, "bin_clutter").items()}
+            got = {k: v["n_tiles"] for k, v in m[role]["bins"]["bin_clutter"].items()}
+            assert got == want and m[role]["n_tiles"] == len(rows)
+
+
+def test_hrsid_checkpoints_load_and_quantize_for_the_pilot():
+    """Each real checkpoint loads through run.checkpoint with its registered hash, the pilot
+    finds all three seeds, and W8A4 PTQ (8-bit first and last layers) runs on it
+    through the shared detection path."""
+    from pilot import run as prun
+    _hrsid_run_dirs()
+    pcfg = prun.load_cfg()
+    assert prun.registered_seeds("hrsid", pcfg, HRSID_RUNS) == pcfg["seeds"]
+    model, meta = run.checkpoint("hrsid", 0, HRSID_RUNS)
+    assert meta["family"] == "yolov8" and meta["preprocess"]["kind"] == "letterbox_255"
+    imgsz = meta["preprocess"]["imgsz"]
+    rng = np.random.default_rng(0)
+    ims = [rng.integers(0, 255, (imgsz, imgsz, 3), dtype=np.uint8) for _ in range(2)]
+    x = torch.stack([models.letterbox(im, imgsz)[0] for im in ims])
+    qm = QuantModel(copy.deepcopy(model), bits=4, per_channel=False, example=x[:1])
+    assert len(qm.high_precision) == 7
+    qm.calibrate([x], "minmax")
+    out = models.detect(qm, ims, imgsz)
+    assert len(out) == 2 and all(o["boxes"].shape[1] == 4 for o in out)
+    for s in range(1, 3):
+        assert run.checkpoint("hrsid", s, HRSID_RUNS)[1]["arch"] == meta["arch"]
