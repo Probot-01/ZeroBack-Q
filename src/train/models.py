@@ -36,9 +36,34 @@ def build_unet(encoder: str, in_channels: int, classes: int, pretrained: bool) -
                     in_channels=in_channels, classes=classes)
 
 
-def build_yolo(cfg: str, nc: int = 1) -> nn.Module:
+def build_yolo(cfg: str, nc: int = 1, cls_width: int | None = None) -> nn.Module:
+    """DetectionModel from its yaml. cls_width is the hidden width of the class branch (Detect
+    cv3). Built from the yaml it depends on nc (64 for YOLOv8n with 1 class), but a model
+    fine-tuned from COCO weights keeps the COCO width (80) and only gets a new last conv: since
+    Ultralytics 8.4, DetectionModel.load rebuilds the branch at the source width. Passing the
+    width from the checkpoint rebuilds the same layout here."""
     from ultralytics.nn.tasks import DetectionModel
-    return DetectionModel(cfg, ch=3, nc=nc, verbose=False)
+    model = DetectionModel(cfg, ch=3, nc=nc, verbose=False)
+    head = model.model[-1]
+    if cls_width is None or head.cv3[0][-1].in_channels == cls_width:
+        return model
+    wide = DetectionModel(cfg, ch=3, nc=cls_width, verbose=False).model[-1]
+    for attr in ("cv3", "one2one_cv3"):
+        src = getattr(wide, attr, None)
+        if src is None or getattr(head, attr, None) is None:
+            continue
+        for branch in src:
+            branch[-1] = nn.Conv2d(branch[-1].in_channels, nc, 1)
+        setattr(head, attr, src)
+    if head.cv3[0][-1].in_channels != cls_width:
+        raise ValueError(f"cannot rebuild a class branch of width {cls_width} from {cfg}")
+    return model
+
+
+def yolo_cls_width(state_dict: dict) -> int | None:
+    """Hidden width of the Detect class branch in a YOLOv8 state_dict (cv3.0.2: [nc, width])."""
+    keys = [k for k in state_dict if k.endswith(".cv3.0.2.weight") and "one2one" not in k]
+    return int(state_dict[keys[0]].shape[1]) if keys else None
 
 
 def sha256(path: Path) -> str:
@@ -73,7 +98,7 @@ def load_frozen(path: Path, expect_sha256: str | None = None) -> tuple[nn.Module
         raise ValueError(f"{path}: not a {FORMAT} checkpoint")
     a = ck["arch"]
     if ck["family"] == "yolov8":
-        model = build_yolo(a["cfg"], a["nc"])
+        model = build_yolo(a["cfg"], a["nc"], yolo_cls_width(ck["state_dict"]))
     elif ck["family"] == "unet":
         model = build_unet(a["encoder"], a["in_channels"], a["classes"], pretrained=False)
     else:

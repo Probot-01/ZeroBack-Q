@@ -140,6 +140,45 @@ def test_yolo_fit_registry_and_checkpoints(ssdd_run):
     assert a["split"] == "val_stream" and set(a["per_seed"]) == {0, 1}
 
 
+def test_yolo_cls_width_rebuild_matches_a_coco_width_head():
+    """A head with the COCO class-branch width (80) and 1 class, as Ultralytics 8.4 leaves it
+    after fine-tuning from yolov8n.pt, rebuilds exactly from its state_dict."""
+    wide = models.build_yolo("yolov8n.yaml", nc=1, cls_width=80)
+    assert wide.model[-1].cv3[0][-1].in_channels == 80
+    assert wide.model[-1].cv3[0][-1].out_channels == 1
+    sd = wide.state_dict()
+    assert models.yolo_cls_width(sd) == 80
+    rebuilt = models.build_yolo("yolov8n.yaml", 1, models.yolo_cls_width(sd))
+    rebuilt.load_state_dict(sd)                              # strict: every shape matches
+    plain = models.build_yolo("yolov8n.yaml", nc=1)
+    assert models.yolo_cls_width(plain.state_dict()) == 64   # yaml-built width unchanged
+
+
+def test_yolo_fit_from_coco_style_weights_freezes_and_reloads(tmp_path, monkeypatch):
+    """Colab failure 2026-10-20: training from COCO weights kept an 80-wide class branch and
+    load_frozen rebuilt a 64-wide one. A fake 80-class yolov8n.pt (no download) reproduces it."""
+    from ultralytics.nn.tasks import DetectionModel
+    fake = tmp_path / "yolov8n.pt"
+    torch.save({"model": DetectionModel("yolov8n.yaml", nc=80, verbose=False).half(),
+                "train_args": {}}, fake)
+    monkeypatch.setitem(models.ARCHS, "yolov8n", {**models.ARCHS["yolov8n"], "weights": str(fake)})
+    fixtures.make_ssdd(tmp_path / "raw", n_train=24, n_test=12)
+    data_cfg = prepare("ssdd", tmp_path / "raw", tmp_path / "data",
+                       {"bins": {"clutter_bins": 3, "unsplit_groups": ["inshore"],
+                                 "min_count": 2}})
+    cfg = det_cfg(tmp_path, seeds=(0,))
+    cfg["model"]["pretrained"] = True
+    entry = run.fit("ssdd", cfg, data_cfg, runs_dir=tmp_path / "runs", device="cpu")
+    model, _ = run.checkpoint("ssdd", 0, tmp_path / "runs")
+    assert model.model[-1].cv3[0][-1].in_channels == 80
+    best = tmp_path / "runs" / entry["checkpoints"]["0"]["run_id"] / "ultralytics" / "weights" / "best.pt"
+    ref = models.yolo_from_ultralytics(best)
+    x = torch.rand(1, 3, 64, 64)
+    a, b = ref(x), model(x)
+    a, b = (a[0], b[0]) if isinstance(a, (tuple, list)) else (a, b)
+    assert torch.equal(a, b)
+
+
 def test_yolo_no_photometric_augmentation(ssdd_run):
     tmp, _, _, entry = ssdd_run
     args = yaml.safe_load((tmp / "runs" / entry["checkpoints"]["0"]["run_id"] / "ultralytics"
