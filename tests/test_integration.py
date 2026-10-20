@@ -137,7 +137,7 @@ def test_training_configs_match_data_configs_and_roles():
         assert tdata.VAL_ROLE[d] == "val"
 
 
-@pytest.mark.parametrize("d", [*TRAIN_DATASETS, "spacenet7"])
+@pytest.mark.parametrize("d", [*TRAIN_DATASETS, "spacenet7", "spacenet2"])
 def test_committed_data_outputs_have_the_roles_training_reads(d):
     """The data/ files in the repo (real runs) carry every role and column training reads."""
     out = REPO_ROOT / "data" / d
@@ -154,7 +154,7 @@ def test_committed_data_outputs_have_the_roles_training_reads(d):
     tiles = pd.read_parquet(out / "tiles.parquet")
     assert set(tiles["tile_id"]) == set(ids)
     norm = json.loads((out / "norm.json").read_text())
-    bands = {"spacenet7": 3, "ssdd": 1, "hrsid": 1}.get(d, 13)   # SAR norm is unused by YOLOv8
+    bands = {"spacenet7": 3, "spacenet2": 3, "ssdd": 1, "hrsid": 1}.get(d, 13)   # SAR norm is unused by YOLOv8
     assert len(norm["mean"]) == len(norm["std"]) == bands
     if d in spacenet.DATASETS:
         assert {"side", "condition", "role"} <= set(tiles.columns)
@@ -476,7 +476,7 @@ def test_committed_runs_index_and_manifest_merge_cleanly():
         assert row[0] == "__".join(row[1:1 + len(ID_FIELDS)])
     m = pd.read_csv(REPO_ROOT / "data" / "manifest.csv", dtype=str)
     assert not m.duplicated(["dataset", "relpath"]).any()
-    assert {"sen1floods11", "spacenet7"} <= set(m["dataset"])
+    assert {"sen1floods11", "spacenet7", "spacenet2"} <= set(m["dataset"])
 
 
 def test_sn2_bucket_download_feeds_prep_and_training(tmp_path, monkeypatch):
@@ -571,3 +571,39 @@ def test_colab_manifest_check_accepts_what_the_builder_writes(tmp_path, monkeypa
     rel = committed["relpath"].str.replace("\\", "/", regex=False)
     assert not rel.str.startswith(".cache/").any()
     assert set(committed["dataset"]) >= set(S.DATASETS)
+
+
+def test_coco_width_yolo_checkpoint_through_quant_and_zbq(tmp_path):
+    """A YOLOv8n fine-tuned from COCO weights keeps an 80-wide class branch (Ultralytics 8.4).
+    Its frozen checkpoint, loaded through run.checkpoint, must give the same outputs as the
+    trained model, keep Q4's 8-bit last layers on the 6 Detect branch outputs, and run
+    ZeroBack-Q (batched P^2 equal to the per-layer path) through train.models.detect."""
+    torch.manual_seed(0)
+    trained = models.build_yolo("yolov8n.yaml", 1, cls_width=80).eval()
+    assert models.yolo_cls_width(trained.state_dict()) == 80
+    family, arch = models.describe("yolov8n", nc=1)
+    runs = tmp_path / "runs"
+    rid = "fp32_train__ssdd__yolov8n__fp32__na__fp32__na__0"
+    digest = models.save_frozen(runs / rid / "model.pt", family, arch, trained,
+                                models.preprocess_spec("yolov8", imgsz=64), {})
+    run.update_registry(runs, "ssdd", {"checkpoints": {"0": {
+        "run_id": rid, "path": f"runs/{rid}/model.pt", "sha256": digest}}})
+    model, meta = run.checkpoint("ssdd", 0, runs)
+    x = torch.rand(2, 3, 64, 64)
+    with torch.no_grad():
+        assert torch.equal(model(x)[0], trained(x)[0])
+    qm = QuantModel(model, bits=4, per_channel=True, example=x[:1])
+    assert qm.high_precision == {"model.0.conv"} | {f"model.22.cv{b}.{i}.2"
+                                                    for b in (2, 3) for i in range(3)}
+    q = qm.quantizers()
+    assert all(q[f"model.22.cv3.{i}.2"].channels == 80 and q[f"model.22.cv3.{i}.2"].bits == 8
+               for i in range(3))
+    calib = [torch.rand(1, 3, 64, 64) for _ in range(3)]
+    attach(qm, calib, ZBQConfig(bits=4, eta=0.1, t0=1))
+    old = copy.deepcopy(qm)
+    images = [np.full((50, 70, 3), v, np.uint8) for v in (40, 90, 140)]
+    new = models.detect(qm, images, meta["preprocess"]["imgsz"], batch=3)
+    ref = [models.detect(old, [im], meta["preprocess"]["imgsz"])[0] for im in images]
+    for a, b in zip(new, ref):
+        assert all(np.array_equal(a[k], b[k]) for k in ("boxes", "scores", "labels"))
+    assert_same_states(zbq_states(qm), zbq_states(old))
