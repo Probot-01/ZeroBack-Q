@@ -607,3 +607,83 @@ def test_coco_width_yolo_checkpoint_through_quant_and_zbq(tmp_path):
     for a, b in zip(new, ref):
         assert all(np.array_equal(a[k], b[k]) for k in ("boxes", "scores", "labels"))
     assert_same_states(zbq_states(qm), zbq_states(old))
+
+
+def _colab_session():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("colab_session",
+                                                  REPO_ROOT / "colab" / "session.py")
+    S = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(S)
+    return S
+
+
+@pytest.mark.parametrize("form", ["zip", "folder", "folder_backslash"])
+def test_kaggle_raw_placement_matches_manifest_and_splits(form, tmp_path, monkeypatch):
+    """A raw SSDD copy uploaded to Kaggle as a zip, as the folder Kaggle extracts it to, or with
+    Windows backslashes kept in the names, is placed byte for byte: every file matches the
+    manifest that `data.manifest.build` wrote (with Windows separators, as on Saad's machine),
+    and training's tile table finds exactly the M1 roles."""
+    import zipfile
+    from data import manifest
+    S = _colab_session()
+    src_raw = tmp_path / "saad" / "raw" / "ssdd"
+    fixtures.make_ssdd(src_raw, n_train=20, n_test=8)
+    data_cfg = prepare("ssdd", src_raw, tmp_path / "data",
+                       {"bins": {"clutter_bins": 3, "unsplit_groups": ["inshore"],
+                                 "min_count": 2}})
+    m = manifest.build("ssdd", src_raw)
+    m["relpath"] = m["relpath"].str.replace("/", "\\")             # as written on Windows
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    m.to_csv(repo / "data" / "manifest.csv", index=False)
+    monkeypatch.setattr(S, "REPO", repo)
+    files = [p for p in src_raw.rglob("*") if p.is_file()]
+    inp = tmp_path / "input" / "grss-data"
+    if form == "zip":
+        inp.mkdir(parents=True)
+        with zipfile.ZipFile(inp / "ssdd.zip", "w") as z:
+            for p in files:
+                z.write(p, "ssdd\\" + str(p.relative_to(src_raw)).replace("/", "\\"))
+    else:
+        base = inp / "ssdd" / "ssdd"
+        for p in files:
+            rel = p.relative_to(src_raw).as_posix()
+            dest = base / (rel.replace("/", "\\") if form == "folder_backslash" else rel)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(p.read_bytes())
+    (tmp_path / "kaggle").mkdir()
+    raw = S.place_raw_from(tmp_path / "input", "ssdd", tmp_path / "kaggle" / "raw")
+    assert S.verify_manifest("ssdd", raw) == []
+    placed = {p.relative_to(raw).as_posix() for p in raw.rglob("*")
+              if p.is_file() and p.name not in (".copied", ".unzipped")}  # markers
+    assert placed == set(m["relpath"].str.replace("\\", "/"))
+    table = tdata.tile_table("ssdd", {**data_cfg, "raw_dir": str(raw)})
+    sp = json.loads((tmp_path / "data" / "splits.json").read_text())
+    assert {r: set(table.loc[table["role"] == r, "tile_id"]) for r in sp["roles"]} == \
+        {r: set(ids) for r, ids in sp["roles"].items()}
+
+
+def test_kaggle_restore_keeps_run_records_and_checkpoints(ssdd, tmp_path):
+    """`restore` from an earlier version's output gives a runs folder that training, the
+    registry, the checkpoint loader and the table builder all accept unchanged: finished seeds
+    are not retrained and their hashes still verify."""
+    import shutil
+    S = _colab_session()
+    prev_dir, cfg, data_cfg, entry = ssdd
+    prev = tmp_path / "input" / "grss-output-v1" / "GRSS"
+    shutil.copytree(prev_dir / "runs", prev / "runs")
+    work = tmp_path / "working" / "GRSS"
+    work.mkdir(parents=True)
+    S.cmd_restore(work, tmp_path / "input")
+    runs = work / "runs"
+    before = {p.relative_to(prev / "runs"): p.read_bytes() for p in (prev / "runs").rglob("*")
+              if p.is_file()}
+    after = {p.relative_to(runs): p.read_bytes() for p in runs.rglob("*") if p.is_file()}
+    assert after == before
+    model, meta = run.checkpoint("ssdd", 0, runs)
+    assert meta["family"] == "yolov8"
+    again = run.fit("ssdd", cfg, data_cfg, runs_dir=runs, device="cpu")
+    assert again["checkpoints"] == json.loads(json.dumps(entry["checkpoints"]))
+    check_runs_dir(runs, "ssdd", cfg)
+    assert (runs / "index.csv").read_bytes() == before[Path("index.csv")]
