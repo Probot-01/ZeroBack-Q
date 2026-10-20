@@ -875,3 +875,22 @@ def test_kaggle_pilot_session_finds_new_seeds_and_skips_finished_conditions(name
     index = {r["run_id"] for r in csv.DictReader((runs / "index.csv").open())}
     assert set(ids) <= index
     check_runs_dir(runs, "ssdd", det_cfg(tmp, seeds=(0, 1)))
+
+
+def test_kaggle_notebooks_find_only_their_own_bundle(tmp_path):
+    """Training and pilot bundles share one Kaggle Dataset: each notebook's bundle search,
+    run on an input folder holding both, finds only its own file."""
+    import glob
+    import re
+    ds = tmp_path / "input" / "grss-data"
+    ds.mkdir(parents=True)
+    for name in ("zbq-code.bundle", "zbq-pilot.bundle"):
+        (ds / name).write_bytes(b"")
+    want = {"kaggle_training.ipynb": "zbq-code.bundle", "kaggle_pilot.ipynb": "zbq-pilot.bundle"}
+    for nb_name, own in want.items():
+        nb = json.loads((REPO_ROOT / "colab" / nb_name).read_text())
+        code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+        pats = re.findall(r'glob\.glob\("(/kaggle/input/[^"]*\.bundle)"', code)
+        assert len(pats) == 1, nb_name
+        found = glob.glob(pats[0].replace("/kaggle/input", str(tmp_path / "input")), recursive=True)
+        assert [Path(f).name for f in found] == [own]
