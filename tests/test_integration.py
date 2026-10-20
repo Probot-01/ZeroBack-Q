@@ -1,5 +1,6 @@
 """Cross-component checks for the Phase 1 branches merged together: M1 data pipeline,
-SpaceNet preparation (1.15), FP32 training (1.5) and the batched P^2 (G2).
+SpaceNet preparation (1.15), FP32 training (1.5), the batched P^2 (G2), the Colab/Kaggle
+session tool and the pilot (1.10).
 
 Each piece has its own tests. These check the hand-offs between them, on tiny synthetic
 copies and on CPU: the files one piece writes are the files the next one reads, a training
@@ -12,6 +13,7 @@ from __future__ import annotations
 import copy
 import csv
 import json
+import pickle
 from pathlib import Path
 
 import numpy as np
@@ -687,3 +689,189 @@ def test_kaggle_restore_keeps_run_records_and_checkpoints(ssdd, tmp_path):
     assert again["checkpoints"] == json.loads(json.dumps(entry["checkpoints"]))
     check_runs_dir(runs, "ssdd", cfg)
     assert (runs / "index.csv").read_bytes() == before[Path("index.csv")]
+
+
+# ------------------------------------------------------------------- pilot P0 / G1 (1.10)
+def _pilot_cfg(**over) -> dict:
+    """The committed pilot config, cut to one cheap condition for CPU runs."""
+    from pilot import run as prun
+    cfg = prun.load_cfg()
+    return {**cfg, "seeds": [0, 1, 2], "bits": [8], "granularity": ["per_tensor"],
+            "calibrators": ["minmax"], "batch": 4,
+            "g1": {**cfg["g1"], "n_boot": 50}, **over}
+
+
+def test_pilot_config_reads_the_training_bin_columns():
+    """The pilot scores the bin columns training evaluates, and judges G1 on one of them, for
+    every dataset it (1.10) and E1 (1.11) will run on."""
+    from pilot import run as prun
+    cfg = prun.load_cfg()
+    for kind in ("sar", "optical"):
+        assert cfg["bin_columns"][kind] == tdata.BIN_COLUMNS[kind]
+        assert cfg["g1_column"][kind] in cfg["bin_columns"][kind]
+    for d in TRAIN_DATASETS:
+        assert tdata.kind(d) in cfg["bin_columns"]
+        assert d in cfg["datasets"] or d in ("ssdd", "sen1floods11")   # E1 reuses the pilot
+        assert run.load_cfgs(d)[0]["seeds"] == cfg["seeds"]
+    assert set(prun.BITS_NAME) == set(cfg["bits"])
+
+
+@pytest.mark.parametrize("d", TRAIN_DATASETS)
+def test_pilot_bins_are_the_training_bins_ordered_clean_to_worst(d):
+    """On the committed M1 outputs: the pilot's test bins are exactly the groups train.evaluate
+    scores, and the bin index G1 reads as severity (0 = clean, highest = worst) follows the
+    shift variable upwards inside each family, as bins.json defines the edges."""
+    from pilot import g1, run as prun
+    out = REPO_ROOT / "data" / d
+    tiles = pd.read_parquet(out / "tiles.parquet")
+    test = tiles[tiles["role"] == "test"].reset_index(drop=True)
+    kind = tdata.kind(d)
+    ev = {}
+    for col, label, ix in evaluate._bin_groups(test, kind):
+        ev.setdefault(col, {})[label] = ix.tolist()
+    cfg = prun.load_cfg()
+    pilot = {c: {k: v.tolist() for k, v in prun.bin_groups(test, c).items()}
+             for c in cfg["bin_columns"][kind]}
+    assert pilot == ev
+    fams = {(("bin_clutter" if kind == "sar" else f"bin_{f['name']}"),
+             (f["name"] if kind == "sar" else "all")): f
+            for f in json.loads((out / "bins.json").read_text())["families"]}
+    for col, groups in pilot.items():
+        by_fam: dict[str, dict[int, list]] = {}
+        for label, ix in groups.items():
+            fam, k = g1.family_of(label)
+            by_fam.setdefault(fam, {})[k] = ix
+        for fam, bins in by_fam.items():
+            f = fams[(col, fam)]
+            assert sorted(bins) == list(range(f["n_bins"]))
+            v = [test.loc[bins[k], f["variable"]] for k in sorted(bins)]
+            for lo, hi in zip(v, v[1:]):
+                assert lo.max() <= hi.min()
+    # G1 families: HRSID has two full families to pool, SSDD's inshore group is one bin
+    gcol = cfg["g1_column"][kind]
+    pooled = g1.pooled_bins(prun.bin_groups(test, gcol))
+    if d == "hrsid":
+        assert set(pooled) == {"pooled|0", "pooled|1", "pooled|2"}
+        assert sum(len(v) for v in pooled.values()) == len(test)
+    else:
+        assert pooled == {}
+
+
+def _pilot_all_seeds(pcfg: dict, runs: Path, data_cfg: dict) -> list[str]:
+    """pilot.run.run (every registered seed) on the synthetic data config."""
+    from pilot import run as prun
+    return [i for s in prun.registered_seeds("ssdd", pcfg, runs)
+            for i in prun.run_seed("ssdd", s, pcfg, runs, data_cfg=data_cfg)]
+
+
+@pytest.fixture(scope="module")
+def ssdd_pilot_x(ssdd, tmp_path_factory):
+    """The pilot run on a copy of the integration SSDD training runs."""
+    import shutil
+    from pilot import run as prun
+    tmp, cfg, data_cfg, entry = ssdd
+    runs = tmp_path_factory.mktemp("ssdd_pilot_x") / "runs"
+    shutil.copytree(tmp / "runs", runs)
+    pcfg = _pilot_cfg()
+    ids = _pilot_all_seeds(pcfg, runs, data_cfg)
+    return runs, pcfg, ids
+
+
+def test_pilot_fp32_scores_equal_the_training_test_metrics(ssdd, ssdd_pilot_x):
+    """The pilot's FP32 predictions, scored by the G1 scorer, give the test mAP50 that FP32
+    training wrote to metrics.json, overall and in every bin: both read the same registered
+    checkpoint, test tiles, letterbox and bins."""
+    from pilot import g1, run as prun
+    tmp, cfg, data_cfg, entry = ssdd
+    runs, pcfg, ids = ssdd_pilot_x
+    fp32 = next(i for i in ids if i.endswith("__fp32__na__fp32__na__0"))
+    units = pickle.loads((runs / fp32 / "units.pkl").read_bytes())
+    test = tdata.roles(tdata.tile_table("ssdd", data_cfg), "test")
+    gts = pickle.loads((runs / "pilot_gt" / "ssdd.pkl").read_bytes())
+    assert units["tile_id"] == gts["tile_id"] == test["tile_id"].tolist()
+    sc = g1.DetScorer(units["preds"], gts["gts"])
+    m = json.loads((runs / entry["checkpoints"]["0"]["run_id"] / "metrics.json").read_text())["test"]
+    assert sc.score()["mAP50"] == pytest.approx(m["all"]["mAP50"], abs=1e-9)
+    for label, ix in prun.bin_groups(test, "bin_clutter").items():
+        assert sc.score(ix)["mAP50"] == pytest.approx(m["bins"]["bin_clutter"][label]["mAP50"], abs=1e-9)
+        assert len(ix) == m["bins"]["bin_clutter"][label]["n_tiles"]
+
+
+def test_pilot_records_sit_beside_training_records(ssdd, ssdd_pilot_x):
+    """experiment=pilot run ids follow the shared id layout, land in the same runs index and
+    leave the training registry, records and table untouched."""
+    from pilot import run as prun
+    tmp, cfg, data_cfg, entry = ssdd
+    runs, pcfg, ids = ssdd_pilot_x
+    rows = {r["run_id"]: r for r in csv.DictReader((runs / "index.csv").open())}
+    for i in ids:
+        rec = json.loads((runs / i / "record.json").read_text())
+        assert rec["run_id"] == i == RunRecord(id=rec["id"], config={}).run_id
+        assert list(rec["id"]) == list(ID_FIELDS) and rec["id"]["experiment"] == "pilot"
+        assert rows[i]["status"] == "done" and rows[i]["experiment"] == "pilot"
+        assert rec["id"]["model"] == entry["model"]
+    assert json.loads((runs / run.REGISTRY).read_text()) == json.loads((tmp / "runs" / run.REGISTRY).read_text())
+    check_runs_dir(runs, "ssdd", cfg)
+    assert len(tables.collect(tables.load_records(runs), None, "pilot")) == len(ids)
+
+
+def test_pilot_on_cloudsen12_scores_like_training(tmp_path, monkeypatch):
+    """Segmentation: the pilot's FP32 confusion matrices give the test mIoU (overall and per
+    AOT and sun-angle bin) that training wrote, so the G1 scorer and the training evaluation
+    agree on what mIoU is."""
+    from data.sources import cloudsen12
+    from pilot import g1, run as prun
+    monkeypatch.setattr(cloudsen12, "SIZE", 32)
+    cloudsen12._mm_cache.clear()
+    fixtures.make_cloudsen12(tmp_path / "raw", n=(16, 6, 16))
+    data_cfg = prepare("cloudsen12", tmp_path / "raw", tmp_path / "data")
+    entry = run.fit("cloudsen12", seg_cfg("cloudsen12"), data_cfg, runs_dir=tmp_path / "runs",
+                    device="cpu")
+    ids = prun.run_seed("cloudsen12", 0, _pilot_cfg(), tmp_path / "runs", data_cfg=data_cfg)
+    units = pickle.loads((tmp_path / "runs" / ids[0] / "units.pkl").read_bytes())
+    m = json.loads((tmp_path / "runs" / entry["checkpoints"]["0"]["run_id"] / "metrics.json")
+                   .read_text())["test"]
+    sc = g1.SegScorer(units["cm"])
+    assert sc.score()["mIoU"] == pytest.approx(m["all"]["mIoU"], abs=1e-12)
+    test = tdata.roles(tdata.tile_table("cloudsen12", data_cfg), "test")
+    for col in ("bin_aot", "bin_sza"):
+        for label, ix in prun.bin_groups(test, col).items():
+            assert sc.score(ix)["mIoU"] == pytest.approx(m["bins"][col][label]["mIoU"], abs=1e-12)
+    cloudsen12._mm_cache.clear()
+
+
+@pytest.mark.parametrize("names", [("training-v2", "pilot-v1"), ("a-training-v2", "z-pilot-v1")])
+def test_kaggle_pilot_session_finds_new_seeds_and_skips_finished_conditions(names, ssdd, tmp_path):
+    """The pilot notebook's second session: inputs are a newer training output (seeds 0 and 1)
+    and the first pilot session's output (seed 0 scored, with the older registry and index).
+    Whichever input `restore` meets first, the pilot sees both checkpoints, scores seed 1, skips
+    every seed-0 condition, and the index lists every run."""
+    import shutil
+    from pilot import run as prun
+    S = _colab_session()
+    tmp, cfg, data_cfg, entry = ssdd
+    pcfg = _pilot_cfg()
+    # first pilot session: training v1 output (seed 0) restored, pilot scores seed 0
+    inp1 = tmp_path / "in1"
+    shutil.copytree(tmp / "runs", inp1 / "training-v1" / "GRSS" / "runs")
+    work1 = tmp_path / "w1" / "GRSS"
+    work1.mkdir(parents=True)
+    S.cmd_restore(work1, inp1)
+    ids0 = _pilot_all_seeds(pcfg, work1 / "runs", data_cfg)
+    # training meanwhile adds seed 1 on top of v1
+    train2 = tmp_path / "in2" / names[0] / "GRSS" / "runs"
+    shutil.copytree(tmp / "runs", train2)
+    run.fit("ssdd", det_cfg(tmp, seeds=(0, 1)), data_cfg, runs_dir=train2, device="cpu")
+    shutil.copytree(work1, tmp_path / "in2" / names[1] / "GRSS")
+    work2 = tmp_path / "w2" / "GRSS"
+    work2.mkdir(parents=True)
+    S.cmd_restore(work2, tmp_path / "in2")
+    runs = work2 / "runs"
+    assert prun.registered_seeds("ssdd", pcfg, runs) == [0, 1]
+    stamp = {i: (runs / i / "units.pkl").stat().st_mtime_ns for i in ids0}
+    ids = _pilot_all_seeds(pcfg, runs, data_cfg)
+    assert set(ids0) < set(ids) and len(ids) == 2 * len(ids0)
+    assert stamp == {i: (runs / i / "units.pkl").stat().st_mtime_ns for i in ids0}
+    index = {r["run_id"] for r in csv.DictReader((runs / "index.csv").open())}
+    assert set(ids) <= index
+    check_runs_dir(runs, "ssdd", det_cfg(tmp, seeds=(0, 1)))

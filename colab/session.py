@@ -269,6 +269,43 @@ def place_raw_from(source: Path, dataset: str, raw_root: Path = REPO / "raw") ->
     return dest
 
 
+def _merge_runs_file(src: Path, target: Path) -> None:
+    """Two earlier outputs can both hold runs/ (training, and a pilot session that restored an
+    older training output), so the registry and the index are merged, not taken from whichever
+    input comes first: the index gains the rows of runs it lacks, and the registry takes a
+    dataset's entry from the input that registers more seeds when it extends the other one."""
+    import csv
+    import io
+    import json
+    if src.name == "index.csv":
+        have = {r["run_id"] for r in csv.DictReader(target.open(newline=""))}
+        lines = src.read_text().splitlines(keepends=True)
+        header = target.read_text().splitlines()[0]
+        if not lines or lines[0].rstrip("\r\n") != header:
+            print(f"  {src}: index header differs; kept {target}")
+            return
+        add = [ln for ln, r in zip(lines[1:], csv.DictReader(io.StringIO("".join(lines))))
+               if r["run_id"] not in have]
+        if add:
+            with target.open("a", newline="") as f:
+                f.writelines(ln if ln.endswith("\n") else ln + "\n" for ln in add)
+        return
+    mine, theirs = json.loads(target.read_text()), json.loads(src.read_text())
+    changed = False
+    for d, entry in theirs.items():
+        cur = mine.get(d)
+        old_ck = (cur or {}).get("checkpoints", {})
+        new_ck = entry.get("checkpoints", {})
+        if cur is None or (len(new_ck) > len(old_ck)
+                           and all(new_ck.get(s) == c for s, c in old_ck.items())):
+            mine[d] = entry
+            changed = True
+        elif any(new_ck.get(s) not in (None, c) for s, c in old_ck.items()):
+            print(f"  {src}: {d} registers different checkpoints; kept {target}")
+    if changed:
+        target.write_text(json.dumps(mine, indent=1, sort_keys=True, default=float))
+
+
 def cmd_restore(drive: Path, source: Path) -> None:
     """Copy runs/ and env/ of an earlier session's output into `drive`, keeping files that are
     already there, so training resumes where that session stopped."""
@@ -278,9 +315,13 @@ def cmd_restore(drive: Path, source: Path) -> None:
             continue
         for f in runs.rglob("*"):
             target = drive / "runs" / f.relative_to(runs)
-            if f.is_file() and not target.exists():
+            if not f.is_file():
+                continue
+            if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, target)
+            elif f.parent == runs and f.name in ("fp32_checkpoints.json", "index.csv"):
+                _merge_runs_file(f, target)
         print(f"restored {runs} -> {drive / 'runs'}")
         found = True
     for lock in sorted(source.rglob(LOCK)):
