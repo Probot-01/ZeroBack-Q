@@ -20,9 +20,11 @@ src/                            the code (put it on PYTHONPATH)
   eval/                         mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
   streams/                      per-bin, mixed, ramp, step and burst streams (2.1)
   train/                        FP32 training, frozen checkpoints, FP32 metrics per bin (1.5)
+  pilot/                        pilot P0: FP32, static PTQ and per-bin oracle on test; G1 (1.10)
 configs/
   data/<dataset>.yaml           one config per dataset (raw path, val-stream seed, bins, calibration)
   train/<dataset>.yaml          FP32 training: model, backup, seeds, validation role, recipe, adequacy
+  pilot/default.yaml            pilot conditions, bin columns and the G1 thresholds
 tests/                          unit, end-to-end (synthetic datasets) and cross-component tests
 
 data/                           pipeline outputs, frozen with tag m1-data-v1 (no raw imagery)
@@ -36,7 +38,7 @@ docs/
   notes/                        explainer, deep review, novelty, verification report
   figures/                      figures for the explainer
   data/                         dataset sources and storage plan; M1 output interface
-  guides/                       running the L2A and SpaceNet downloads on your own computer
+  guides/                       L2A and SpaceNet downloads on your own computer; running the pilot
   log/                          dated research log
 scripts/                        compute estimate (1.14) and P2 timing benchmark
 
