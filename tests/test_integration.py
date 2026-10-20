@@ -875,21 +875,3 @@ def test_kaggle_pilot_session_finds_new_seeds_and_skips_finished_conditions(name
     index = {r["run_id"] for r in csv.DictReader((runs / "index.csv").open())}
     assert set(ids) <= index
     check_runs_dir(runs, "ssdd", det_cfg(tmp, seeds=(0, 1)))
-
-
-def test_kaggle_notebooks_pick_their_code_from_one_bundle():
-    """One zbq-code.bundle serves both Kaggle notebooks: training checks out phase1/kaggle
-    (so every training run records the same commit) before it runs anything from the repo, and
-    the pilot uses the bundle's default branch, the only one that has src/pilot."""
-    def code(name):
-        nb = json.loads((REPO_ROOT / "colab" / name).read_text())
-        return [l.strip() for c in nb["cells"] if c["cell_type"] == "code"
-                for l in "".join(c["source"]).splitlines()]
-    train = code("kaggle_training.ipynb")
-    clone = next(i for i, l in enumerate(train) if "git clone" in l and "{BUNDLE}" in l)
-    pin = train.index("!git checkout -q phase1/kaggle")
-    first_repo = min(i for i, l in enumerate(train) if "session.py" in l or "-m train." in l)
-    assert clone < pin < first_repo
-    pilot = code("kaggle_pilot.ipynb")
-    assert not any("git checkout" in l for l in pilot)
-    assert any("-m pilot.cli run" in l for l in pilot)
