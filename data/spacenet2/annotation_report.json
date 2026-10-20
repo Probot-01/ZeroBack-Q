@@ -1,0 +1,23 @@
+{
+  "dataset": "spacenet2",
+  "n_tiles": 10592,
+  "unlabelled_images_skipped": 0,
+  "examples": [],
+  "per_condition": {
+    "Khartoum": 1012,
+    "Paris": 1148,
+    "Shanghai": 4582,
+    "Vegas": 3850
+  },
+  "per_side": {
+    "stream": 6742,
+    "calib": 3850
+  },
+  "tiles_without_buildings": 2067,
+  "nodata_fraction_mean": 0.06007525116644916,
+  "mask_values": {
+    "0": "background",
+    "1": "building",
+    "255": "no data"
+  }
+}

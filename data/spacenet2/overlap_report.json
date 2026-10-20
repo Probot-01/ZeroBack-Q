@@ -1,0 +1,23 @@
+{
+  "dataset": "spacenet2",
+  "pairs": {
+    "train|val": {
+      "shared_scene_units": 0
+    },
+    "train|test": {
+      "shared_scene_units": 0
+    },
+    "val|test": {
+      "shared_scene_units": 0
+    }
+  },
+  "test_chips_touching_train": {
+    "tiles_in_test": 803,
+    "of": 2150
+  },
+  "val_chips_touching_train": {
+    "tiles_in_val": 439,
+    "of": 1068
+  },
+  "note": "Blocks are split whole, so only chips on a block edge can touch a chip of another split."
+}
