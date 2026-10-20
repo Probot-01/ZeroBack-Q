@@ -34,7 +34,7 @@ def build(dataset: str, raw_dir: Path, annotations: pd.DataFrame | None = None) 
                     by_path[str(Path(p).resolve())] = r
     rows = []
     for p in sorted(raw_dir.rglob("*")):
-        if not p.is_file() or p.name.endswith((".part", ".tmp")) or p.name == "dl.log":
+        if not p.is_file() or p.name.endswith((".part", ".tmp", ".log")):
             continue
         if ".cache" in p.relative_to(raw_dir).parts:      # downloader caches are not data
             continue

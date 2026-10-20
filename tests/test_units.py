@@ -204,6 +204,7 @@ def test_manifest_uses_forward_slashes_and_skips_caches(tmp_path):
     (tmp_path / "a" / "b" / "x.tif").write_bytes(b"1")
     (tmp_path / ".cache" / "huggingface").mkdir(parents=True)
     (tmp_path / ".cache" / "huggingface" / "CACHEDIR.TAG").write_bytes(b"2")
+    (tmp_path / "download_sn2_PS-RGB.log").write_bytes(b"3")
     df = manifest.build("cloudsen12", tmp_path)
     assert list(df["relpath"]) == ["a/b/x.tif"]
 
@@ -224,3 +225,9 @@ def test_manifest_writes_lf_and_version_ignores_platform(tmp_path, monkeypatch):
 def test_committed_manifest_has_lf_line_endings():
     from pathlib import Path
     assert b"\r" not in (Path(__file__).resolve().parents[1] / "data" / "manifest.csv").read_bytes()
+
+
+def test_committed_manifest_has_no_log_files():
+    from pathlib import Path
+    m = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "manifest.csv", dtype=str)
+    assert not m["relpath"].str.endswith(".log").any()
