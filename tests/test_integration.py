@@ -907,9 +907,10 @@ def _registered(dataset: str) -> dict:
 
 def test_committed_hrsid_registry_matches_index_code_and_environment():
     """The registry and index rows the Kaggle runs committed name a code commit that is in
-    master's history, the training config master still has (so master would not retrain), the
-    environment lock now in the repo, and the frozen M1 bins."""
+    master's history and its config (master's training config may differ only in the adequacy
+    criterion), the environment lock now in the repo, and the frozen M1 bins."""
     import subprocess
+    import yaml
     from common.env import env_lock_hash
     from common.runrecord import config_hash
     e = _registered("hrsid")
@@ -923,11 +924,18 @@ def test_committed_hrsid_registry_matches_index_code_and_environment():
         r = rows[ck["run_id"]]
         assert ck["run_id"] == "__".join(str(v) for v in run.run_id_fields("hrsid", e["model"], int(seed)).values())
         assert r["status"] == "done" and r["git_commit"] == ck["git_commit"]
-        assert r["config_hash"] == ck["config_hash"] == config_hash(cfg)
         assert r["bins_tag"] == run.BINS_TAG
         commit = ck["git_commit"].removesuffix("-dirty")
         assert subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"],
                               cwd=REPO_ROOT).returncode == 0
+        # the config at that commit is the one hashed; master may differ only in the adequacy
+        # criterion (applied later by `register`), never in what training does
+        then = yaml.safe_load(subprocess.run(["git", "show", f"{commit}:configs/train/hrsid.yaml"],
+                                             cwd=REPO_ROOT, capture_output=True, text=True,
+                                             check=True).stdout)
+        assert r["config_hash"] == ck["config_hash"] == config_hash(then)
+        drop = lambda c: {k: v for k, v in c.items() if k != "adequacy" and not k.startswith("_")}
+        assert drop(then) == drop(cfg)
         assert ck["path"] == f"runs/{ck['run_id']}/model.pt"
         rec_path = HRSID_RUNS / ck["run_id"] / "record.json"
         if rec_path.exists():
