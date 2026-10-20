@@ -44,6 +44,51 @@
   "model": "yolov8n",
   "switched_to_backup": false
  },
+ "sen1floods11": {
+  "adequacy": {
+   "action": "keep",
+   "all_seeds_present": true,
+   "floor": 0.7,
+   "max_seed_spread": 0.03,
+   "metric": "mIoU",
+   "passed": true,
+   "per_seed": {
+    "0": 0.8794373512295897,
+    "1": 0.8816708147217369,
+    "2": 0.8785894294655723
+   },
+   "seeds_below_floor": [],
+   "split": "official_val",
+   "spread": 0.003081385256164637
+  },
+  "backup_model": "unet_resnet34",
+  "checkpoints": {
+   "0": {
+    "config_hash": "0dd88879b44e77f711bc8d3fe1976f2c4c5d834a5f7de06f8370f41af76cfe5c",
+    "git_commit": "1c947638a9e211643a7a6e7f31964352005d977e",
+    "path": "runs/fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__0/model.pt",
+    "run_id": "fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__0",
+    "sha256": "215e38fcbf58d2fea16be47c85566c185d29f23d0cdcd79dcd329174a6bddd87"
+   },
+   "1": {
+    "config_hash": "0dd88879b44e77f711bc8d3fe1976f2c4c5d834a5f7de06f8370f41af76cfe5c",
+    "git_commit": "1c947638a9e211643a7a6e7f31964352005d977e",
+    "path": "runs/fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__1/model.pt",
+    "run_id": "fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__1",
+    "sha256": "b89e75f5609738858de141a48dabd2715bf7e801789f1a5630ce5daa04095d9f"
+   },
+   "2": {
+    "config_hash": "0dd88879b44e77f711bc8d3fe1976f2c4c5d834a5f7de06f8370f41af76cfe5c",
+    "git_commit": "1c947638a9e211643a7a6e7f31964352005d977e",
+    "path": "runs/fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__2/model.pt",
+    "run_id": "fp32_train__sen1floods11__unet_resnet18__fp32__na__fp32__na__2",
+    "sha256": "759db19e274bd1962be4b463fb2886311447d7853b3fed983b440809247d0b9c"
+   }
+  },
+  "main_model": "unet_resnet18",
+  "model": "unet_resnet18",
+  "switched_to_backup": false
+ },
  "ssdd": {
   "adequacy": {
    "action": "keep",
