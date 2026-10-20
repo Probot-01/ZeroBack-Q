@@ -213,7 +213,9 @@ def _manifest_relpaths(dataset: str) -> list[str]:
 
 def _find_root(files: dict[str, Path], rels: list[str]) -> str | None:
     """The prefix under which the manifest's relpaths sit among `files` (normalised path ->
-    file), chosen by majority over a spread sample; None if under 80% of the sample matches."""
+    file), chosen by majority over a spread sample; None if fewer than a fifth of the sample
+    match (a copy without optional extras, e.g. Sen1Floods11 without l2a/, still matches; the
+    tiles-per-role check afterwards catches a wrong or incomplete folder)."""
     from collections import Counter
     by_name: dict[str, list[str]] = {}
     for n in files:
@@ -227,7 +229,7 @@ def _find_root(files: dict[str, Path], rels: list[str]) -> str | None:
     if not votes:
         return None
     prefix, n = votes.most_common(1)[0]
-    return prefix if n >= 0.8 * len(sample) else None
+    return prefix if n >= max(3, 0.2 * len(sample)) else None
 
 
 def place_raw_from(source: Path, dataset: str, raw_root: Path = REPO / "raw") -> Path:
