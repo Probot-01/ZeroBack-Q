@@ -134,3 +134,70 @@ def test_cli_runs_dir_keeps_everything_outside_the_repo(tmp_path):
     assert json.loads((runs / run.REGISTRY).read_text())["sen1floods11"] == reg
     cli.main(["register", *args])
     cli.main(["show", "--runs-dir", str(runs)])
+
+
+# ------------------------------------------------------------------------------- Kaggle
+def _fake_manifest(tmp_path, monkeypatch, dataset, rels):
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    pd.DataFrame({"dataset": dataset, "relpath": rels, "sha256": "x"}).to_csv(
+        repo / "data" / "manifest.csv", index=False)
+    monkeypatch.setattr(S, "REPO", repo)
+
+
+RELS = ["Official-SSDD-OPEN\\a\\x.jpg", "Official-SSDD-OPEN\\b\\y.xml", "top.txt"]
+
+
+def test_kaggle_zip_found_at_any_depth(tmp_path, monkeypatch):
+    _fake_manifest(tmp_path, monkeypatch, "ssdd", RELS)
+    src = tmp_path / "input" / "my-grss" / "nested"
+    src.mkdir(parents=True)
+    _zip(src / "ssdd.zip", {"ssdd\\Official-SSDD-OPEN\\a\\x.jpg": b"x", "ssdd\\top.txt": b"t"})
+    raw = S.place_raw_from(tmp_path / "input", "ssdd", tmp_path / "raw")
+    assert (raw / "Official-SSDD-OPEN" / "a" / "x.jpg").read_bytes() == b"x"
+
+
+@pytest.mark.parametrize("sep", ["/", "\\"])
+def test_kaggle_extracted_folder_located_by_manifest(tmp_path, monkeypatch, sep):
+    """Kaggle unpacks uploaded zips: ssdd.zip -> ssdd/ssdd/..., possibly keeping Windows
+    backslashes in file names. Other datasets and the bundle next to it are left out."""
+    _fake_manifest(tmp_path, monkeypatch, "ssdd", RELS)
+    base = tmp_path / "input" / "grss" / "ssdd" / "ssdd"
+    for rel, data in zip(RELS, [b"x", b"y", b"t"]):
+        p = base / rel.replace("\\", sep) if sep == "/" else base / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    (tmp_path / "input" / "grss" / "zbq-code.bundle").write_bytes(b"b")
+    other = tmp_path / "input" / "grss" / "hrsid" / "hrsid" / "img.jpg"
+    other.parent.mkdir(parents=True)
+    other.write_bytes(b"h")
+    raw = S.place_raw_from(tmp_path / "input", "ssdd", tmp_path / "raw")
+    assert (raw / "Official-SSDD-OPEN" / "b" / "y.xml").read_bytes() == b"y"
+    assert (raw / "top.txt").read_bytes() == b"t"
+    names = {p.name for p in raw.rglob("*") if p.is_file()}
+    assert names == {"x.jpg", "y.xml", "top.txt", ".copied"}
+    assert S.place_raw_from(tmp_path / "input", "ssdd", tmp_path / "raw") == raw
+
+
+def test_kaggle_missing_dataset_says_what_to_upload(tmp_path, monkeypatch):
+    _fake_manifest(tmp_path, monkeypatch, "ssdd", RELS)
+    (tmp_path / "input").mkdir()
+    with pytest.raises(SystemExit, match="ssdd.zip"):
+        S.place_raw_from(tmp_path / "input", "ssdd", tmp_path / "raw")
+
+
+def test_restore_copies_earlier_output_without_overwriting(tmp_path):
+    prev = tmp_path / "input" / "prev-version" / "GRSS"
+    run = prev / "runs" / "fp32_train__hrsid__yolov8n__fp32__na__fp32__na__1"
+    (run / "ultralytics" / "weights").mkdir(parents=True)
+    (run / "ultralytics" / "weights" / "last.pt").write_bytes(b"old")
+    (prev / "runs" / "index.csv").write_text("a\n")
+    (prev / "env").mkdir()
+    (prev / "env" / S.LOCK).write_text("torch==1\n")
+    work = tmp_path / "work"
+    (work / "env").mkdir(parents=True)
+    (work / "env" / S.LOCK).write_text("torch==2\n")              # already there: kept
+    S.cmd_restore(work, tmp_path / "input")
+    assert (work / "runs" / run.name / "ultralytics" / "weights" / "last.pt").read_bytes() == b"old"
+    assert (work / "runs" / "index.csv").exists()
+    assert (work / "env" / S.LOCK).read_text() == "torch==2\n"

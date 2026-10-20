@@ -62,3 +62,24 @@ hash in every run record exists in the shared repo too.
   (the same release and files as `data.cli download`).
 
 `train.cli --runs-dir` sends the run folders, `runs/index.csv` and the registry to Drive.
+
+## Kaggle instead of Colab
+
+`kaggle_training.ipynb` runs the same steps on Kaggle (free weekly GPU quota, runs in the
+background). Kaggle cannot read Google Drive, so the inputs go in a private Kaggle Dataset and
+the results come out of the notebook's Output tab.
+
+1. kaggle.com > Datasets > New Dataset, private. Upload `zbq-code.bundle`, `ssdd.zip`,
+   `hrsid.zip` and `sen1floods11.zip` (your `raw\<dataset>` folders, zipped). Kaggle may unpack
+   the zips; the notebook finds the data either way.
+2. kaggle.com > Code > New Notebook > File > Import Notebook > `kaggle_training.ipynb`.
+   In the right-hand panel: Add Input > your dataset; Settings > Accelerator > **GPU T4 x2**;
+   Settings > Internet **on** (needs a verified phone number).
+3. Set `DATASET`, then Save Version > **Save & Run All (Commit)**. It runs without the browser
+   open; when it finishes, download `grss_results.zip` from the version's Output tab.
+4. Next dataset: change `DATASET` and save a new version. To carry earlier runs over (one
+   registry and one environment lock for all datasets), Add Input > Notebook Output > this
+   notebook's previous version; the `restore` step copies its `GRSS/runs` and `GRSS/env` in.
+   A run cut short at the 12-hour limit resumes the same way.
+
+Use the T4: recent PyTorch builds may not support Kaggle's older P100.

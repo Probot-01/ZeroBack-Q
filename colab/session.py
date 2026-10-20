@@ -6,6 +6,13 @@
                                                  data/<D>/splits.json (and data/manifest.csv)
   python colab/session.py cloudsen12 --drive DIR download CloudSEN12-high from Hugging Face
                                                  straight into DIR/raw/cloudsen12 (one time)
+  python colab/session.py restore  --drive DIR --source IN
+                                                 Kaggle: copy runs/ and env/ from an earlier
+                                                 session's output (attached as input) into DIR
+
+On Kaggle, DIR is a folder under /kaggle/working (saved as the notebook's output) and `data
+--source /kaggle/input` finds the raw data in the uploaded Kaggle Dataset: <dataset>.zip, or
+the folder Kaggle extracted it to, at any depth, with or without backslashes in the names.
 
 DIR is the project folder on the mounted Google Drive, e.g. /content/drive/MyDrive/GRSS:
 
@@ -128,7 +135,8 @@ def cmd_env(drive: Path) -> None:
     print(f"code commit {head}{' (DIRTY: ' + dirty + ')' if dirty else ''}")
     print(f"torch {torch.__version__}, GPU: {gpu}")
     if not torch.cuda.is_available():
-        print("Runtime > Change runtime type > T4 GPU, then run the notebook again.")
+        print("Pick a T4 GPU (Colab: Runtime > Change runtime type; Kaggle: Settings > "
+              "Accelerator > GPU T4 x2), then run the notebook again.")
 
 
 # --------------------------------------------------------------------------------- data
@@ -196,6 +204,94 @@ def place_raw(drive: Path, dataset: str, raw_root: Path = REPO / "raw") -> Path:
     return dest
 
 
+def _manifest_relpaths(dataset: str) -> list[str]:
+    import pandas as pd
+    df = pd.read_csv(REPO / "data" / "manifest.csv", dtype=str, usecols=["dataset", "relpath"])
+    rels = [r.replace("\\", "/") for r in df.loc[df["dataset"] == dataset, "relpath"]]
+    return [r for r in rels if not r.startswith(".cache/")]
+
+
+def _find_root(files: dict[str, Path], rels: list[str]) -> str | None:
+    """The prefix under which the manifest's relpaths sit among `files` (normalised path ->
+    file), chosen by majority over a spread sample; None if under 80% of the sample matches."""
+    from collections import Counter
+    by_name: dict[str, list[str]] = {}
+    for n in files:
+        by_name.setdefault(n.rsplit("/", 1)[-1], []).append(n)
+    sample = rels[:: max(1, len(rels) // 50)][:50]
+    votes = Counter()
+    for rel in sample:
+        for n in by_name.get(rel.rsplit("/", 1)[-1], []):
+            if n == rel or n.endswith("/" + rel):
+                votes[n[: len(n) - len(rel)]] += 1
+    if not votes:
+        return None
+    prefix, n = votes.most_common(1)[0]
+    return prefix if n >= 0.8 * len(sample) else None
+
+
+def place_raw_from(source: Path, dataset: str, raw_root: Path = REPO / "raw") -> Path:
+    """raw/<dataset> from an uploaded Kaggle Dataset: <dataset>.zip anywhere under `source`, or
+    the folder it was extracted to (located by the manifest's relpaths). Copied to local disk."""
+    raw_root.mkdir(exist_ok=True)
+    zips = sorted(source.rglob(f"{dataset}.zip"))
+    if zips:
+        return _extract(zips[0], dataset, raw_root)
+    dest = raw_root / dataset
+    if (dest / ".copied").exists():
+        print(f"{dest} already copied")
+        return dest
+    rels = _manifest_relpaths(dataset)
+    files = {str(p.relative_to(source)).replace("\\", "/"): p
+             for p in source.rglob("*") if p.is_file()}
+    prefix = _find_root(files, rels)
+    if prefix is None:
+        sys.exit(f"no raw data for {dataset} under {source}: add {dataset}.zip (your "
+                 f"raw\\{dataset} folder, zipped) to the Kaggle Dataset")
+    tops = {r.split("/", 1)[0] for r in rels}
+    if dest.exists():
+        shutil.rmtree(dest)
+    n = 0
+    for name, path in files.items():
+        if not name.startswith(prefix):
+            continue
+        rel = name[len(prefix):]
+        if rel.split("/", 1)[0] not in tops:
+            continue
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+        n += 1
+    (dest / ".copied").write_text(f"{source / prefix}\n")
+    print(f"copied {n} files from {source / prefix} -> {dest}")
+    return dest
+
+
+def cmd_restore(drive: Path, source: Path) -> None:
+    """Copy runs/ and env/ of an earlier session's output into `drive`, keeping files that are
+    already there, so training resumes where that session stopped."""
+    found = False
+    for runs in sorted(p for p in source.rglob("runs") if p.is_dir()):
+        if not any(c.name.startswith("fp32_train__") for c in runs.iterdir()):
+            continue
+        for f in runs.rglob("*"):
+            target = drive / "runs" / f.relative_to(runs)
+            if f.is_file() and not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target)
+        print(f"restored {runs} -> {drive / 'runs'}")
+        found = True
+    for lock in sorted(source.rglob(LOCK)):
+        target = drive / "env" / LOCK
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(lock, target)
+            print(f"restored {lock} -> {target}")
+        found = True
+    if not found:
+        print("no earlier output found; starting fresh")
+
+
 def verify_manifest(dataset: str, raw_dir: Path) -> list[str]:
     """data.manifest.verify with the manifest's Windows separators turned into '/'."""
     import pandas as pd
@@ -231,8 +327,8 @@ def check_tiles(dataset: str) -> dict[str, int]:
     return got
 
 
-def cmd_data(drive: Path, dataset: str, verify: bool) -> None:
-    raw = place_raw(drive, dataset)
+def cmd_data(drive: Path, dataset: str, verify: bool, source: Path | None = None) -> None:
+    raw = place_raw_from(source, dataset) if source else place_raw(drive, dataset)
     if verify:
         print(f"checking sha256 against data/manifest.csv", flush=True)
         bad = verify_manifest(dataset, raw)
@@ -255,8 +351,10 @@ def cmd_cloudsen12(drive: Path) -> None:
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="colab/session.py")
-    p.add_argument("command", choices=["env", "data", "cloudsen12"])
+    p.add_argument("command", choices=["env", "data", "cloudsen12", "restore"])
     p.add_argument("--drive", type=Path, required=True)
+    p.add_argument("--source", type=Path,
+                   help="Kaggle: the input folder holding the uploaded dataset (data, restore)")
     p.add_argument("--dataset", choices=DATASETS)
     p.add_argument("--verify", action="store_true",
                    help="also check every raw file's sha256 against data/manifest.csv")
@@ -266,7 +364,11 @@ def main(argv=None) -> None:
     elif a.command == "data":
         if not a.dataset:
             p.error("--dataset is required")
-        cmd_data(a.drive, a.dataset, a.verify)
+        cmd_data(a.drive, a.dataset, a.verify, a.source)
+    elif a.command == "restore":
+        if not a.source:
+            p.error("--source is required")
+        cmd_restore(a.drive, a.source)
     else:
         cmd_cloudsen12(a.drive)
 
