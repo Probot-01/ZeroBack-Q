@@ -878,15 +878,18 @@ def test_kaggle_pilot_session_finds_new_seeds_and_skips_finished_conditions(name
 
 
 def test_kaggle_notebooks_find_only_their_own_bundle(tmp_path):
-    """Training and pilot bundles share one Kaggle Dataset: each notebook's bundle search,
-    run on an input folder holding both, finds only its own file."""
+    """Training and pilot bundles share one Kaggle Dataset: each Kaggle notebook's bundle
+    search (training, CloudSEN12 download and training, pilot), run on an input folder holding
+    both, finds only its own file."""
     import glob
     import re
     ds = tmp_path / "input" / "grss-data"
     ds.mkdir(parents=True)
     for name in ("zbq-code.bundle", "zbq-pilot.bundle"):
         (ds / name).write_bytes(b"")
-    want = {"kaggle_training.ipynb": "zbq-code.bundle", "kaggle_pilot.ipynb": "zbq-pilot.bundle"}
+    want = {nb.name: "zbq-pilot.bundle" if "pilot" in nb.name else "zbq-code.bundle"
+            for nb in (REPO_ROOT / "colab").glob("kaggle_*.ipynb")}
+    assert {"kaggle_training.ipynb", "kaggle_pilot.ipynb"} <= set(want)
     for nb_name, own in want.items():
         nb = json.loads((REPO_ROOT / "colab" / nb_name).read_text())
         code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
@@ -894,6 +897,102 @@ def test_kaggle_notebooks_find_only_their_own_bundle(tmp_path):
         assert len(pats) == 1, nb_name
         found = glob.glob(pats[0].replace("/kaggle/input", str(tmp_path / "input")), recursive=True)
         assert [Path(f).name for f in found] == [own]
+
+
+# ------------------------------------------------------------------- CloudSEN12 on Kaggle
+CS12_CODE = ["src/train/data.py", "src/train/seg.py", "src/train/models.py", "src/train/cli.py",
+             "src/train/evaluate.py", "src/data/sources/cloudsen12.py",
+             "configs/data/cloudsen12.yaml", "data/cloudsen12"]
+
+
+def _at(commit: str, path: str) -> str:
+    import subprocess
+    return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=REPO_ROOT, capture_output=True,
+                          text=True, check=True).stdout
+
+
+def test_cloudsen12_kaggle_runs_the_code_master_tests():
+    """The CloudSEN12 notebook clones the training bundle (phase1/kaggle, f1eeb66), not master.
+    The code it runs there (data reading, U-Net training, evaluation, session placement, the
+    M1 outputs and its manifest rows) is the code master tests, and the training config
+    differs only in the adequacy criterion, so CloudSEN12 records the same commit as the other
+    three datasets and its results pass the cross-tests above."""
+    import ast
+    import subprocess
+    import yaml
+    base = "f1eeb66"
+    diff = subprocess.run(["git", "diff", "--stat", base, "HEAD", "--", *CS12_CODE],
+                          cwd=REPO_ROOT, capture_output=True, text=True, check=True).stdout
+    assert diff == ""
+    then, now = (yaml.safe_load(t) for t in (_at(base, "configs/train/cloudsen12.yaml"),
+                 (REPO_ROOT / "configs/train/cloudsen12.yaml").read_text()))
+    drop = lambda c: {k: v for k, v in c.items() if k != "adequacy"}
+    assert drop(then) == drop(now)
+    funcs = lambda src: {n.name: ast.dump(n) for n in ast.parse(src).body
+                         if isinstance(n, ast.FunctionDef)}
+    old, new = funcs(_at(base, "colab/session.py")), funcs((REPO_ROOT / "colab/session.py").read_text())
+    for name in ("place_raw_from", "cmd_data", "check_tiles", "cmd_env", "commit_lock",
+                 "verify_manifest"):
+        assert old[name] == new[name], name
+    import io
+    rows = lambda t: pd.read_csv(io.StringIO(t), dtype=str).query("dataset == 'cloudsen12'")
+    pd.testing.assert_frame_equal(rows(_at(base, "data/manifest.csv")).reset_index(drop=True),
+                                  rows((REPO_ROOT / "data/manifest.csv").read_text()).reset_index(drop=True))
+
+
+def test_cloudsen12_linked_from_part_outputs_trains_like_the_original(tmp_path, monkeypatch):
+    """Part notebooks' outputs, linked by the training notebook, give training exactly the
+    tiles, roles and pixels the original download gives: M1's splits hold, and an image and
+    label read through the links equal the ones read from the original files."""
+    import re
+    from data import manifest as man
+    from data.sources import cloudsen12
+    monkeypatch.setattr(cloudsen12, "SIZE", 32)
+    cloudsen12._mm_cache.clear()
+    orig = tmp_path / "raw0" / "cloudsen12"
+    fixtures.make_cloudsen12(orig, n=(16, 6, 16))
+    data_cfg = prepare("cloudsen12", orig, tmp_path / "data")
+    m = man.build("cloudsen12", orig)
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    m.to_csv(repo / "data" / "manifest.csv", index=False)
+    inp = tmp_path / "input"
+    keep = [r for r in m["relpath"] if not r.endswith("L2A_AOT.dat")]
+    for i, rel in enumerate(keep):                       # spread over four part outputs
+        dst = inp / f"cs12-part{i % 4 + 1}" / "GRSS" / "cloudsen12" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes((orig / rel).read_bytes())
+    nb = json.loads((REPO_ROOT / "colab" / "kaggle_cloudsen12_training.ipynb").read_text())
+    cell = next("".join(c["source"]) for c in nb["cells"]
+                if c["cell_type"] == "code" and "def link_cloudsen12" in "".join(c["source"]))
+    src = re.sub(r"\nlink_cloudsen12\(\)\n.*", "\n", cell, flags=re.S)
+    monkeypatch.chdir(repo)
+    g: dict = {}
+    exec(src, g)
+    g["link_cloudsen12"](inp, Path("raw/cloudsen12"))
+    linked = repo / "raw" / "cloudsen12"
+    S = _colab_session()
+    monkeypatch.setattr(S, "REPO", repo)
+    assert S.place_raw_from(inp, "cloudsen12", repo / "raw") == linked
+    a = tdata.tile_table("cloudsen12", data_cfg)
+    cloudsen12._mm_cache.clear()
+    b = tdata.tile_table("cloudsen12", {**data_cfg, "raw_dir": str(linked)})
+    splits = json.loads((Path(data_cfg["out_dir"]) / "splits.json").read_text())
+    assert b["role"].value_counts().to_dict() == {r: len(v) for r, v in splits["roles"].items()}
+    assert a["tile_id"].tolist() == b["tile_id"].tolist() and (a["role"] == b["role"]).all()
+    norm = json.loads((Path(data_cfg["out_dir"]) / "norm.json").read_text())
+    for role in ("train", "test"):
+        ra = tdata.roles(a, role).head(3)
+        rb = tdata.roles(b, role).head(3)
+        cloudsen12._mm_cache.clear()
+        xa = list(tdata.SegTiles("cloudsen12", ra, data_cfg, norm, augment=False))
+        cloudsen12._mm_cache.clear()
+        xb = list(tdata.SegTiles("cloudsen12", rb, {**data_cfg, "raw_dir": str(linked)}, norm,
+                                 augment=False))
+        for (x1, y1, _), (x2, y2, _) in zip(xa, xb):
+            assert torch.equal(x1, x2) and torch.equal(y1, y2)
+    assert all(p.is_symlink() for p in linked.rglob("*.dat"))
+    cloudsen12._mm_cache.clear()
 
 
 # ------------------------------------------------------------- real FP32 results (Kaggle)
