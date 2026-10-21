@@ -1045,3 +1045,29 @@ def test_real_fp32_results_pass_the_committed_floors(d):
     res = run.adequacy(cfg, scores)
     assert res["passed"] and res["seeds_below_floor"] == [] and res["action"] == "keep"
     assert res["floor"] == a["floor"] and res["split"] == e["adequacy"]["split"]
+
+
+@pytest.mark.parametrize("d,want", [("hrsid", "pooled"), ("ssdd", None),
+                                    ("cloudsen12", "all"), ("sen1floods11", "all")])
+def test_g1_deciding_family_exists_on_the_committed_bins(d, want):
+    """Saad's choice (pooled decides HRSID) meets the real M1 bins: G1's family table, built
+    from the committed test bins as g1.analyse builds it, has the configured deciding family
+    with a worst and a clean bin where it should (HRSID, the optical datasets) and falls back to
+    every family where it cannot (SSDD: one unsplit inshore bin, so nothing to pool)."""
+    from pilot import g1, run as prun
+    cfg = prun.load_cfg()
+    kind = tdata.kind(d)
+    tiles = pd.read_parquet(REPO_ROOT / "data" / d / "tiles.parquet")
+    test = tiles[tiles["role"] == "test"].reset_index(drop=True)
+    gcol = cfg["g1_column"][kind]
+    bins = prun.bin_groups(test, gcol)
+    bins.update(g1.pooled_bins(bins))
+    fams: dict[str, dict[int, str]] = {}
+    for label in bins:
+        fam, b = g1.family_of(label)
+        fams.setdefault(fam, {})[b] = label
+    got = g1.deciding_family(cfg["g1"]["deciding_family"][kind], fams)
+    assert got == want
+    if want:
+        by_idx = fams[want]
+        assert sorted(by_idx) == list(range(len(by_idx))) and len(by_idx) >= 2
