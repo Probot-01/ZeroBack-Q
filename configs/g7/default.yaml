@@ -1,0 +1,24 @@
+# ZeroBack-Q on validation streams, gate G7 and the eta = 0 check (plan 1.12).
+# Validation streams only (role val_stream, never trained on, P20); no test tile is read.
+datasets: [hrsid, ssdd, sen1floods11, cloudsen12]
+seeds: [0, 1, 2]
+bits: [8, 4]                       # 4 = W8A4 (Q5); first and last layers keep 8 bits (Q4)
+granularity: [per_tensor, per_channel]
+calibrator: mse                    # the static PTQ G7 compares against (main static baseline)
+batch: 16
+metric: {detect: mAP50, segment: mIoU}
+# Clean tiles = bin 0 of the G1 column on the validation stream, in the deciding family
+# (pooled for SAR where it exists, as for G1).
+g1_column: {sar: bin_clutter, optical: bin_aot}
+deciding_family: {sar: pooled, optical: all}
+# Per-bin streams (Algorithm 2, P19): the orbit-like order plus 4 seeded shuffles, run as
+# 5 streams side by side; each stream starts from the same ground state.
+shuffle_seeds: [0, 1, 2, 3]
+mixed_seed: 0                      # playback stream: every validation tile, seeded order
+# ZeroBack-Q settings: the proposal's Table 3 starting values (ZBQConfig defaults).
+zbq: {eta: 0.05, lam: 0.3, gamma_sat: 2.0, p: 0.999, delta: 0.05, theta: 0.01, t0: 20,
+      init: rule}
+g7:
+  level: 0.95
+  n_boot: 10000
+  boot_seed: 0
