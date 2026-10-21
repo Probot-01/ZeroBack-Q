@@ -957,7 +957,7 @@ def ssdd_g7_x(ssdd, ssdd_pilot_x, tmp_path_factory):
     runs = tmp_path_factory.mktemp("ssdd_g7_x") / "runs"
     shutil.copytree(pruns, runs)
     gcfg = {**zv.load_cfg(), "bits": [8], "granularity": ["per_tensor"], "batch": 4,
-            "zbq": {**zv.load_cfg()["zbq"], "t0": 3},
+            "shuffle_seeds": [0], "zbq": {**zv.load_cfg()["zbq"], "t0": 3, "p2_subsample": 256},
             "g7": {**zv.load_cfg()["g7"], "n_boot": 50}}
     ids = [i for s in zv.registered_seeds("ssdd", gcfg, runs)
            for i in zv.run_seed("ssdd", s, gcfg, runs, data_cfg=data_cfg)]
