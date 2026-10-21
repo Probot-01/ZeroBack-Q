@@ -83,3 +83,30 @@ the results come out of the notebook's Output tab.
    A run cut short at the 12-hour limit resumes the same way.
 
 Use the T4: recent PyTorch builds may not support Kaggle's older P100.
+
+## CloudSEN12 on Kaggle
+
+CloudSEN12 is ~71 GB without the three `L2A_AOT.dat` files, which training does not read (its
+AOT bins are already in `data/cloudsen12/tiles.parquet`). That is too big to upload comfortably
+and too big for one notebook output (20 GB), so Kaggle downloads it from Hugging Face itself, in
+four parts, and nothing is uploaded from your computer. The notebooks are written by
+`make_cloudsen12_notebooks.py`; edit that, not the notebooks.
+
+1. **Data, once.** Import `kaggle_cloudsen12_part1.ipynb` as a new notebook. Add Input > your
+   private dataset (for `zbq-code.bundle`, which holds the manifest); Accelerator **None**;
+   Internet **on**. Save Version > Save & Run All. Repeat with `part2`, `part3` and `part4`,
+   each as its own notebook (one notebook's output per part, ~17.8 GB each). Each part checks
+   every file's sha256 against `data/manifest.csv` and fails loudly if one differs.
+2. **Training.** Import `kaggle_cloudsen12_training.ipynb`. Add Input > your private dataset,
+   the outputs of the four part notebooks, and the latest training output (the
+   `kaggle_training` version that finished Sen1Floods11, so the environment lock and the other
+   runs carry over). Accelerator **GPU T4 x2**, Internet **on**. Save & Run All.
+3. One seed is ~9 to 10 h, so each session trains for at most `HOURS` (11.25 h), stops cleanly
+   and saves its output; the epoch in progress is lost, the rest resumes from `last.pt`. Run it
+   again with Add Input > this notebook's previous version in place of the earlier training
+   output. Finished seeds are skipped; the last cell prints each seed's progress and seconds
+   per epoch. Three seeds need ~30 GPU-hours: about one week of Kaggle's GPU quota, so expect
+   four sessions over one to two weeks.
+
+The files are linked into `raw/cloudsen12`, not copied, and read from the input folder by
+memmap during training.
