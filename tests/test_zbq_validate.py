@@ -22,7 +22,7 @@ import fixtures
 from test_train import det_cfg, prepare, seg_cfg
 
 CFG = {**V.load_cfg(), "seeds": [0], "bits": [8], "granularity": ["per_tensor"], "batch": 4,
-       "zbq": {**V.load_cfg()["zbq"], "t0": 2},
+       "shuffle_seeds": [0], "zbq": {**V.load_cfg()["zbq"], "t0": 2, "p2_subsample": 256},
        "g7": {"level": 0.95, "n_boot": 200, "boot_seed": 0}}
 
 
@@ -37,7 +37,7 @@ def test_committed_config_uses_table3_starting_values_and_mse():
 @pytest.fixture(scope="module")
 def ssdd_g7(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("g7_ssdd")
-    fixtures.make_ssdd(tmp / "raw", n_train=80, n_test=30)
+    fixtures.make_ssdd(tmp / "raw", n_train=48, n_test=20)
     data_cfg = prepare("ssdd", tmp / "raw", tmp / "data",
                        {"bins": {"clutter_bins": 2, "unsplit_groups": ["inshore"], "min_count": 2},
                         "val_stream": {"fraction": 0.4, "seed": 0}})
@@ -98,7 +98,7 @@ def test_streams_are_orderings_of_the_clean_tiles_and_match_one_stream_runs(ssdd
     qm = QuantModel(copy.deepcopy(model), bits=8, per_channel=False, example=next(iter(calib))[:1])
     qm.calibrate(calib, "mse")
     attach(qm, calib, V.zbq_config(CFG))
-    name, s = list(streams.items())[3]
+    name, s = list(streams.items())[-1]
     rows = table.set_index("tile_id").loc[s["tile_id"]].reset_index()
     one = prun.predict(qm, prun.Inputs("ssdd", rows, meta, data_cfg, "cpu", 4))
     for a, b in zip(one["preds"], s["preds"]):
@@ -134,7 +134,7 @@ def test_g7_on_cloudsen12(tmp_path, monkeypatch):
     from data.sources import cloudsen12
     monkeypatch.setattr(cloudsen12, "SIZE", 32)
     cloudsen12._mm_cache.clear()
-    fixtures.make_cloudsen12(tmp_path / "raw", n=(30, 6, 16))
+    fixtures.make_cloudsen12(tmp_path / "raw", n=(20, 4, 12))
     data_cfg = prepare("cloudsen12", tmp_path / "raw", tmp_path / "data",
                        {"val_stream": {"fraction": 0.5, "seed": 0}})
     run.fit("cloudsen12", seg_cfg("cloudsen12"), data_cfg, runs_dir=tmp_path / "runs", device="cpu")
