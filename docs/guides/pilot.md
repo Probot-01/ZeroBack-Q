@@ -41,6 +41,7 @@ One run record per seed and condition, `runs/pilot__<dataset>__...`, each with `
 G1 compares the worst-shift bin (highest bin index) with the clean bin (index 0) of the G1
 column: clutter for SAR, AOT for Sentinel-2 (sun angle is scored and plotted as well). HRSID's
 bins are per inshore/offshore family, so G1 is reported for each family and for `pooled`
-(bin k of both families together). Primary rows are per-tensor with the MSE calibrator; the
-other granularity and calibrator are reported alongside. With fewer than three seeds the note
+(bin k of both families together). The pooled result decides HRSID's go/no-go (Saad,
+2026-10-21); the families are reported alongside. Primary rows are per-tensor with the MSE
+calibrator, in the deciding family; the other granularity and calibrator are reported alongside. With fewer than three seeds the note
 marks the result provisional.
