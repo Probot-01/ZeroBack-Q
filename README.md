@@ -52,7 +52,7 @@ raw/, prepared/                 downloaded data and SpaceNet masks (git-ignored,
 ```bash
 pip install -r requirements-data.lock
 export PYTHONPATH=src
-python -m pytest                                    # 223 tests (2 more need a GPU; checks of real FP32 results skip until a dataset is trained)
+python -m pytest                                    # 236 tests (2 more need a GPU; checks of real FP32 results skip until a dataset is trained)
 
 python -m data.cli download --dataset sen1floods11  # ~1 GB, public GCS bucket
 python -m data.cli fetch-l2a --dataset sen1floods11 # AOT, SCL, sun zenith from the AWS L2A mirror (no account)

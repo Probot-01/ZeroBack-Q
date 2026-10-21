@@ -899,6 +899,109 @@ def test_kaggle_notebooks_find_only_their_own_bundle(tmp_path):
         assert [Path(f).name for f in found] == [own]
 
 
+# --------------------------------------------------------- ZeroBack-Q on validation (G7)
+def test_g7_config_agrees_with_the_pilot_and_training():
+    """G7 judges clean tiles with the pilot's G1 column and deciding family (Saad's pooled
+    choice), on the same seeds, bit-widths and granularities, against the MSE static PTQ that
+    the pilot marks primary."""
+    from pilot import run as prun
+    from zbq import validate as zv
+    g7, pilot = zv.load_cfg(), prun.load_cfg()
+    assert g7["g1_column"] == pilot["g1_column"]
+    assert g7["deciding_family"] == pilot["g1"]["deciding_family"]
+    for k in ("seeds", "bits", "granularity", "metric"):
+        assert g7[k] == pilot[k], k
+    assert g7["calibrator"] in pilot["calibrators"] and g7["calibrator"] == "mse"
+    assert set(g7["datasets"]) == set(TRAIN_DATASETS)
+
+
+@pytest.mark.parametrize("d,label", [("hrsid", "pooled|0"), ("ssdd", "all|offshore|0"),
+                                     ("cloudsen12", "0"), ("sen1floods11", "0")])
+def test_g7_clean_tiles_on_the_committed_validation_streams(d, label):
+    """On the real M1 outputs the clean G7 tiles are the lowest-shift bin of the deciding
+    family on the validation stream: never a test, training or calibration tile, all binned,
+    and below every other bin of their family on the shift variable."""
+    from pilot import g1, run as prun
+    from zbq import validate as zv
+    cfg = zv.load_cfg()
+    tiles = pd.read_parquet(REPO_ROOT / "data" / d / "tiles.parquet")
+    val = tiles[tiles["role"] == zv.ROLE].reset_index(drop=True)
+    got, ids = zv.clean_tiles(val, d, cfg)
+    assert got == label and ids and len(ids) == len(set(ids))
+    by_id = tiles.set_index("tile_id")
+    assert (by_id.loc[ids, "role"] == zv.ROLE).all()
+    cal = set(json.loads((REPO_ROOT / "data" / d / "calib_ids.json").read_text())["ids"])
+    assert not cal & set(ids)
+    col = cfg["g1_column"][tdata.kind(d)]
+    var = zv.SHIFT_VARIABLE[col]
+    groups = prun.bin_groups(val, col)
+    fam = g1.family_of(label)[0]
+    if fam == "pooled":
+        groups = g1.pooled_bins(groups)
+    others = [l for l in groups if g1.family_of(l)[0] == g1.family_of(label)[0] and l != label]
+    assert others
+    if fam != "pooled":                 # pooled bins mix families with their own edges
+        hi = val.loc[groups[label], var].max()
+        assert all(hi <= val.loc[groups[l], var].min() for l in others)
+    if d == "sen1floods11":
+        assert len(ids) <= cfg["zbq"]["t0"]          # flagged adaptation-limited in g7.md
+
+
+@pytest.fixture(scope="module")
+def ssdd_g7_x(ssdd, ssdd_pilot_x, tmp_path_factory):
+    """G7 run on a copy of the integration SSDD runs that already hold the pilot records."""
+    import shutil
+    from zbq import validate as zv
+    tmp, cfg, data_cfg, entry = ssdd
+    pruns, pcfg, pids = ssdd_pilot_x
+    runs = tmp_path_factory.mktemp("ssdd_g7_x") / "runs"
+    shutil.copytree(pruns, runs)
+    gcfg = {**zv.load_cfg(), "bits": [8], "granularity": ["per_tensor"], "batch": 4,
+            "zbq": {**zv.load_cfg()["zbq"], "t0": 3},
+            "g7": {**zv.load_cfg()["g7"], "n_boot": 50}}
+    ids = [i for s in zv.registered_seeds("ssdd", gcfg, runs)
+           for i in zv.run_seed("ssdd", s, gcfg, runs, data_cfg=data_cfg)]
+    return runs, gcfg, ids, pids
+
+
+def test_g7_never_reads_test_tiles_and_sits_beside_pilot_and_training(ssdd, ssdd_pilot_x, ssdd_g7_x):
+    """Every tile in every G7 output (static, eta0, zbq streams, playback, ground truth) is a
+    validation-stream tile, never test; G7 records follow the shared id layout and index, and
+    leave the training registry, the FP32 records and the pilot's G1 inputs as they were."""
+    from pilot import g1
+    from zbq import validate as zv
+    tmp, cfg, data_cfg, entry = ssdd
+    runs, gcfg, ids, pids = ssdd_g7_x
+    table = tdata.tile_table("ssdd", data_cfg)
+    val = set(tdata.roles(table, zv.ROLE)["tile_id"])
+    test = set(tdata.roles(table, "test")["tile_id"])
+    seen = set()
+    for i in ids:
+        u = pickle.loads((runs / i / "units.pkl").read_bytes())
+        parts = list(u["streams"].values()) if "streams" in u else [u]
+        for part in parts:
+            seen |= {t for t in part["tile_id"] if t is not None}
+    gt = pickle.loads((runs / "g7_gt" / "ssdd.pkl").read_bytes())
+    seen |= set(gt["tile_id"])
+    assert seen and seen <= val and not seen & test
+    rows = {r["run_id"]: r for r in csv.DictReader((runs / "index.csv").open())}
+    for i in ids:
+        rec = json.loads((runs / i / "record.json").read_text())
+        assert rec["run_id"] == i == RunRecord(id=rec["id"], config={}).run_id
+        assert rec["id"]["experiment"] == "g7" and rows[i]["status"] == "done"
+    assert {json.loads((runs / i / "record.json").read_text())["id"]["condition"] for i in ids} \
+        == {"static", "eta0", "zbq", "playback"}
+    eta0 = next(i for i in ids if "__eta0__" in i)
+    rec = json.loads((runs / eta0 / "record.json").read_text())
+    assert rec["metrics"]["equal"] and rec["metrics"]["params_fixed"]
+    check_runs_dir(runs, "ssdd", cfg)
+    assert json.loads((runs / run.REGISTRY).read_text()) == json.loads((tmp / "runs" / run.REGISTRY).read_text())
+    keys = lambda r: {(s, k) for s, c in g1.load_units("ssdd", r, _pilot_cfg()).items() for k in c}
+    assert keys(runs) == keys(ssdd_pilot_x[0])
+    res = zv.analyse("ssdd", gcfg, runs, out_dir=runs / "g7_out")
+    assert (runs / "g7_out" / "g7.md").exists() and res
+
+
 # ------------------------------------------------------------------- CloudSEN12 on Kaggle
 CS12_CODE = ["src/train/data.py", "src/train/seg.py", "src/train/models.py", "src/train/cli.py",
              "src/train/evaluate.py", "src/data/sources/cloudsen12.py",
