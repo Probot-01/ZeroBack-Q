@@ -192,6 +192,12 @@ def family_of(label: str) -> tuple[str, int]:
     return (fam or "all"), int(idx)
 
 
+def deciding_family(wanted: str | None, fams: dict[str, dict]) -> str | None:
+    """The family whose primary rows decide G1, or None when every family decides: the
+    configured one if it has a worst and a clean bin (SSDD has no pooled bins, for one)."""
+    return wanted if wanted in {f for f, by_idx in fams.items() if len(by_idx) >= 2} else None
+
+
 # ------------------------------------------------------------------------------ analysis
 def analyse(dataset: str, cfg: dict, runs_dir: Path, data_cfg: dict | None = None,
             out_dir: Path | None = None) -> dict:
@@ -298,6 +304,7 @@ def analyse(dataset: str, cfg: dict, runs_dir: Path, data_cfg: dict | None = Non
     for label in bins.get(gcol, {}):
         fam, b = family_of(label)
         fams.setdefault(fam, {})[b] = label
+    deciding = deciding_family(g1cfg.get("deciding_family", {}).get(kind), fams)
     for fam, by_idx in sorted(fams.items()):
         if len(by_idx) < 2:
             continue
@@ -320,7 +327,8 @@ def analyse(dataset: str, cfg: dict, runs_dir: Path, data_cfg: dict | None = Non
                        "n_seeds": S, "seeds": seeds, "gain_worst": gain_w, "gap_worst": gap_w,
                        "share": share, "gap_growth": growth, "shift_gain": shift_gain,
                        "checks": checks, "go": bool(all(checks.values())),
-                       "primary": gran == "per_tensor" and cal == "mse",
+                       "primary": gran == "per_tensor" and cal == "mse"
+                       and deciding in (None, fam),
                        "provisional": S < len(cfg["seeds"])})
 
     out_dir = Path(out_dir or runs_dir / "pilot_g1" / dataset)
@@ -338,7 +346,8 @@ def note(dataset: str, g1: list[dict], metric: str) -> str:
              f"Score: {metric}. Worst-shift bin against the clean bin; CIs are 95% two-level "
              "bootstrap (seeds, then images). Go needs all four checks. Primary rows (*): "
              "per-tensor (the deployable granularity) with the MSE calibrator (the main static "
-             "baseline); the rest are reported alongside.", "",
+             "baseline), in the deciding family (pooled for SAR when it exists); the rest "
+             "are reported alongside.", "",
              "| family | bits | granularity | calibrator | gap(worst) | gain(worst) [CI] | share "
              "| gap growth [CI] | shift gain [CI] | go |", "|" + "---|" * 10]
     f = lambda d: f"{d['point']:+.4f} [{d['lo']:+.4f}, {d['hi']:+.4f}]"

@@ -27,7 +27,8 @@ PILOT_CFG = {"datasets": ["ssdd"], "seeds": [0], "bits": [8, 4], "granularity": 
              "calibrators": ["mse"], "batch": 4, "metric": {"detect": "mAP50", "segment": "mIoU"},
              "bin_columns": {"sar": ["bin_clutter"], "optical": ["bin_aot", "bin_sza"]},
              "g1_column": {"sar": "bin_clutter", "optical": "bin_aot"},
-             "g1": {"min_share": 0.3, "level": 0.95, "n_boot": 200, "boot_seed": 0}}
+             "g1": {"min_share": 0.3, "level": 0.95, "n_boot": 200, "boot_seed": 0,
+                    "deciding_family": {"sar": "pooled", "optical": "all"}}}
 
 
 def random_dets(rng, n_img=12):
@@ -69,6 +70,16 @@ def test_segmentation_bootstrap_equals_miou_of_the_resampled_tiles():
 def test_family_and_bin_index_from_labels():
     assert g1.family_of("all|offshore|2") == ("all|offshore", 2)
     assert g1.family_of("3") == ("all", 3)
+
+
+def test_deciding_family_is_pooled_for_sar_when_it_has_bins():
+    fams = {"pooled": {0: "pooled|0", 2: "pooled|2"}, "all|inshore": {0: "a", 1: "b"},
+            "all|offshore": {0: "c"}}
+    assert prun.load_cfg()["g1"]["deciding_family"] == {"sar": "pooled", "optical": "all"}
+    assert g1.deciding_family("pooled", fams) == "pooled"
+    assert g1.deciding_family("all|offshore", fams) is None      # one bin: no worst vs clean
+    assert g1.deciding_family("pooled", {"all|offshore": {0: "c", 2: "d"}}) is None
+    assert g1.deciding_family(None, fams) is None
 
 
 def test_pooled_bins_join_the_same_bin_of_every_full_family():
@@ -157,6 +168,7 @@ def test_g1_reads_the_pilot_records_and_judges_the_worst_bin(ssdd_pilot):
         assert r["gain_worst"]["lo"] <= r["gain_worst"]["point"] <= r["gain_worst"]["hi"] or \
             np.isnan(r["gain_worst"]["point"])
         assert r["go"] == all(r["checks"].values())
+        assert r["primary"] == (r["granularity"] == "per_tensor" and r["calibrator"] == "mse")
     # the table's per-bin FP32 score is the metric code's score on that bin
     test = tdata.roles(tdata.tile_table("ssdd", data_cfg), "test")
     units = pickle.loads((tmp / "runs" / ids[0] / "units.pkl").read_bytes())
