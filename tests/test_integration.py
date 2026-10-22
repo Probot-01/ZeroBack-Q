@@ -1273,3 +1273,64 @@ def test_g1_deciding_family_exists_on_the_committed_bins(d, want):
     if want:
         by_idx = fams[want]
         assert sorted(by_idx) == list(range(len(by_idx))) and len(by_idx) >= 2
+
+
+# ---------------------------------------------------------- integer agreement (1.9, G13)
+@pytest.mark.parametrize("d", TRAIN_DATASETS)
+def test_real_checkpoints_fold_every_batchnorm_and_keep_fp32(d):
+    """Each registered checkpoint wrapped by QuantModel (the pilot, G7 and the integer path)
+    has no BatchNorm left, and the folded model in fp32 mode gives the checkpoint's output."""
+    from torch import nn
+    dirs = _run_dirs(d)
+    model, meta = run.checkpoint(d, 0, RUNS)
+    rng = np.random.default_rng(1)
+    if meta["family"] == "yolov8":
+        x = torch.rand(1, 3, 160, 160)
+    else:
+        x = torch.from_numpy(rng.normal(size=(1, len(meta["preprocess"]["mean"]), 64, 64))
+                             .astype(np.float32))
+    with torch.no_grad():
+        ref = models.forward(model, x)
+        qm = QuantModel(copy.deepcopy(model), bits=8, per_channel=False, example=x)
+        assert not any(isinstance(m, nn.BatchNorm2d) for m in qm.modules())
+        qm.set_mode("fp32", weights=False)
+        got = models.forward(qm, x)
+    ref = ref[0] if isinstance(ref, (list, tuple)) else ref
+    got = got[0] if isinstance(got, (list, tuple)) else got
+    assert torch.allclose(got, ref, rtol=1e-4, atol=1e-3 * float(ref.abs().max()))
+    assert len(dirs) == 3
+
+
+@pytest.mark.parametrize("d", ["hrsid", "sen1floods11"])
+def test_real_checkpoint_integer_layers_match_the_simulation(d, tmp_path):
+    """On a registered checkpoint (the detector G13 runs on, and a U-Net), INT8 per-tensor
+    static PTQ converts to integer kernels whose every convolution, fed the simulation's own
+    input, gives the simulation's codes and output within the committed tolerance, and the
+    whole integer model tracks the simulation through the shared inference path."""
+    pytest.importorskip("onnxruntime")
+    from quant import integer
+    _run_dirs(d)
+    tol = load_config(REPO_ROOT / "configs" / "integer" / "default.yaml")["tolerance"]
+    model, meta = run.checkpoint(d, 0, RUNS)
+    rng = np.random.default_rng(2)
+    if meta["family"] == "yolov8":
+        ims = [rng.integers(0, 255, (256, 256, 3), dtype=np.uint8) for _ in range(2)]
+        x = torch.stack([models.letterbox(im, 256)[0] for im in ims])
+    else:
+        x = torch.from_numpy(rng.normal(size=(2, len(meta["preprocess"]["mean"]), 64, 64))
+                             .astype(np.float32))
+    qm = QuantModel(copy.deepcopy(model), bits=8, per_channel=False, example=x[:1])
+    qm.calibrate([x], "minmax")
+    res = integer.layer_check(qm, x[:1], integer.layer_sessions(qm))
+    assert len(res) == len(qm.qconvs)
+    worst = max(r["max_rel_err"] for r in res.values())
+    assert all(r["code_flips"] == 0 for r in res.values()) and worst <= tol["layer_rel_err"]
+    im = integer.IntegerModel(qm, tmp_path)
+    if meta["family"] == "yolov8":
+        a, b = models.detect(qm, ims, 256), models.detect(im, ims, 256)
+        for p, q in zip(a, b):
+            k = min(len(p["scores"]), len(q["scores"]), 20)
+            assert np.allclose(p["scores"][:k], q["scores"][:k], atol=0.02)
+    else:
+        a, b = models.segment(qm, x), models.segment(im, x)
+        assert (a == b).float().mean() > 0.99
