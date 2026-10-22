@@ -15,7 +15,8 @@ pyproject.toml, requirements-*  dependencies (requirements-data.lock pinned; tra
 src/                            the code (put it on PYTHONPATH)
   common/                       configs, seeds, run records, stream snapshots (1.1)
   data/                         download, loaders, annotation, splits, bins, calibration (1.2-1.4b, 1.15)
-  quant/                        affine quantizer, MSE/min-max calibrators, BN folding, placement (1.6)
+  quant/                        affine quantizer, MSE/min-max calibrators, BN folding, placement (1.6);
+                                integer ONNX path and fake-quant vs integer agreement, G13 (1.9)
   zbq/                          ZeroBack-Q: P2, k*, Eqs. 13-38 with A1-A6, attach to a model (1.7);
                                 validation streams, G7 and the eta = 0 check (1.12)
   eval/                         mAP, mIoU, fidelity, ECE/D-ECE/Brier/NLL, bootstrap, Holm, T90 (1.8)
@@ -27,6 +28,7 @@ configs/
   train/<dataset>.yaml          FP32 training: model, backup, seeds, validation role, recipe, adequacy
   pilot/default.yaml            pilot conditions, bin columns and the G1 thresholds
   g7/default.yaml               ZeroBack-Q on validation streams: settings, clean bin, G7 bootstrap
+  integer/default.yaml          integer agreement: model, fixed tile sample, tolerances
 tests/                          unit, end-to-end (synthetic datasets) and cross-component tests
 
 data/                           pipeline outputs, frozen with tag m1-data-v1 (no raw imagery)
@@ -40,7 +42,8 @@ docs/
   notes/                        explainer, deep review, novelty, verification report
   figures/                      figures for the explainer
   data/                         dataset sources and storage plan; M1 output interface
-  guides/                       L2A and SpaceNet downloads on your own computer; running the pilot and G7
+  guides/                       L2A and SpaceNet downloads on your own computer; running the pilot, G7 and
+                                the integer agreement check
   log/                          dated research log
 scripts/                        compute estimate (1.14) and P2 timing benchmark
 

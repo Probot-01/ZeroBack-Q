@@ -82,9 +82,14 @@ def fold_bn(conv: nn.Conv2d, bn: nn.BatchNorm2d) -> nn.Conv2d:
     return new.to(conv.weight.device)
 
 
+_CONV_BN = re.compile(r"^conv(\d*)$")
+
+
 def fold_all_bn(model: nn.Module) -> int:
-    """Fold Conv2d->BatchNorm2d pairs: consecutive children of an nn.Sequential, and modules
-    with `.conv` and `.bn` attributes (Ultralytics Conv). Returns the number folded."""
+    """Fold Conv2d->BatchNorm2d pairs: consecutive children of an nn.Sequential, and sibling
+    attributes `conv<k>`/`bn<k>` (k may be empty): Ultralytics `Conv` (.conv/.bn) and the
+    torchvision ResNet stem and blocks of the U-Net encoder (.conv1/.bn1, .conv2/.bn2), where
+    each BatchNorm directly follows its convolution. Returns the number folded."""
     n = 0
     for mod in list(model.modules()):
         if isinstance(mod, nn.Sequential):
@@ -94,11 +99,14 @@ def fold_all_bn(model: nn.Module) -> int:
                     mod._modules[ka] = fold_bn(a, b)
                     mod._modules[kb] = nn.Identity()
                     n += 1
-        conv, bn = getattr(mod, "conv", None), getattr(mod, "bn", None)
-        if isinstance(conv, nn.Conv2d) and isinstance(bn, nn.BatchNorm2d):
-            mod.conv = fold_bn(conv, bn)
-            mod.bn = nn.Identity()
-            n += 1
+            continue
+        for key, conv in list(mod._modules.items()):
+            m = _CONV_BN.match(key)
+            bn = mod._modules.get(f"bn{m.group(1)}") if m else None
+            if isinstance(conv, nn.Conv2d) and isinstance(bn, nn.BatchNorm2d):
+                mod._modules[key] = fold_bn(conv, bn)
+                mod._modules[f"bn{m.group(1)}"] = nn.Identity()
+                n += 1
     return n
 
 

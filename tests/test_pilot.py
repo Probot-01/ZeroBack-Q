@@ -214,5 +214,5 @@ def test_kaggle_pilot_notebook_uses_its_own_bundle():
     nb = json.loads((REPO_ROOT / "colab" / "kaggle_pilot.ipynb").read_text())
     code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert "zbq-pilot.bundle" in code and "zbq-code.bundle" not in code
-    assert 'isdir("src/pilot")' in code and "src/zbq/validate.py" in code
-    assert "zbq.g7cli run" in code and "pilot.cli run" in code
+    assert all(f in code for f in ('"src/pilot"', "src/zbq/validate.py", "src/quant/agreement.py"))
+    assert "zbq.g7cli run" in code and "pilot.cli run" in code and "quant.agreement" in code

@@ -1,0 +1,15 @@
+# Fake-quant vs integer agreement (plan 1.9, P17, gate G13), first on one model in Phase 1.
+# Static PTQ, INT8 per-tensor (the hardware granularity, Eq. 44), calibrated on calib_ids.json,
+# run once in the simulation and once on integer kernels in ONNX Runtime (CPU).
+dataset: hrsid
+seed: 0
+calibrator: mse
+# Fixed tile sample: drawn once, seeded, from the validation streams (no test tile is read).
+sample: {role: val_stream, n_tiles: 64, seed: 0}
+layer_tiles: 4            # tiles for the per-convolution check and the code comparison
+threads: null             # ONNX Runtime CPU threads (null: its default)
+# Agreement holds when both are met (stated before the run):
+tolerance:
+  layer_rel_err: 1.0e-4   # each convolution on the simulation's own input: no code flips, and
+                          # max |integer - simulation| / max |simulation| at most this
+  metric: 0.005           # |mAP50 (or mIoU) integer - simulation| on the sample

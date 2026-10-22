@@ -4,7 +4,7 @@ Simulation (fake-quant, PyTorch). Applies to YOLOv8n/s and the ResNet-18/34 U-Ne
 
 | Item | Rule |
 |---|---|
-| BatchNorm | Folded into the preceding convolution before calibration (`fold_all_bn`): Conv2d→BatchNorm2d inside an `nn.Sequential`, and modules with `.conv`/`.bn` (Ultralytics `Conv`). |
+| BatchNorm | Folded into the preceding convolution before calibration (`fold_all_bn`): Conv2d→BatchNorm2d inside an `nn.Sequential`, and sibling `conv<k>`/`bn<k>` attributes: Ultralytics `Conv` (`.conv`/`.bn`) and the ResNet stem and blocks of the U-Net encoder (`.conv1`/`.bn1`, `.conv2`/`.bn2`; before plan 1.9 these 17 of 30 BatchNorms in ResNet-18 stayed unfolded). Every BatchNorm of YOLOv8 and both U-Nets is folded (tested). |
 | Activations | One quantizer at the **input of every convolution** (methodology v2 §5, Provisional). Unsigned when the calibration minimum is ≥ 0 (α pinned at 0, Eq. 30), signed otherwise (SiLU; lower-quantile tracker, P6). |
 | Weights | 8 bits in every run (INT8 and W8A4, Q5), per output channel, symmetric, scale from max\|w\|. |
 | Concatenations (C2f, neck), residual adds, SPPF max-pool, upsampling | No quantizer of their own. Their output is quantized where it enters the next convolution, so the inputs of a concatenation share one scale in the per-tensor variant. Whether integer kernels need extra requantization at the concat is checked in hardware spike A (1.13). |
